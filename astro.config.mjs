@@ -8,7 +8,7 @@ export default defineConfig({
   trailingSlash: 'ignore',
   build: { inlineStylesheets: 'always', format: 'directory' },
   compressHTML: true,
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (p) => !p.includes('404') })],
   image: { responsiveStyles: false },
   vite: { plugins: [tailwindcss()] },
 });

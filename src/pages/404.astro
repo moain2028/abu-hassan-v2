@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Icon from '../components/Icon.astro';
+import { waBase } from '../data/site';
+---
+<Base title="الصفحة قيد التجهيز | كيف الشيوخ" description="هذه الصفحة قيد التجهيز. تواصل معنا على واتساب لطلب عرض سعر." path="/404">
+  <Header />
+  <main id="main" class="grid min-h-[100svh] place-items-center bg-ink px-6 text-center">
+    <div>
+      <img src="/logo/mark-gold.svg" alt="" width="96" height="96" class="mx-auto size-24" />
+      <h1 class="h-display mt-8 text-4xl md:text-5xl"><span class="gold-text">نجهّز هذه الصفحة</span></h1>
+      <p class="mx-auto mt-4 max-w-md text-ivory-100/75">الصفحة التي طلبتها قيد التجهيز. يسعدنا الرد عليك مباشرة على واتساب.</p>
+      <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+        <a href={waBase('استفسار')} target="_blank" rel="noopener" class="btn btn-gold"><Icon name="whatsapp" /> تواصل على واتساب</a>
+        <a href="/" class="btn btn-ghost">العودة للرئيسية</a>
+      </div>
+    </div>
+  </main>
+</Base>
