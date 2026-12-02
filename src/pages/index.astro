@@ -378,7 +378,7 @@ const schema = [
             ['اليوم', 'تحت مظلة ميقاف', `نعمل رسمياً تحت ${site.parent} — سجل وفواتير وتعاقد مع الجهات.`],
           ].map(([y, t, d], i) => (
             <li class="reveal relative text-center" style={`transition-delay:${i * 120}ms`}>
-              <span class="h-display relative mx-auto grid h-[3.2rem] min-w-[5.5rem] place-items-center rounded-full bg-sidr-900 px-5 text-xl text-gold-300 ring-8 ring-ivory-100">{y}</span>
+              <span class="h-display relative mx-auto inline-grid h-[3.2rem] min-w-[5.5rem] place-items-center rounded-full bg-sidr-900 px-5 text-xl text-gold-300 ring-8 ring-ivory-100">{y}</span>
               <h3 class="mt-5 font-kufi text-lg font-semibold text-sidr-900">{t}</h3>
               <p class="mx-auto mt-2 max-w-xs text-sidr-800/80">{d}</p>
             </li>
