@@ -119,7 +119,9 @@
 
   /* زجاج */
   .glass {
-    background: linear-gradient(180deg, rgb(60 50 44 / .55), rgb(28 24 21 / .55));
+    background:
+      linear-gradient(115deg, transparent 0 55%, rgb(255 245 235 / .07) 55% 70%, transparent 70%),
+      linear-gradient(180deg, rgb(60 50 44 / .55), rgb(28 24 21 / .55));
     border: 1px solid rgb(255 240 225 / .14);
     box-shadow: inset 0 1px 0 rgb(255 255 255 / .08), 0 18px 40px -20px rgb(0 0 0 / .8);
     backdrop-filter: blur(16px) saturate(1.2); -webkit-backdrop-filter: blur(16px) saturate(1.2);
