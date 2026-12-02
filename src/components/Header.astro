@@ -1,0 +1,98 @@
+---
+import Icon from './Icon.astro';
+import { site, waBase } from '../data/site';
+import { services } from '../data/content';
+const nav = [
+  { href: '/#services', label: 'الخدمات' },
+  { href: '/#packages', label: 'حفل كامل' },
+  { href: '/#work', label: 'أعمالنا' },
+  { href: '/#cities', label: 'المدن' },
+  { href: '/#story', label: 'قصتنا' },
+  { href: '/#faq', label: 'الأسئلة' },
+];
+---
+<header id="top-bar" class="fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,backdrop-filter] duration-500" data-solid="false">
+  <div class="wrap flex h-16 items-center justify-between gap-4 lg:h-20">
+    <a href="/" class="flex shrink-0 items-center" aria-label="كيف الشيوخ — الرئيسية">
+      <img src="/logo/lockup-gold.svg" alt="كيف الشيوخ" width="172" height="58" class="h-11 w-auto lg:h-14" />
+    </a>
+
+    <nav aria-label="القائمة الرئيسية" class="hidden lg:block">
+      <ul class="flex items-center gap-8 font-kufi text-[0.95rem] text-ivory-100/85">
+        {nav.map((n) => (
+          <li><a href={n.href} class="relative py-2 transition-colors hover:text-gold-300 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-center after:scale-x-0 after:bg-gold-400 after:transition-transform after:duration-500 hover:after:scale-x-100">{n.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a href={`tel:${site.phoneIntl}`} class="hidden items-center gap-2 px-3 font-kufi text-sm text-ivory-100/80 transition hover:text-gold-300 md:inline-flex" dir="ltr">
+        <span>{site.phoneDisplay}</span><Icon name="phone" class="size-4" />
+      </a>
+      <a href={waBase('مناسبة')} class="btn btn-gold !hidden !min-h-11 !px-5 !text-[0.95rem] sm:!inline-flex" target="_blank" rel="noopener">
+        <Icon name="whatsapp" class="size-[1.1rem]" /> احجز عبر واتساب
+      </a>
+      <a href={`tel:${site.phoneIntl}`} class="grid size-11 place-items-center rounded-full border border-gold-500/40 text-gold-300 sm:hidden" aria-label={`اتصال ${site.phoneDisplay}`}>
+        <Icon name="phone" class="size-5" />
+      </a>
+      <button id="menu-open" type="button" class="grid size-11 place-items-center rounded-full border border-gold-500/40 text-gold-300 lg:hidden" aria-label="فتح القائمة" aria-expanded="false" aria-controls="menu-panel">
+        <Icon name="menu" class="size-6" />
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- قائمة الجوال: شاشة كاملة بالخدمات التسع -->
+<div id="menu-panel" class="fixed inset-0 z-[60] hidden overflow-y-auto bg-ink/[0.98] backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="القائمة">
+  <div class="wrap flex h-16 items-center justify-between">
+    <img src="/logo/lockup-gold.svg" alt="" width="172" height="58" class="h-11 w-auto" />
+    <button id="menu-close" type="button" class="grid size-11 place-items-center rounded-full border border-gold-500/40 text-gold-300" aria-label="إغلاق القائمة">
+      <Icon name="close" class="size-6" />
+    </button>
+  </div>
+  <div class="wrap pb-36 pt-6">
+    <p class="eyebrow mb-4">خدماتنا</p>
+    <ul class="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-gold-500/20 bg-gold-500/15">
+      {services.map((s) => (
+        <li><a href={`/services/${s.slug}`} class="flex items-center justify-between gap-3 bg-ink px-5 py-4 text-ivory-100 transition hover:bg-sidr-900">
+          <span class="flex items-center gap-4"><span class="font-kufi text-sm text-gold-500/80">{s.no}</span><span class="font-kufi text-[1.05rem]">{s.title}</span></span>
+          <Icon name="arrow" class="size-4 text-gold-400" />
+        </a></li>
+      ))}
+    </ul>
+    <ul class="mt-8 grid grid-cols-2 gap-3 font-kufi">
+      {nav.slice(1).map((n) => (
+        <li><a href={n.href} class="menu-link block rounded-xl border border-ivory-100/10 px-4 py-3.5 text-ivory-100/90">{n.label}</a></li>
+      ))}
+    </ul>
+  </div>
+</div>
+
+<script>
+  const bar = document.getElementById('top-bar')!;
+  const onScroll = () => bar.dataset.solid = String(window.scrollY > 40);
+  onScroll();
+  addEventListener('scroll', onScroll, { passive: true });
+
+  const panel = document.getElementById('menu-panel')!;
+  const openBtn = document.getElementById('menu-open')!;
+  const closeBtn = document.getElementById('menu-close')!;
+  const setOpen = (o: boolean) => {
+    panel.classList.toggle('hidden', !o);
+    document.documentElement.style.overflow = o ? 'hidden' : '';
+    openBtn.setAttribute('aria-expanded', String(o));
+    (o ? closeBtn : openBtn).focus();
+  };
+  openBtn.addEventListener('click', () => setOpen(true));
+  closeBtn.addEventListener('click', () => setOpen(false));
+  panel.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.classList.contains('hidden')) setOpen(false); });
+</script>
+
+<style>
+  #top-bar[data-solid='true'] {
+    background: rgb(11 21 16 / 0.86);
+    backdrop-filter: blur(14px) saturate(1.2);
+    box-shadow: 0 1px 0 rgb(201 162 74 / 0.18);
+  }
+</style>

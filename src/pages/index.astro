@@ -1,0 +1,445 @@
+---
+import { getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+import Img from '../components/Img.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import { site, wa, waBase } from '../data/site';
+import { services, packages, uniforms, faqs } from '../data/content';
+import hero from '../assets/img/hero.jpg';
+import pour from '../assets/img/detail-pour.jpg';
+import w1 from '../assets/img/work-1.jpg';
+import w2 from '../assets/img/work-2.jpg';
+import w3 from '../assets/img/work-3.jpg';
+import w4 from '../assets/img/work-4.jpg';
+import w6 from '../assets/img/work-6.jpg';
+import wMajlis from '../assets/img/work-majlis.jpg';
+
+const heroWidths = [640, 960, 1280, 1680, 2400];
+const heroSizes = '100vw';
+const heroAvif = await getImage({ src: hero, format: 'avif', widths: heroWidths, quality: 60 });
+
+const title = 'كيف الشيوخ | قهوجيين وصبابين وضيافة مناسبات في جدة ومكة والرياض';
+const description = 'كيف الشيوخ للضيافة والمناسبات منذ 2001: قهوجيين وصبابين، ضيافة نسائية، طاقم سعودي للفعاليات الرسمية، كوش وتزيين، بوفيهات وذبائح، شاشات وتراس — حفلك كامل من جهة رسمية واحدة في جدة ومكة والرياض والطائف والشرقية.';
+
+const work = [
+  { img: w1, cat: 'أفراح', title: 'صف القهوجيين عند مدخل قاعة الرجال', alt: 'أربعة قهوجيين بدقلة سوداء مطرزة يصطفون بدلالهم عند مدخل قاعة زواج', span: 'lg:row-span-2' },
+  { img: w2, cat: 'مجالس', title: 'فنجال الضيف الأول', alt: 'يد قهوجي بقفاز أبيض تقدّم فنجال قهوة ذهبية ليد ضيف كبير في السن', span: '' },
+  { img: w3, cat: 'نسائي', title: 'ركن قهوة قسم النساء', alt: 'طاولة ضيافة نسائية بدلال ذهبية وفناجيل بيضاء وورد وردي', span: '' },
+  { img: wMajlis, cat: 'رسمي', title: 'ضيافة مجلس رسمي', alt: 'قهوجي سعودي بقفازات بيضاء يصب القهوة من دلة ذهبية في مجلس فخم', span: 'lg:col-span-2' },
+  { img: w4, cat: 'كشتات', title: 'جلسة شتوية في البر', alt: 'جلسة سدو في البر عند الغروب ودلال على الجمر وفوانيس', span: '' },
+  { img: w6, cat: 'ولائم', title: 'سفرة مفطّحات لعزيمة كبيرة', alt: 'سفرة أرضية طويلة عليها مفطحات وأرز وضيوف بالثياب البيضاء', span: '' },
+];
+
+const why = [
+  { icon: 'star', t: '25 سنة في الميدان', d: 'بدأنا في الرياض عام 2001، ثم 15 سنة في جدة باسم كيف الشيوخ.' },
+  { icon: 'users', t: 'طاقم سعودي مدرّب', d: 'للحفلات الوزارية وكبار الشخصيات، ومعه طاقم نسائي مستقل.' },
+  { icon: 'layers', t: 'حفلك كامل من جهة واحدة', d: 'قهوة وطاقم وكوش وبوفيه وشاشات — منسّق واحد ومسؤول واحد.' },
+  { icon: 'shield', t: 'رسمي وبفواتير ضريبية', d: `تحت مظلة ${site.parent} بسجل تجاري ورقم ضريبي.` },
+] as const;
+
+const steps = [
+  { n: '١', t: 'تخبرنا', d: 'نوع المناسبة والتاريخ والمدينة وعدد الضيوف.' },
+  { n: '٢', t: 'نقترح', d: 'الطاقم والزي والتقديمات والتجهيز المناسب.' },
+  { n: '٣', t: 'عرض مكتوب', d: 'سعر واضح ومفصّل في نفس اليوم.' },
+  { n: '٤', t: 'ننفّذ', d: 'نصل قبل الموعد ونسلّمك مناسبة تليق بضيوفك.' },
+];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': ['LocalBusiness', 'FoodEstablishment'],
+    '@id': `${site.url}/#business`,
+    name: site.fullName,
+    alternateName: [site.name, site.latinName],
+    url: site.url,
+    logo: `${site.url}/logo/seal-gold.svg`,
+    image: `${site.url}/og/og-home.jpg`,
+    description,
+    telephone: site.phoneIntl,
+    foundingDate: String(site.founded),
+    priceRange: '$$',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: site.address.street,
+      addressLocality: site.address.city,
+      addressRegion: 'منطقة مكة المكرمة',
+      postalCode: site.address.postal,
+      addressCountry: site.address.country,
+    },
+    areaServed: site.cities.map((c) => ({ '@type': 'City', name: c.name })),
+    parentOrganization: {
+      '@type': 'Organization',
+      name: site.parent,
+      identifier: [
+        { '@type': 'PropertyValue', propertyID: 'CR', value: site.cr },
+        { '@type': 'PropertyValue', propertyID: 'VAT', value: site.vat },
+      ],
+      vatID: site.vat,
+    },
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'خدمات الضيافة والمناسبات',
+      itemListElement: services.map((s) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: s.title, description: s.short, url: `${site.url}/services/${s.slug}` },
+      })),
+    },
+    contactPoint: { '@type': 'ContactPoint', telephone: site.phoneIntl, contactType: 'reservations', availableLanguage: 'ar' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${site.url}/#website`,
+    url: site.url,
+    name: site.fullName,
+    inLanguage: 'ar-SA',
+    publisher: { '@id': `${site.url}/#business` },
+  },
+];
+---
+<Base {title} {description} {schema} preloadImage={{ srcset: heroAvif.srcSet.attribute, sizes: heroSizes, type: 'image/avif' }}>
+  <Header />
+  <main id="main">
+
+    <!-- ===================== 1. الهيرو ===================== -->
+    <section class="relative isolate overflow-hidden bg-ink" aria-labelledby="hero-title">
+      <div class="absolute inset-0 -z-10 h-[62svh] min-h-[420px] md:h-full">
+        <Img src={hero} alt="قهوجي سعودي بدقلة سوداء مطرزة وقفازات بيضاء يصب القهوة السعودية الذهبية في فنجال داخل مجلس فخم" widths={heroWidths} sizes={heroSizes} priority quality={60} class="hero-img h-full w-full object-cover object-[22%_30%] md:object-[30%_center]" />
+        <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/35 to-ink/10 md:bg-gradient-to-l md:from-ink md:via-ink/70 md:to-ink/0"></div>
+        <div class="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-ink/80 to-transparent"></div>
+      </div>
+
+      <div class="wrap relative flex min-h-[100svh] flex-col justify-end pb-10 pt-[46svh] md:min-h-[min(100svh,980px)] md:justify-center md:pb-28 md:pt-32">
+        <div class="max-w-[38rem] md:max-w-[34rem] lg:max-w-[38rem]">
+          <p class="eyebrow hero-in" style="--d:0ms">منذ 2001 · جدة ومكة والرياض</p>
+          <h1 id="hero-title" class="h-display hero-in mt-5 text-[2.6rem] leading-[1.25] sm:text-6xl lg:text-[4.6rem]" style="--d:120ms">
+            <span class="gold-text">ضيافة تليق</span><br />بمقام ضيوفك
+          </h1>
+          <p class="hero-in mt-6 max-w-[34rem] text-[1.0625rem] leading-9 text-ivory-100/85 sm:text-lg" style="--d:240ms">
+            قهوجيين وصبابين، وضيافة نسائية، وطاقم سعودي للفعاليات الرسمية، وكوش وبوفيهات وتجهيز كامل —
+            <strong class="font-medium text-ivory-100">حفلك كامل من جهة رسمية واحدة.</strong>
+          </p>
+          <div class="hero-in mt-9 flex flex-col gap-3 sm:flex-row" style="--d:360ms">
+            <a href={waBase('مناسبة')} target="_blank" rel="noopener" class="btn btn-gold"><Icon name="whatsapp" /> اطلب عرض سعر على واتساب</a>
+            <a href={`tel:${site.phoneIntl}`} class="btn btn-ghost"><Icon name="phone" /> اتصل <span dir="ltr">{site.phoneDisplay}</span></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- شريط الثقة -->
+      <div class="relative border-t border-gold-500/15 bg-ink/70 backdrop-blur-md">
+        <dl class="wrap grid grid-cols-2 divide-gold-500/15 py-2 md:grid-cols-4 md:divide-x md:divide-x-reverse md:py-0">
+          {[
+            ['25', 'سنة خبرة منذ 2001'],
+            ['رجالي ونسائي', 'طاقم مستقل لكل قسم'],
+            ['5', 'مدن نخدمها'],
+            ['رسمي', 'سجل تجاري وفاتورة ضريبية'],
+          ].map(([v, l]) => (
+            <div class="flex flex-col items-center gap-1 px-3 py-4 text-center md:py-7">
+              <dt class="order-2 text-[0.82rem] text-ivory-100/70 sm:text-sm">{l}</dt>
+              <dd class="h-display order-1 text-2xl text-gold-300 sm:text-[1.9rem]">{v}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <!-- ===================== 2. الخدمات ===================== -->
+    <section id="services" class="light relative py-20 md:py-28" aria-labelledby="services-title">
+      <div class="wrap">
+        <div class="reveal flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div class="max-w-2xl">
+            <p class="eyebrow">خدماتنا التسع</p>
+            <h2 id="services-title" class="h-section mt-4 text-sidr-900">كل ما يحتاجه حفلك<br class="hidden sm:block" /> من جهة واحدة</h2>
+          </div>
+          <p class="max-w-sm text-sidr-800/80">اختر الخدمة لتعرف تفاصيلها، أو اطلبها مباشرة على واتساب برسالة جاهزة باسمها.</p>
+        </div>
+
+        <ul class="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 md:mt-16 md:gap-x-8 md:gap-y-14 lg:grid-cols-3">
+          {services.map((s, i) => (
+            <li class="reveal group relative flex flex-col" style={`transition-delay:${(i % 3) * 90}ms`}>
+              <a href={`/services/${s.slug}`} class="block overflow-hidden rounded-[1.1rem] bg-ivory-200 md:rounded-[1.4rem]" aria-label={`${s.title} — تفاصيل أكثر`} tabindex="-1">
+                <Img src={s.img} alt={s.alt} widths={[360, 560, 800]} sizes="(min-width:1024px) 400px, 50vw" class="aspect-[4/5] w-full object-cover transition-transform duration-[1.4s] ease-[var(--ease-lux)] group-hover:scale-[1.04] md:aspect-[4/3]" />
+              </a>
+              <div class="mt-4 flex items-start gap-3 md:mt-6">
+                <span class="mt-1 font-kufi text-xs text-gold-700 md:text-sm" aria-hidden="true">{s.no}</span>
+                <div class="min-w-0 flex-1">
+                  <h3 class="font-kufi text-[1.05rem] font-semibold leading-snug text-sidr-900 md:text-[1.3rem]"><a href={`/services/${s.slug}`} class="after:absolute after:inset-0 after:content-[''] md:after:hidden">{s.title}</a></h3>
+                  <p class="mt-2 hidden text-[0.97rem] leading-7 text-sidr-800/80 md:block">{s.short}</p>
+                  <ul class="mt-3 hidden flex-wrap gap-1.5 md:flex" aria-label="وسوم">
+                    {s.tags.map((t) => <li class="rounded-full border border-sidr-900/15 px-2.5 py-0.5 text-[0.8rem] text-sidr-800">{t}</li>)}
+                  </ul>
+                  <div class="relative z-10 mt-3 flex items-center gap-4 md:mt-5">
+                    <a href={`/services/${s.slug}`} class="inline-flex items-center gap-1.5 font-kufi text-[0.9rem] font-medium text-sidr-900 underline decoration-gold-500/60 decoration-1 underline-offset-[6px] transition hover:decoration-gold-600">تفاصيل أكثر <Icon name="arrow" class="size-3.5" /></a>
+                    <a href={waBase(s.title)} target="_blank" rel="noopener" class="grid size-9 place-items-center rounded-full bg-sidr-900 text-gold-300 transition hover:bg-sidr-700" aria-label={`اطلب ${s.title} على واتساب`}><Icon name="whatsapp" class="size-4" /></a>
+                  </div>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== 3. حفل كامل ===================== -->
+    <section id="packages" class="grain relative overflow-hidden bg-sidr-900 py-20 md:py-28" aria-labelledby="packages-title">
+      <div class="pointer-events-none absolute -top-40 start-1/2 size-[46rem] -translate-x-1/2 rounded-full bg-gold-500/[0.07] blur-3xl"></div>
+      <div class="wrap relative">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <p class="eyebrow justify-center">حفل كامل</p>
+          <h2 id="packages-title" class="h-section mt-4"><span class="gold-text">ثلاث باقات</span> تبدأ منها</h2>
+          <p class="mt-5 text-ivory-100/75">كل باقة نفصّلها على عدد ضيوفك ومكان مناسبتك، والسعر في عرض مكتوب.</p>
+        </div>
+
+        <ul class="mt-14 grid gap-6 md:mt-16 lg:grid-cols-3 lg:gap-8">
+          {packages.map((p, i) => (
+            <li class={`reveal frame group relative flex flex-col overflow-hidden rounded-[1.4rem] bg-sidr-950 p-2.5 ${p.featured ? 'lg:-translate-y-6' : ''}`} style={`transition-delay:${i * 110}ms`}>
+              <div class="relative overflow-hidden rounded-[1rem]">
+                <Img src={p.img} alt={p.alt} widths={[420, 640, 900]} sizes="(min-width:1024px) 400px, 100vw" class="aspect-[4/3] w-full object-cover transition-transform duration-[1.4s] ease-[var(--ease-lux)] group-hover:scale-[1.04] lg:aspect-[4/5]" />
+                <div class="absolute inset-0 bg-gradient-to-t from-sidr-950 via-sidr-950/10 to-transparent"></div>
+                {p.featured && <span class="absolute start-4 top-4 rounded-full bg-gold-500 px-3 py-1 font-kufi text-xs font-semibold text-ink">الأكثر طلباً</span>}
+                <div class="absolute inset-x-0 bottom-0 p-6">
+                  <p class="font-kufi text-sm text-gold-300/90">باقة 0{i + 1}</p>
+                  <h3 class="h-display mt-1 text-[1.9rem] text-ivory-50">{p.name}</h3>
+                </div>
+              </div>
+              <div class="flex flex-1 flex-col px-4 pb-4 pt-5 md:px-5">
+                <p class="text-[0.95rem] text-ivory-100/70">{p.fit}</p>
+                <ul class="mt-5 space-y-3">
+                  {p.items.map((it) => (
+                    <li class="flex items-start gap-3 text-[0.97rem] text-ivory-100/90"><Icon name="check" class="mt-1 size-4 shrink-0 text-gold-400" />{it}</li>
+                  ))}
+                </ul>
+                <a href={wa(`السلام عليكم، أرغب في باقة «${p.name}» من كيف الشيوخ\nالتاريخ: \nالمدينة: \nعدد الضيوف: `)} target="_blank" rel="noopener" class={`btn mt-7 w-full ${p.featured ? 'btn-gold' : 'btn-ghost'}`}><Icon name="whatsapp" /> اطلب هذه الباقة</a>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== 4. أعمالنا ===================== -->
+    <section id="work" class="bg-ink py-20 md:py-28" aria-labelledby="work-title">
+      <div class="wrap">
+        <div class="reveal flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p class="eyebrow">من أعمالنا</p>
+            <h2 id="work-title" class="h-section mt-4">لحظات صنعناها<br class="sm:hidden" /> مع ضيوفنا</h2>
+          </div>
+          <a href="/portfolio" class="inline-flex items-center gap-2 font-kufi text-gold-300 underline decoration-gold-500/50 underline-offset-8 hover:decoration-gold-300">كل الأعمال <Icon name="arrow" class="size-4" /></a>
+        </div>
+        <ul class="mt-12 grid auto-rows-[15rem] grid-cols-2 gap-3 md:mt-14 md:auto-rows-[17rem] md:gap-4 lg:grid-cols-4">
+          {work.map((w, i) => (
+            <li class={`reveal group relative overflow-hidden rounded-[1rem] ${w.span} ${i === 0 ? 'row-span-2' : ''} ${i === 3 ? 'col-span-2' : ''}`} style={`transition-delay:${(i % 4) * 80}ms`}>
+              <Img src={w.img} alt={w.alt} widths={[400, 700, 1000]} sizes="(min-width:1024px) 25vw, 50vw" class="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.6s] ease-[var(--ease-lux)] group-hover:scale-[1.05]" />
+              <div class="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/0 to-transparent"></div>
+              <div class="absolute inset-x-0 bottom-0 p-4 md:p-5">
+                <p class="font-kufi text-xs text-gold-300">{w.cat}</p>
+                <p class="mt-1 text-[0.95rem] font-medium leading-snug text-ivory-50 md:text-base">{w.title}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== 6. لماذا كيف الشيوخ ===================== -->
+    <section class="light relative overflow-hidden py-20 md:py-28" aria-labelledby="why-title">
+      <div class="wrap grid items-center gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-20">
+        <div class="reveal relative order-2 lg:order-1">
+          <div class="frame overflow-hidden rounded-[1.6rem] p-2.5">
+            <Img src={pour} alt="القهوة السعودية بلونها الذهبي تُصب من دلة نحاسية في فنجال أبيض بحافة ذهبية مع حبات الهيل" widths={[480, 720, 1000]} sizes="(min-width:1024px) 560px, 100vw" class="aspect-[4/5] w-full rounded-[1.1rem] object-cover md:aspect-square" />
+          </div>
+          <figure class="absolute -bottom-6 start-6 max-w-[15rem] rounded-2xl bg-sidr-900 p-5 text-ivory-100 shadow-2xl shadow-sidr-900/30 md:-start-6">
+            <blockquote class="h-display text-xl leading-9 text-gold-300">«القهوة عندنا أصول، مو مشروب.»</blockquote>
+            <figcaption class="mt-2 text-sm text-ivory-100/70">— أبو محسن، مؤسس كيف الشيوخ</figcaption>
+          </figure>
+        </div>
+        <div class="order-1 lg:order-2">
+          <div class="reveal">
+            <p class="eyebrow">لماذا كيف الشيوخ</p>
+            <h2 id="why-title" class="h-section mt-4 text-sidr-900">خبرة ربع قرن<br /> في خدمة الضيف</h2>
+          </div>
+          <ul class="mt-10 grid gap-x-8 gap-y-9 sm:grid-cols-2">
+            {why.map((w, i) => (
+              <li class="reveal" style={`transition-delay:${i * 90}ms`}>
+                <span class="grid size-12 place-items-center rounded-full border border-gold-600/40 text-gold-700"><Icon name={w.icon} class="size-[1.35rem]" /></span>
+                <h3 class="mt-4 font-kufi text-lg font-semibold text-sidr-900">{w.t}</h3>
+                <p class="mt-2 text-[0.97rem] leading-7 text-sidr-800/80">{w.d}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 7. كيف نعمل + النموذج ===================== -->
+    <section id="quote" class="bg-ivory-200 py-20 text-sidr-900 md:py-28" aria-labelledby="quote-title">
+      <div class="wrap grid gap-14 lg:grid-cols-2 lg:gap-20">
+        <div class="reveal">
+          <p class="eyebrow !text-gold-700">كيف نعمل</p>
+          <h2 id="quote-title" class="h-section mt-4">من رسالة واحدة<br /> إلى مناسبة كاملة</h2>
+          <ol class="mt-10 space-y-0">
+            {steps.map((s, i) => (
+              <li class="relative flex gap-5 pb-8 last:pb-0">
+                {i < steps.length - 1 && <span class="absolute start-[1.35rem] top-12 bottom-1 w-px bg-sidr-900/15" aria-hidden="true"></span>}
+                <span class="h-display grid size-11 shrink-0 place-items-center rounded-full bg-sidr-900 text-xl text-gold-300">{s.n}</span>
+                <div class="pt-1.5">
+                  <h3 class="font-kufi text-lg font-semibold">{s.t}</h3>
+                  <p class="mt-1 text-sidr-800/80">{s.d}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div class="reveal rounded-[1.6rem] bg-ivory-50 p-6 shadow-[0_30px_80px_-40px_rgb(19_38_28/0.45)] ring-1 ring-sidr-900/5 md:p-10">
+          <h3 class="h-display text-[1.9rem] text-sidr-900">اطلب عرض سعر</h3>
+          <p class="mb-7 mt-2 text-sidr-800/80">أربع خانات فقط، ونرد عليك بعرض مكتوب.</p>
+          <QuoteForm />
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 8. الأزياء ===================== -->
+    <section class="bg-sidr-950 py-20 md:py-28" aria-labelledby="uni-title">
+      <div class="wrap">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <p class="eyebrow justify-center">الأزياء</p>
+          <h2 id="uni-title" class="h-section mt-4">زيّ موحّد <span class="gold-text">تختاره أنت</span></h2>
+          <p class="mt-5 text-ivory-100/75">حدّد الزي المناسب لمناسبتك في طلبك، ويحضر الطاقم كله بمظهر واحد مرتب.</p>
+        </div>
+        <ul class="mt-14 grid grid-cols-2 gap-4 md:gap-6 lg:grid-cols-4">
+          {uniforms.map((u, i) => (
+            <li class="reveal group" style={`transition-delay:${i * 90}ms`}>
+              <div class="overflow-hidden rounded-[1.1rem] ring-1 ring-gold-500/15">
+                <Img src={u.img} alt={u.alt} widths={[320, 480, 720]} sizes="(min-width:1024px) 300px, 50vw" class="aspect-[3/4] w-full object-cover transition-transform duration-[1.4s] ease-[var(--ease-lux)] group-hover:scale-[1.04]" />
+              </div>
+              <h3 class="mt-4 font-kufi text-[1.05rem] font-semibold text-ivory-50 md:text-lg">{u.name}</h3>
+              <p class="mt-1 text-sm text-ivory-100/70">{u.note}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== 9. المدن ===================== -->
+    <section id="cities" class="relative border-t border-gold-500/10 bg-sidr-900 py-20 md:py-24" aria-labelledby="cities-title">
+      <div class="wrap grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
+        <div class="reveal">
+          <p class="eyebrow">نخدم في</p>
+          <h2 id="cities-title" class="h-section mt-4">من جدة<br /> إلى مدن المملكة</h2>
+          <p class="mt-5 max-w-md text-ivory-100/75">مقرنا في حي المروة بجدة، وطاقمنا يصل إلى مناسبتك في المدن الخمس — احجز مبكراً للمناسبات خارج جدة.</p>
+        </div>
+        <ul class="grid grid-cols-1 gap-px overflow-hidden rounded-[1.4rem] border border-gold-500/20 bg-gold-500/20 sm:grid-cols-2">
+          {site.cities.map((c, i) => (
+            <li class={`reveal bg-sidr-900 ${i === 0 ? 'sm:col-span-2' : ''}`} style={`transition-delay:${i * 70}ms`}>
+              <a href={`/cities/${c.slug}`} class="group flex items-center justify-between gap-4 px-6 py-6 transition hover:bg-sidr-800">
+                <span>
+                  <span class="h-display block text-[1.7rem] text-ivory-50">{c.name}</span>
+                  <span class="text-sm text-ivory-100/70">{c.note}</span>
+                </span>
+                <span class="grid size-10 place-items-center rounded-full border border-gold-500/30 text-gold-300 transition group-hover:bg-gold-500 group-hover:text-ink"><Icon name="arrow" class="size-4" /></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== 11. قصتنا ===================== -->
+    <section id="story" class="light relative overflow-hidden py-20 md:py-28" aria-labelledby="story-title">
+      <div class="wrap">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <p class="eyebrow justify-center">قصتنا</p>
+          <h2 id="story-title" class="h-section mt-4 text-sidr-900">ربع قرن من الفنجال الأول</h2>
+        </div>
+        <ol class="relative mx-auto mt-14 grid max-w-5xl gap-10 md:grid-cols-3 md:gap-8">
+          <span class="absolute inset-x-[16%] top-[1.6rem] hidden h-px bg-gold-600/35 md:block" aria-hidden="true"></span>
+          {[
+            ['2001', 'البداية في الرياض', 'عشر سنوات في حي المرسلات نخدم المجالس والأفراح.'],
+            ['جدة', 'كيف الشيوخ', 'خمس عشرة سنة في جدة باسم عرفه الناس: كيف الشيوخ.'],
+            ['اليوم', 'تحت مظلة ميقاف', `نعمل رسمياً تحت ${site.parent} — سجل وفواتير وتعاقد مع الجهات.`],
+          ].map(([y, t, d], i) => (
+            <li class="reveal relative text-center" style={`transition-delay:${i * 120}ms`}>
+              <span class="h-display relative mx-auto grid h-[3.2rem] min-w-[5.5rem] place-items-center rounded-full bg-sidr-900 px-5 text-xl text-gold-300 ring-8 ring-ivory-100">{y}</span>
+              <h3 class="mt-5 font-kufi text-lg font-semibold text-sidr-900">{t}</h3>
+              <p class="mx-auto mt-2 max-w-xs text-sidr-800/80">{d}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== 12. الأسئلة ===================== -->
+    <section id="faq" class="light border-t border-sidr-900/10 py-20 md:py-28" aria-labelledby="faq-title">
+      <div class="wrap grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+        <div class="reveal">
+          <p class="eyebrow">أسئلة شائعة</p>
+          <h2 id="faq-title" class="h-section mt-4 text-sidr-900">قبل أن تسأل</h2>
+          <p class="mt-5 max-w-sm text-sidr-800/80">ما وجدت جوابك؟ اسألنا مباشرة على واتساب ونرد عليك.</p>
+          <a href={waBase('استفسار')} target="_blank" rel="noopener" class="btn btn-dark mt-7"><Icon name="whatsapp" class="size-5 text-gold-400" /> اسألنا على واتساب</a>
+        </div>
+        <div class="divide-y divide-sidr-900/12 border-y border-sidr-900/12">
+          {faqs.map((f, i) => (
+            <details class="faq reveal group py-1" name="faq" open={i === 0}>
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 font-kufi text-[1.08rem] font-semibold text-sidr-900 marker:hidden md:text-xl">
+                {f.q}
+                <span class="grid size-9 shrink-0 place-items-center rounded-full border border-sidr-900/20 text-sidr-900 transition-transform duration-500 group-open:rotate-45"><Icon name="plus" class="size-4" /></span>
+              </summary>
+              <p class="max-w-2xl pb-6 leading-8 text-sidr-800/85">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 13. الدعوة الأخيرة ===================== -->
+    <section class="relative isolate overflow-hidden bg-ink py-24 text-center md:py-32" aria-labelledby="cta-title">
+      <div class="absolute inset-0 -z-10 opacity-40">
+        <Img src={w1} alt="" widths={[640, 1200, 1800]} sizes="100vw" class="h-full w-full object-cover" />
+      </div>
+      <div class="absolute inset-0 -z-10 bg-gradient-to-b from-ink via-ink/80 to-ink"></div>
+      <div class="wrap reveal">
+        <img src="/logo/mark-gold.svg" alt="" width="88" height="88" loading="lazy" class="mx-auto size-20 opacity-90" />
+        <h2 id="cta-title" class="h-display mx-auto mt-8 max-w-3xl text-4xl leading-[1.35] md:text-6xl">جاهزون <span class="gold-text">لمناسبتك</span></h2>
+        <p class="mx-auto mt-5 max-w-xl text-ivory-100/75">أرسل لنا تفاصيل مناسبتك اليوم، ونرد عليك بعرض سعر مكتوب وواضح.</p>
+        <div class="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
+          <a href={waBase('مناسبة')} target="_blank" rel="noopener" class="btn btn-gold"><Icon name="whatsapp" /> احجز عبر واتساب</a>
+          <a href={`tel:${site.phoneIntl}`} class="btn btn-ghost"><Icon name="phone" /> <span dir="ltr">{site.phoneDisplay}</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+
+  <!-- شريط الجوال الثابت -->
+  <nav aria-label="تواصل سريع" class="fixed inset-x-0 bottom-0 z-40 border-t border-gold-500/20 bg-ink/92 pb-[env(safe-area-inset-bottom)] backdrop-blur-lg lg:hidden">
+    <ul class="grid grid-cols-3">
+      <li><a href={waBase('مناسبة')} target="_blank" rel="noopener" class="flex h-16 flex-col items-center justify-center gap-1 font-kufi text-[0.8rem] text-gold-300"><Icon name="whatsapp" class="size-5" />واتساب</a></li>
+      <li><a href={`tel:${site.phoneIntl}`} class="flex h-16 flex-col items-center justify-center gap-1 border-x border-gold-500/15 font-kufi text-[0.8rem] text-ivory-100"><Icon name="phone" class="size-5" />اتصال</a></li>
+      <li><a href="#quote" class="flex h-16 flex-col items-center justify-center gap-1 font-kufi text-[0.8rem] text-ivory-100"><Icon name="doc" class="size-5" />عرض سعر</a></li>
+    </ul>
+  </nav>
+
+  <script>
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+  </script>
+</Base>
+
+<style>
+  .hero-in { animation: heroIn 1.2s var(--ease-lux) both; animation-delay: var(--d, 0ms); }
+  @keyframes heroIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  :global(.hero-img) { animation: heroZoom 14s ease-out both; }
+  @keyframes heroZoom { from { transform: scale(1.06); } to { transform: scale(1); } }
+  .faq summary::-webkit-details-marker { display: none; }
+</style>

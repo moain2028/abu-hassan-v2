@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://keifshuyukh.com/sitemap-index.xml
