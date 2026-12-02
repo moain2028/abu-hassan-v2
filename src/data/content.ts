@@ -1,12 +1,12 @@
-import qahwajiin from '../assets/img/svc-qahwajiin.jpg';
-import qahwajiyat from '../assets/img/svc-qahwajiyat.jpg';
-import vip from '../assets/img/svc-vip.jpg';
-import kosha from '../assets/img/svc-kosha.jpg';
-import screens from '../assets/img/svc-screens.jpg';
-import buffet from '../assets/img/svc-buffet.jpg';
-import taqdimat from '../assets/img/svc-taqdimat.jpg';
-import conference from '../assets/img/svc-conference.jpg';
-import milka from '../assets/img/svc-milka.jpg';
+import qahwajiin from '../assets/img/p-qahwajiin.jpg';
+import qahwajiyat from '../assets/img/p-qahwajiyat.jpg';
+import vip from '../assets/img/p-vip.jpg';
+import kosha from '../assets/img/p-kosha.jpg';
+import screens from '../assets/img/p-screens.jpg';
+import buffet from '../assets/img/p-buffet.jpg';
+import taqdimat from '../assets/img/p-taqdimat.jpg';
+import conference from '../assets/img/p-conference.jpg';
+import milka from '../assets/img/p-milka.jpg';
 import pkgMajlis from '../assets/img/pkg-majlis.jpg';
 import pkgWedding from '../assets/img/pkg-wedding.jpg';
 import pkgFormal from '../assets/img/pkg-formal.jpg';
@@ -19,47 +19,47 @@ export const services = [
   {
     slug: 'qahwajiin', no: '01', title: 'قهوجيين وصبابين', short: 'طاقم رجالي بزي موحّد يستقبل ضيوفك ويصب القهوة بأصولها.',
     tags: ['دقلة', 'بشت', 'مباشرين'], img: qahwajiin,
-    alt: 'قهوجي سعودي بدقلة سوداء مطرزة يحمل دلة نحاسية عند مدخل قاعة',
+    alt: 'دلة نحاسية سعودية تقليدية بمنقار طويل',
   },
   {
     slug: 'qahwajiyat', no: '02', title: 'ضيافة نسائية', short: 'قهوجيات وصبابات ومباشرات لقسم النساء، بخصوصية تامة.',
     tags: ['قهوجيات', 'صبابات', 'مباشرات'], img: qahwajiyat,
-    alt: 'يدا مضيفة بزي أسود مطرز بالذهب تصب القهوة في فنجال أبيض بجانب الورد',
+    alt: 'دلة ذهبية وفنجالان على صينية مع وردة بيضاء',
   },
   {
-    slug: 'taqm-saudi', no: '03', title: 'طاقم سعودي للفعاليات الرسمية', short: 'طاقم سعودي مدرّب على البروتوكول للحفلات الوزارية وكبار الشخصيات.',
+    slug: 'taqm-saudi', no: '03', title: 'طاقم سعودي للرسميات', short: 'طاقم سعودي مدرّب على البروتوكول للحفلات الوزارية وكبار الشخصيات.',
     tags: ['VIP', 'بروتوكول', 'جهات حكومية'], img: vip,
-    alt: 'طاقم ضيافة سعودي بالبشوت يقدم القهوة لضيوف حفل رسمي',
+    alt: 'بشت أسود بحاشية ذهبية عريضة',
   },
   {
     slug: 'kosha-tazyin', no: '04', title: 'كوش وتزيين قاعات', short: 'كوشة وممر وستائر وإضاءة وورد، تركيب وفك على مسؤوليتنا.',
     tags: ['كوشة', 'ممرات', 'ورد'], img: kosha,
-    alt: 'كوشة زواج بيضاء وذهبية يتقدمها ممر من الورد الأبيض',
+    alt: 'منسق ورد أبيض طويل على قاعدة ذهبية',
   },
   {
     slug: 'shashat-truss', no: '05', title: 'شاشات وتراس ومسرح', short: 'شاشات LED وهياكل تراس وإضاءة وصوت للمؤتمرات والحفلات.',
     tags: ['LED', 'تراس', 'إضاءة'], img: screens,
-    alt: 'مسرح فعالية بشاشة LED كبيرة على هيكل تراس وإضاءة',
+    alt: 'جهاز إضاءة مسرح متحرك على هيكل تراس',
   },
   {
     slug: 'buffet-thabaeh', no: '06', title: 'بوفيهات وذبائح', short: 'مندي وكبسة وذبائح كاملة وبوفيه مفتوح بسخانات نحاسية.',
     tags: ['ذبائح', 'مندي', 'بوفيه مفتوح'], img: buffet,
-    alt: 'بوفيه سعودي فيه ذبائح على أرز ومقبلات في سخانات نحاسية',
+    alt: 'سخان بوفيه نحاسي فيه أرز بالزعفران',
   },
   {
     slug: 'taqdimat', no: '07', title: 'التقديمات والعُدّة', short: 'قهوة وشاي وتمور فاخرة وحلا ومعجنات، ودلال وفناجيل وصواني.',
     tags: ['قهوة', 'تمور', 'حلا'], img: taqdimat,
-    alt: 'دلة نحاسية وفناجيل قهوة سعودية ذهبية اللون مع تمر ومعمول',
+    alt: 'تمر سكري فاخر وفنجال قهوة سعودية ذهبية',
   },
   {
-    slug: 'mutamarat-sharikat', no: '08', title: 'المؤتمرات والشركات', short: 'كوفي بريك وركن ضيافة للمعارض والاجتماعات والافتتاحات.',
+    slug: 'mutamarat-sharikat', no: '08', title: 'كوفي بريك وشركات', short: 'كوفي بريك وركن ضيافة للمعارض والاجتماعات والافتتاحات.',
     tags: ['كوفي بريك', 'معارض', 'افتتاحات'], img: conference,
-    alt: 'ركن قهوة في بهو فندق أثناء مؤتمر ومضيف سعودي يصب القهوة',
+    alt: 'ترمس قهوة وفناجيل ومعجنات لكوفي بريك',
   },
   {
     slug: 'afrah-milka', no: '09', title: 'الأفراح والملكات', short: 'تجهيز مجلس الملكة والزواج بالكامل: استقبال وقهوة وبخور وورد.',
     tags: ['ملكة', 'زواج', 'بخور'], img: milka,
-    alt: 'مجلس ملكة فاخر بكنب عاجي وورد أبيض ودلال وفناجيل',
+    alt: 'مبخرة نحاسية يتصاعد منها دخان البخور',
   },
 ] as const;
 

@@ -6,33 +6,33 @@ const types = ['زواج', 'ملكة', 'مجلس أو عزيمة', 'فعالية
 <form id="quote-form" class="grid gap-4" novalidate data-wa={site.waNumber}>
   <div class="grid gap-4 sm:grid-cols-2">
     <label class="grid gap-2">
-      <span class="font-kufi text-sm text-sidr-800">نوع المناسبة</span>
+      <span class="font-kufi text-sm text-char-700">نوع المناسبة</span>
       <select name="type" required class="field">
         <option value="" disabled selected>اختر</option>
         {types.map((t) => <option>{t}</option>)}
       </select>
     </label>
     <label class="grid gap-2">
-      <span class="font-kufi text-sm text-sidr-800">المدينة</span>
+      <span class="font-kufi text-sm text-char-700">المدينة</span>
       <select name="city" required class="field">
         <option value="" disabled selected>اختر</option>
         {site.cities.map((c) => <option>{c.name}</option>)}
       </select>
     </label>
     <label class="grid gap-2">
-      <span class="font-kufi text-sm text-sidr-800">التاريخ</span>
+      <span class="font-kufi text-sm text-char-700">التاريخ</span>
       <input name="date" type="date" required class="field" />
     </label>
     <label class="grid gap-2">
-      <span class="font-kufi text-sm text-sidr-800">عدد الضيوف تقريباً</span>
+      <span class="font-kufi text-sm text-char-700">عدد الضيوف تقريباً</span>
       <input name="guests" type="number" inputmode="numeric" min="10" step="10" placeholder="مثلاً 200" required class="field" />
     </label>
   </div>
   <p id="quote-error" class="hidden text-sm text-[#9B2C1F]" role="alert">فضلاً أكمل الخانات الأربع.</p>
-  <button type="submit" class="btn btn-dark mt-2 w-full sm:w-auto sm:justify-self-start">
-    <Icon name="whatsapp" class="size-5 text-gold-400" /> أرسل التفاصيل على واتساب
+  <button type="submit" class="btn btn-burg mt-2 w-full sm:w-auto sm:justify-self-start">
+    <Icon name="whatsapp" class="size-5 " /> أرسل التفاصيل على واتساب
   </button>
-  <p class="text-sm text-sidr-800/80">يفتح واتساب والرسالة جاهزة بتفاصيلك — بلا تسجيل ولا انتظار.</p>
+  <p class="text-sm text-char-700/80">يفتح واتساب والرسالة جاهزة بتفاصيلك — بلا تسجيل ولا انتظار.</p>
 </form>
 
 <script>
@@ -51,10 +51,10 @@ const types = ['زواج', 'ملكة', 'مجلس أو عزيمة', 'فعالية
 <style>
   .field {
     width: 100%; min-height: 3.25rem; padding: .7rem 1rem; border-radius: .9rem;
-    background: #fff; color: var(--color-sidr-900);
+    background: #fff; color: var(--color-char-900);
     border: 1px solid rgb(19 38 28 / .18);
     font: inherit; font-size: 1rem;
     transition: border-color .3s, box-shadow .3s;
   }
-  .field:focus { outline: none; border-color: var(--color-gold-600); box-shadow: 0 0 0 4px rgb(201 162 74 / .22); }
+  .field:focus { outline: none; border-color: var(--color-copper-500); box-shadow: 0 0 0 4px rgb(201 162 74 / .22); }
 </style>
