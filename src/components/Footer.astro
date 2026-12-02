@@ -4,11 +4,11 @@ import { site, waBase } from '../data/site';
 import { services } from '../data/content';
 const year = new Date().getFullYear();
 ---
-<footer class="relative overflow-hidden bg-ink pb-28 pt-20 text-cream-100/75 lg:pb-12">
+<footer class="relative overflow-hidden bg-ink pb-24 pt-12 text-cream-100/75 lg:pb-10 lg:pt-16">
   <div class="plaque-band absolute inset-x-0 top-0"></div>
-  <div class="wrap grid gap-12 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
-    <div>
-      <img src="/brand/web-lockup-dark.svg" alt="كيف الشيوخ" width="180" height="62" loading="lazy" class="h-14 w-auto" />
+  <div class="wrap grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-[1.3fr_1fr_1fr_1fr] lg:gap-12">
+    <div class="col-span-2 lg:col-span-1">
+      <img src="/brand/ks-logo-copper.svg" alt="كيف الشيوخ" width="182" height="66" loading="lazy" class="h-14 w-auto" />
       <p class="mt-6 max-w-sm text-[0.95rem] leading-8">كيف الشيوخ — إحدى علامات {site.parent}. ضيافة سعودية للمناسبات منذ {site.founded}.</p>
       <dl class="mt-6 space-y-1.5 text-sm">
         <div class="flex gap-2"><dt class="text-cream-100/70">السجل التجاري:</dt><dd class="font-medium tabular-nums text-cream-100/90">{site.cr}</dd></div>
@@ -17,19 +17,19 @@ const year = new Date().getFullYear();
     </div>
     <nav aria-label="روابط الخدمات">
       <h2 class="font-kufi text-base text-copper-300">الخدمات</h2>
-      <ul class="mt-5 space-y-2.5 text-[0.95rem]">
+      <ul class="mt-4 space-y-2 text-[0.92rem]">
         {services.map((s) => <li><a class="transition hover:text-copper-200" href={`/services/${s.slug}`}>{s.title}</a></li>)}
       </ul>
     </nav>
     <nav aria-label="المدن">
       <h2 class="font-kufi text-base text-copper-300">نخدم في</h2>
-      <ul class="mt-5 space-y-2.5 text-[0.95rem]">
+      <ul class="mt-4 space-y-2 text-[0.92rem]">
         {site.cities.map((c) => <li>{c.name}</li>)}
       </ul>
       <h2 class="mt-10 font-kufi text-base text-copper-300">تابعنا</h2>
       <p class="mt-4 text-[0.95rem]" dir="ltr">{site.handle}</p>
     </nav>
-    <div>
+    <div class="col-span-2 lg:col-span-1">
       <h2 class="font-kufi text-base text-copper-300">تواصل</h2>
       <address class="mt-5 space-y-4 not-italic text-[0.95rem]">
         <a href={`tel:${site.phoneIntl}`} class="flex items-center gap-3 transition hover:text-copper-200"><Icon name="phone" class="size-4 text-copper-400" /><span dir="ltr">{site.phoneDisplay}</span></a>
@@ -38,7 +38,7 @@ const year = new Date().getFullYear();
       </address>
     </div>
   </div>
-  <div class="wrap mt-16 flex flex-col gap-3 border-t border-cream-100/10 pt-6 text-sm text-cream-100/70 sm:flex-row sm:items-center sm:justify-between">
+  <div class="wrap mt-10 flex flex-col gap-3 border-t border-cream-100/10 pt-6 text-sm text-cream-100/70 sm:flex-row sm:items-center sm:justify-between">
     <p>© {year} {site.parent}. جميع الحقوق محفوظة.</p>
     <a href="#main" class="transition hover:text-copper-200">العودة للأعلى ↑</a>
   </div>
