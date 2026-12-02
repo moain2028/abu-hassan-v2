@@ -9,6 +9,7 @@ import QuoteForm from '../components/QuoteForm.astro';
 import { site, wa, waBase } from '../data/site';
 import { services, packages, uniforms, faqs } from '../data/content';
 import hero from '../assets/img/hero.jpg';
+import heroM from '../assets/img/hero-m.jpg';
 import pour from '../assets/img/detail-pour.jpg';
 import w1 from '../assets/img/work-1.jpg';
 import w2 from '../assets/img/work-2.jpg';
@@ -17,9 +18,11 @@ import w4 from '../assets/img/work-4.jpg';
 import w6 from '../assets/img/work-6.jpg';
 import wMajlis from '../assets/img/work-majlis.jpg';
 
-const heroWidths = [640, 960, 1280, 1680, 2400];
-const heroSizes = '100vw';
-const heroAvif = await getImage({ src: hero, format: 'avif', widths: heroWidths, quality: 60 });
+const heroAvif = await getImage({ src: hero, format: 'avif', widths: [960, 1280, 1680, 2400], quality: 58 });
+const heroWebp = await getImage({ src: hero, format: 'webp', widths: [960, 1280, 1680, 2400], quality: 62 });
+const heroMAvif = await getImage({ src: heroM, format: 'avif', widths: [420, 640, 860, 1100], quality: 55 });
+const heroMWebp = await getImage({ src: heroM, format: 'webp', widths: [420, 640, 860, 1100], quality: 60 });
+const heroFallback = await getImage({ src: heroM, format: 'jpg', width: 860, quality: 70 });
 
 const title = 'كيف الشيوخ | قهوجيين وصبابين وضيافة مناسبات في جدة ومكة والرياض';
 const description = 'كيف الشيوخ للضيافة والمناسبات منذ 2001: قهوجيين وصبابين، ضيافة نسائية، طاقم سعودي للفعاليات الرسمية، كوش وتزيين، بوفيهات وذبائح، شاشات وتراس — حفلك كامل من جهة رسمية واحدة في جدة ومكة والرياض والطائف والشرقية.';
@@ -105,29 +108,35 @@ const schema = [
   },
 ];
 ---
-<Base {title} {description} {schema} preloadImage={{ srcset: heroAvif.srcSet.attribute, sizes: heroSizes, type: 'image/avif' }}>
+<Base {title} {description} {schema} preloadImages={[{ srcset: heroMAvif.srcSet.attribute, sizes: '100vw', type: 'image/avif', media: '(max-width: 767px)' }, { srcset: heroAvif.srcSet.attribute, sizes: '100vw', type: 'image/avif', media: '(min-width: 768px)' }]}>
   <Header />
   <main id="main">
 
     <!-- ===================== 1. الهيرو ===================== -->
     <section class="relative isolate overflow-hidden bg-ink" aria-labelledby="hero-title">
-      <div class="absolute inset-0 -z-10 h-[62svh] min-h-[420px] md:h-full">
-        <Img src={hero} alt="قهوجي سعودي بدقلة سوداء مطرزة وقفازات بيضاء يصب القهوة السعودية الذهبية في فنجال داخل مجلس فخم" widths={heroWidths} sizes={heroSizes} priority quality={60} class="hero-img h-full w-full object-cover object-[22%_30%] md:object-[30%_center]" />
-        <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/35 to-ink/10 md:bg-gradient-to-l md:from-ink md:via-ink/70 md:to-ink/0"></div>
+      <div class="absolute inset-x-0 top-0 -z-10 h-[68svh] overflow-hidden md:inset-0 md:h-auto">
+        <picture class="block h-full w-full">
+          <source media="(min-width: 768px)" type="image/avif" srcset={heroAvif.srcSet.attribute} sizes="100vw" />
+          <source media="(min-width: 768px)" type="image/webp" srcset={heroWebp.srcSet.attribute} sizes="100vw" />
+          <source type="image/avif" srcset={heroMAvif.srcSet.attribute} sizes="100vw" />
+          <source type="image/webp" srcset={heroMWebp.srcSet.attribute} sizes="100vw" />
+          <img src={heroFallback.src} width="1100" height="1340" alt="قهوجي سعودي بدقلة سوداء مطرزة وقفازات بيضاء يصب القهوة السعودية الذهبية في فنجال داخل مجلس فخم" fetchpriority="high" loading="eager" decoding="sync" class="hero-img h-full w-full object-cover object-top md:object-[30%_center]" />
+        </picture>
+        <div class="hero-shade absolute inset-0"></div>
         <div class="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-ink/80 to-transparent"></div>
       </div>
 
-      <div class="wrap relative flex min-h-[100svh] flex-col justify-end pb-10 pt-[46svh] md:min-h-[min(100svh,980px)] md:justify-center md:pb-28 md:pt-32">
+      <div class="wrap relative flex min-h-[100svh] flex-col justify-end pb-8 pt-[50svh] md:min-h-[min(100svh,980px)] md:justify-center md:pb-28 md:pt-32">
         <div class="max-w-[38rem] md:max-w-[34rem] lg:max-w-[38rem]">
           <p class="eyebrow hero-in" style="--d:0ms">منذ 2001 · جدة ومكة والرياض</p>
           <h1 id="hero-title" class="h-display hero-in mt-5 text-[2.6rem] leading-[1.25] sm:text-6xl lg:text-[4.6rem]" style="--d:120ms">
             <span class="gold-text">ضيافة تليق</span><br />بمقام ضيوفك
           </h1>
-          <p class="hero-in mt-6 max-w-[34rem] text-[1.0625rem] leading-9 text-ivory-100/85 sm:text-lg" style="--d:240ms">
+          <p class="hero-in mt-5 max-w-[34rem] text-[1.0625rem] leading-8 md:leading-9 text-ivory-100/85 sm:text-lg" style="--d:240ms">
             قهوجيين وصبابين، وضيافة نسائية، وطاقم سعودي للفعاليات الرسمية، وكوش وبوفيهات وتجهيز كامل —
             <strong class="font-medium text-ivory-100">حفلك كامل من جهة رسمية واحدة.</strong>
           </p>
-          <div class="hero-in mt-9 flex flex-col gap-3 sm:flex-row" style="--d:360ms">
+          <div class="hero-in mt-7 flex flex-col gap-3 sm:flex-row" style="--d:360ms">
             <a href={waBase('مناسبة')} target="_blank" rel="noopener" class="btn btn-gold"><Icon name="whatsapp" /> اطلب عرض سعر على واتساب</a>
             <a href={`tel:${site.phoneIntl}`} class="btn btn-ghost"><Icon name="phone" /> اتصل <span dir="ltr">{site.phoneDisplay}</span></a>
           </div>
@@ -165,15 +174,15 @@ const schema = [
 
         <ul class="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 md:mt-16 md:gap-x-8 md:gap-y-14 lg:grid-cols-3">
           {services.map((s, i) => (
-            <li class="reveal group relative flex flex-col" style={`transition-delay:${(i % 3) * 90}ms`}>
+            <li class={`reveal group relative flex flex-col ${i === 0 ? 'col-span-2 lg:col-span-1' : ''}`} style={`transition-delay:${(i % 3) * 90}ms`}>
               <a href={`/services/${s.slug}`} class="block overflow-hidden rounded-[1.1rem] bg-ivory-200 md:rounded-[1.4rem]" aria-label={`${s.title} — تفاصيل أكثر`} tabindex="-1">
-                <Img src={s.img} alt={s.alt} widths={[360, 560, 800]} sizes="(min-width:1024px) 400px, 50vw" class="aspect-[4/5] w-full object-cover transition-transform duration-[1.4s] ease-[var(--ease-lux)] group-hover:scale-[1.04] md:aspect-[4/3]" />
+                <Img src={s.img} alt={s.alt} widths={[360, 560, 800]} sizes="(min-width:1024px) 400px, 50vw" class={`${i === 0 ? 'aspect-[16/10]' : 'aspect-[4/5]'} w-full object-cover transition-transform duration-[1.4s] ease-[var(--ease-lux)] group-hover:scale-[1.04] md:aspect-[4/3]`} />
               </a>
               <div class="mt-4 flex items-start gap-3 md:mt-6">
                 <span class="mt-1 font-kufi text-xs text-gold-700 md:text-sm" aria-hidden="true">{s.no}</span>
                 <div class="min-w-0 flex-1">
                   <h3 class="font-kufi text-[1.05rem] font-semibold leading-snug text-sidr-900 md:text-[1.3rem]"><a href={`/services/${s.slug}`} class="after:absolute after:inset-0 after:content-[''] md:after:hidden">{s.title}</a></h3>
-                  <p class="mt-2 hidden text-[0.97rem] leading-7 text-sidr-800/80 md:block">{s.short}</p>
+                  <p class={`mt-2 text-[0.97rem] leading-7 text-sidr-800/80 md:block ${i === 0 ? 'block' : 'hidden'}`}>{s.short}</p>
                   <ul class="mt-3 hidden flex-wrap gap-1.5 md:flex" aria-label="وسوم">
                     {s.tags.map((t) => <li class="rounded-full border border-sidr-900/15 px-2.5 py-0.5 text-[0.8rem] text-sidr-800">{t}</li>)}
                   </ul>
@@ -236,7 +245,7 @@ const schema = [
           </div>
           <a href="/portfolio" class="inline-flex items-center gap-2 font-kufi text-gold-300 underline decoration-gold-500/50 underline-offset-8 hover:decoration-gold-300">كل الأعمال <Icon name="arrow" class="size-4" /></a>
         </div>
-        <ul class="mt-12 grid auto-rows-[15rem] grid-cols-2 gap-3 md:mt-14 md:auto-rows-[17rem] md:gap-4 lg:grid-cols-4">
+        <ul class="mt-12 grid grid-flow-dense auto-rows-[15rem] grid-cols-2 gap-3 md:mt-14 md:auto-rows-[17rem] md:gap-4 lg:grid-cols-4">
           {work.map((w, i) => (
             <li class={`reveal group relative overflow-hidden rounded-[1rem] ${w.span} ${i === 0 ? 'row-span-2' : ''} ${i === 3 ? 'col-span-2' : ''}`} style={`transition-delay:${(i % 4) * 80}ms`}>
               <Img src={w.img} alt={w.alt} widths={[400, 700, 1000]} sizes="(min-width:1024px) 25vw, 50vw" class="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.6s] ease-[var(--ease-lux)] group-hover:scale-[1.05]" />
@@ -300,7 +309,7 @@ const schema = [
             ))}
           </ol>
         </div>
-        <div class="reveal rounded-[1.6rem] bg-ivory-50 p-6 shadow-[0_30px_80px_-40px_rgb(19_38_28/0.45)] ring-1 ring-sidr-900/5 md:p-10">
+        <div class="reveal self-start rounded-[1.6rem] bg-ivory-50 p-6 shadow-[0_30px_80px_-40px_rgb(19_38_28/0.45)] ring-1 ring-sidr-900/5 md:p-10">
           <h3 class="h-display text-[1.9rem] text-sidr-900">اطلب عرض سعر</h3>
           <p class="mb-7 mt-2 text-sidr-800/80">أربع خانات فقط، ونرد عليك بعرض مكتوب.</p>
           <QuoteForm />
@@ -441,5 +450,9 @@ const schema = [
   @keyframes heroIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
   :global(.hero-img) { animation: heroZoom 14s ease-out both; }
   @keyframes heroZoom { from { transform: scale(1.06); } to { transform: scale(1); } }
+  .hero-shade { background: linear-gradient(to top, var(--color-ink) 0%, rgb(11 21 16 / .8) 20%, rgb(11 21 16 / .2) 50%, rgb(11 21 16 / 0) 100%); }
+  @media (min-width: 768px) {
+    .hero-shade { background: linear-gradient(to left, var(--color-ink) 0%, rgb(11 21 16 / .78) 38%, rgb(11 21 16 / .1) 70%, rgb(11 21 16 / 0) 100%), linear-gradient(to top, rgb(11 21 16 / .6), transparent 30%); }
+  }
   .faq summary::-webkit-details-marker { display: none; }
 </style>

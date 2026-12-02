@@ -2,12 +2,6 @@
 
 /* ============ الخطوط (مستضافة محلياً، woff2، عربي فقط) ============ */
 @font-face {
-  font-family: 'Reem Kufi';
-  src: url('/fonts/reem-kufi-arabic-wght-normal.woff2') format('woff2');
-  font-weight: 400 700; font-display: swap;
-  unicode-range: U+0600-06FF, U+0750-077F, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
-}
-@font-face {
   font-family: 'Plex Arabic';
   src: url('/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2') format('woff2');
   font-weight: 400; font-display: swap;
@@ -18,6 +12,18 @@
   src: url('/fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2') format('woff2');
   font-weight: 500 700; font-display: swap;
   unicode-range: U+0600-06FF, U+0750-077F, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: 'Plex Arabic';
+  src: url('/fonts/ibm-plex-sans-arabic-latin-400-normal.woff2') format('woff2');
+  font-weight: 400; font-display: swap;
+  unicode-range: U+0000-00FF, U+2013-2014, U+2018-201D, U+2022, U+2026;
+}
+@font-face {
+  font-family: 'Plex Arabic';
+  src: url('/fonts/ibm-plex-sans-arabic-latin-500-normal.woff2') format('woff2');
+  font-weight: 500 700; font-display: swap;
+  unicode-range: U+0000-00FF, U+2013-2014, U+2018-201D, U+2022, U+2026;
 }
 @font-face {
   font-family: 'Amiri Display';
@@ -48,7 +54,7 @@
   --color-bark: #5A3E2B;
 
   --font-display: 'Amiri Display', 'Amiri Fallback', serif;
-  --font-kufi: 'Reem Kufi', 'Plex Arabic', 'Plex Fallback', sans-serif;
+  --font-kufi: 'Plex Arabic', 'Plex Fallback', system-ui, sans-serif;
   --font-sans: 'Plex Arabic', 'Plex Fallback', system-ui, sans-serif;
 
   --ease-lux: cubic-bezier(.2, .7, .1, 1);

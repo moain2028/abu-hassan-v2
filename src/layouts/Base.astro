@@ -8,9 +8,9 @@ interface Props {
   path?: string;
   ogImage?: string;
   schema?: Record<string, unknown>[];
-  preloadImage?: { srcset: string; sizes: string; type: string };
+  preloadImages?: { srcset: string; sizes: string; type: string; media: string }[];
 }
-const { title, description, path = '/', ogImage = '/og/og-home.jpg', schema = [], preloadImage } = Astro.props;
+const { title, description, path = '/', ogImage = '/og/og-home.jpg', schema = [], preloadImages = [] } = Astro.props;
 const canonical = new URL(path, site.url).toString();
 const og = new URL(ogImage, site.url).toString();
 ---
@@ -33,9 +33,9 @@ const og = new URL(ogImage, site.url).toString();
 
     <link rel="preload" href="/fonts/amiri-700.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-    {preloadImage && (
-      <link rel="preload" as="image" imagesrcset={preloadImage.srcset} imagesizes={preloadImage.sizes} type={preloadImage.type} fetchpriority="high" />
-    )}
+    {preloadImages.map((p) => (
+      <link rel="preload" as="image" imagesrcset={p.srcset} imagesizes={p.sizes} type={p.type} media={p.media} fetchpriority="high" />
+    ))}
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ar_SA" />
