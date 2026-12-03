@@ -19,11 +19,11 @@ const { title = 'صور حقيقية من مناسبات نفّذناها', sub,
     </div>
     <div class="strip" data-auto>
       {shots.map((s) => (
-        <figure class="shot arch" data-lb={id} data-cap={s.b} data-sub={s.s}>
+        <div class="shot arch" data-lb={id} data-cap={s.b} data-sub={s.s}>
           <Image src={s.img} alt={ALT(s.k)} widths={[300, 520, 1100]} sizes="(min-width:900px) 260px, 64vw" loading="lazy" style={`object-position:${s.pos}`} />
           <span class="tagc">{CATS[s.cat]}</span>
-          <figcaption class="cap"><b>{s.b}</b>{s.s}</figcaption>
-        </figure>
+          <span class="cap"><b>{s.b}</b>{s.s}</span>
+        </div>
       ))}
     </div>
     <div class="sec-foot rv"><a class="btn btn-glass" href={U.works}>معرض الأعمال الكامل</a></div>

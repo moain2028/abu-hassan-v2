@@ -20,11 +20,11 @@ const count = (c: string) => items.filter((i) => i.cat === c).length;
 <ul class="cgrid" data-cat-grid>
   {items.map((it, i) => (
     <li class:list={['ci', { big: feature && i === 0 }]} data-cat={it.cat}>
-      <figure class:list={[frame, 'ci-img']} data-lb={group} data-cap={it.t} data-sub={it.s ?? ''}>
-        <Image src={IMG[it.k as ImgKey]} alt={ALT(it.k)} widths={[320, 520, 900, 1200]} sizes={feature && i === 0 ? '(min-width:900px) 580px, 92vw' : '(min-width:900px) 280px, 46vw'} loading={i < 4 ? 'eager' : 'lazy'} style={`object-position:${POS(it.k)}`} />
+      <div class:list={[frame, 'ci-img']} data-lb={group} data-cap={it.t} data-sub={it.s ?? ''}>
+        <Image src={IMG[it.k as ImgKey]} alt={ALT(it.k)} widths={[240, 360, 560, 900]} sizes={feature && i === 0 ? '(min-width:900px) 580px, 92vw' : '(min-width:900px) 280px, 45vw'} loading="lazy" style={`object-position:${POS(it.k)}`} />
         {frame === 'fcard' && <span class="frame" aria-hidden="true" />}
-        <figcaption class="cap"><b>{it.t}</b>{it.s && <span class="cs">{it.s}</span>}</figcaption>
-      </figure>
+        <span class="cap"><b>{it.t}</b>{it.s && <span class="cs">{it.s}</span>}</span>
+      </div>
       {it.href && <a class="ci-go" href={it.href}>{it.hrefT ?? 'تفاصيل الخدمة'} ‹</a>}
     </li>
   ))}

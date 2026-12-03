@@ -48,9 +48,9 @@ const facts = [{ pre: 'منذ ', b: String(SITE.since) }, { t: group.t }, { b: '
       <div class="split blk-body">
         <div class="prose rv">{s.intro.map((p) => <p>{p}</p>)}</div>
         <aside class="rv">
-          <figure class="lead pcard" data-lb="lead" data-cap={s.name} data-sub={ALT(s.image)}>
+          <div class="lead pcard" data-lb="lead" data-cap={s.name} data-sub={ALT(s.image)}>
             <span class="pimg"><Image src={img} alt={ALT(s.image)} widths={[420, 640, 900]} sizes="(min-width:900px) 420px, 92vw" loading="lazy" style={`object-position:${POS(s.image)}`} /></span>
-          </figure>
+          </div>
           <div class="panel">
             <h3>ماذا تشمل الخدمة؟</h3>
             <ul class="inc2">{s.includes.map((i) => <li><b>{i.title}</b><span>{i.desc}</span></li>)}</ul>

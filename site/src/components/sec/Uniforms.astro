@@ -16,10 +16,10 @@ const { title = 'اختر زيّ طاقمك', sub = 'زي موحّد للطاق�
     </div>
     <div class="strip" data-auto>
       {UNIFORMS.map((u) => (
-        <figure class="uni arch" data-lb="uniforms" data-cap={u.b}>
+        <div class="uni arch" data-lb="uniforms" data-cap={u.b}>
           <Image src={u.img} alt={`${u.b} — ${u.s}`} widths={[240, 420, 1000]} sizes="(min-width:900px) 240px, 44vw" loading="lazy" style={`object-position:${u.pos}`} />
-          <figcaption class="cap"><b>{u.b}</b></figcaption>
-        </figure>
+          <span class="cap"><b>{u.b}</b></span>
+        </div>
       ))}
     </div>
     <div class="sec-foot rv"><a class="btn btn-glass" href={U.uniforms}>كل أزياء الطاقم</a></div>

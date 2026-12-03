@@ -67,9 +67,9 @@ const whoHref = [`${U.hafl}#pk-wedding`, U.service('taqm-rasmi'), `${U.hafl}#pk-
       <h2 id="svc-title">{servicesTitle}</h2>
       <p>تسع خدمات تختار منها ما يناسبك — «اطلب» يفتح واتساب برسالة جاهزة باسم الخدمة، و«التفاصيل» تأخذك لصفحتها.</p>
     </div>
-    <nav class="jump rv" aria-label="مجموعات الخدمات">
+    <div class="stick jump-bar"><nav class="chips" aria-label="مجموعات الخدمات">
       {groups.map((g) => <a href={`#g-${g.id}`}>{g.t}<span dir="ltr">{g.items.length}</span></a>)}
-    </nav>
+    </nav></div>
     {groups.map((g) => { const [first, ...rest] = g.items; return (
       <div class="grp" id={`g-${g.id}`}>
         <h3 class="svc-grp"><span>{g.t}</span><small>{g.s}</small></h3>
@@ -227,6 +227,10 @@ const whoHref = [`${U.hafl}#pk-wedding`, U.service('taqm-rasmi'), `${U.hafl}#pk-
   .inc { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
   .inc li { display: inline-flex; align-items: center; min-height: 30px; padding: 0 10px; border-radius: 999px; font-size: var(--fs-xs); color: var(--rg-hi); background: rgba(17,32,60,.55); box-shadow: inset 0 0 0 1px rgba(201,162,74,.3); }
   .feat { position: relative; }
+  .grp .feat { min-height: 540px; padding-top: 110px; }
+  .grp .feat .inc { display: none; }
+  @media (min-width: 900px) { .grp .feat .inc { display: flex; } .grp .feat { min-height: 560px; } }
+  .jump-bar { margin-bottom: 14px; }
   .feat .cover { position: absolute; inset: 0; z-index: 0; border-radius: inherit; }
   .feat > :not(.fimg):not(.cover) { position: relative; z-index: 1; }
   .svc-duo { margin-top: auto; padding-top: 8px; max-width: 360px; }
