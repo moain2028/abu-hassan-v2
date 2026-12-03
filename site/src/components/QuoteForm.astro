@@ -1,0 +1,60 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+const types = ['زواج', 'ملكة', 'مجلس أو عزيمة', 'فعالية رسمية', 'مؤتمر أو معرض', 'افتتاح أو شركة', 'أخرى'];
+---
+<form id="quote-form" class="grid gap-4" novalidate data-wa={site.waNumber}>
+  <div class="grid grid-cols-2 gap-3 sm:gap-4">
+    <label class="grid gap-2">
+      <span class="font-kufi text-sm text-char-700">نوع المناسبة</span>
+      <select name="type" required class="field">
+        <option value="" disabled selected>اختر</option>
+        {types.map((t) => <option>{t}</option>)}
+      </select>
+    </label>
+    <label class="grid gap-2">
+      <span class="font-kufi text-sm text-char-700">المدينة</span>
+      <select name="city" required class="field">
+        <option value="" disabled selected>اختر</option>
+        {site.cities.map((c) => <option>{c.name}</option>)}
+      </select>
+    </label>
+    <label class="grid gap-2">
+      <span class="font-kufi text-sm text-char-700">التاريخ</span>
+      <input name="date" type="date" required class="field" />
+    </label>
+    <label class="grid gap-2">
+      <span class="font-kufi text-sm text-char-700">عدد الضيوف تقريباً</span>
+      <input name="guests" type="number" inputmode="numeric" min="10" step="10" placeholder="مثلاً 200" required class="field" />
+    </label>
+  </div>
+  <p id="quote-error" class="hidden text-sm text-[#9B2C1F]" role="alert">فضلاً أكمل الخانات الأربع.</p>
+  <button type="submit" class="btn btn-burg mt-2 w-full sm:w-auto sm:justify-self-start">
+    <Icon name="whatsapp" class="size-5 " /> أرسل التفاصيل على واتساب
+  </button>
+  <p class="text-sm text-char-700/80">يفتح واتساب والرسالة جاهزة بتفاصيلك — بلا تسجيل ولا انتظار.</p>
+</form>
+
+<script>
+  const f = document.getElementById('quote-form') as HTMLFormElement;
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = new FormData(f);
+    const err = document.getElementById('quote-error')!;
+    if (![...d.values()].every((v) => String(v).trim())) { err.classList.remove('hidden'); return; }
+    err.classList.add('hidden');
+    const msg = `السلام عليكم، أرغب في عرض سعر من كيف الشيوخ\nنوع المناسبة: ${d.get('type')}\nالمدينة: ${d.get('city')}\nالتاريخ: ${d.get('date')}\nعدد الضيوف: ${d.get('guests')}`;
+    window.open(`https://wa.me/${f.dataset.wa}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+  });
+</script>
+
+<style>
+  .field {
+    width: 100%; min-height: 3.25rem; padding: .7rem 1rem; border-radius: .9rem;
+    background: #fff; color: var(--color-char-900);
+    border: 1px solid rgb(19 38 28 / .18);
+    font: inherit; font-size: 1rem;
+    transition: border-color .3s, box-shadow .3s;
+  }
+  .field:focus { outline: none; border-color: var(--color-copper-500); box-shadow: 0 0 0 4px rgb(201 162 74 / .22); }
+</style>
