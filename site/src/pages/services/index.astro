@@ -1,18 +1,18 @@
 ---
-// /services/ — round 1 (#1 #3 #4 #7): sticky group filters (الكل / الطاقم / التجهيز / التقديمات), one featured card
+// /services/ — 14469534: Tayf «طريقة الكتالوجات» (sticky group buttons + photo tiles «اطلب | التفاصيل»). Was round 1 (#1 #3 #4 #7): sticky group filters (الكل / الطاقم / التجهيز / التقديمات), one featured card
 // per group (glass over its photo) + arch cards for the rest — card templates vary, actions always side by side.
 // Tapping a card's photo or title opens THE SERVICE PAGE (structure §6) — never a hidden page.
-import { Image } from 'astro:assets';
 import Inner from '../../layouts/Inner.astro';
 import PageHero from '../../components/inner/PageHero.astro';
 import CtaBand from '../../components/inner/CtaBand.astro';
-import Icon from '../../components/Icon.astro';
+import Filter from '../../components/inner/Filter.astro';
+import Tile from '../../components/inner/Tile.astro';
 import { SERVICES } from '../../data/services';
 import { GROUPS } from '../../data/nav';
 import { SERVICES_INDEX } from '../../data/home';
 import { IMG, ALT, POS, type ImgKey } from '../../lib/images';
 import { U, HOME_CRUMB, crumbsLd, waMsg, abs } from '../../lib/routes';
-import { waLink } from '../../lib/site';
+const cats = GROUPS.map((g) => ({ k: g.id, label: g.t, n: SERVICES.filter((s) => s.group === g.id).length }));
 const crumbs = [HOME_CRUMB, { name: 'خدماتنا', href: U.services }];
 const ld = [crumbsLd(crumbs), { '@type': 'ItemList', name: 'خدمات كيف الشيوخ', itemListElement: SERVICES.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.name, url: abs(U.service(s.slug)) })) }];
 ---
@@ -20,106 +20,18 @@ const ld = [crumbsLd(crumbs), { '@type': 'ItemList', name: 'خدمات كيف ا
   <PageHero crumbs={crumbs} kicker="خدماتنا" h1={SERVICES_INDEX.seo.h1} lede="تسع خدمات من جهة واحدة — اختر الخدمة لتعرف تفاصيلها وصورها، أو اجمعها في حفل كامل." img={IMG.t166} pos="50% 35%" wa={waMsg('خدمات الضيافة')} compact facts={[{ b: String(SERVICES.length), t: ' خدمات' }, { t: 'رجال ونساء' }, { t: 'عرض مكتوب' }]} />
   <section class="blk on-ink svc-blk">
     <div class="wrap">
-      <div class="stick" data-svc-bar>
-        <div class="chips" role="toolbar" aria-label="مجموعات الخدمات">
-          <button type="button" aria-pressed="true" data-f="all">الكل <span>{SERVICES.length}</span></button>
-          {GROUPS.map((g) => <button type="button" aria-pressed="false" data-f={g.id}>{g.t} <span>{SERVICES.filter((s) => s.group === g.id).length}</span></button>)}
-        </div>
-      </div>
-      {GROUPS.map((g) => (
-        <div class="sgrp" data-g={g.id} aria-labelledby={`g-${g.id}`} role="region">
-          <h2 class="sg-h" id={`g-${g.id}`}><span>{g.t}</span><small>{g.s}</small></h2>
-          <div class="sg-grid">
-            {SERVICES.filter((s) => s.group === g.id).map((s, i) => i === 0 ? (
-              <article class="glass sfeat rv">
-                <a class="gbg" href={U.service(s.slug)} tabindex="-1" aria-hidden="true"><Image src={IMG[s.image as ImgKey]} alt="" widths={[480, 800, 1200]} sizes="(min-width:900px) 600px, 92vw" loading="lazy" style={`object-position:${POS(s.image)}`} /></a>
-                <div class="gcard rim">
-                  <span class="sn latin">{s.no}</span>
-                  <h3><a href={U.service(s.slug)}>{s.name}</a></h3>
-                  <p>{s.short}</p>
-                  <ul class="stg">{s.tags.map((t) => <li>{t}</li>)}</ul>
-                  <div class="duo">
-                    <a class="btn btn-rg btn-sm" href={waLink(waMsg(s.name))} target="_blank" rel="noopener" data-ev={`wa_svcidx_${s.slug}`}><Icon name="wa" /> اطلب</a>
-                    <a class="btn btn-glass btn-sm" href={U.service(s.slug)}>التفاصيل والصور</a>
-                  </div>
-                </div>
-              </article>
-            ) : (
-              <article class="scard rv" style={`transition-delay:${i * 60}ms`}>
-                <a href={U.service(s.slug)} class="arch sc-img" tabindex="-1" aria-hidden="true"><Image src={IMG[s.image as ImgKey]} alt={ALT(s.image)} widths={[280, 420, 640]} sizes="(min-width:900px) 280px, 44vw" loading="lazy" style={`object-position:${POS(s.image)}`} /></a>
-                <span class="sn latin">{s.no}</span>
-                <h3><a href={U.service(s.slug)}>{s.name}</a></h3>
-                <p>{s.short}</p>
-                <div class="duo">
-                  <a class="btn btn-rg btn-sm" href={waLink(waMsg(s.name))} target="_blank" rel="noopener" data-ev={`wa_svcidx_${s.slug}`}><Icon name="wa" /> اطلب</a>
-                  <a class="btn btn-glass btn-sm" href={U.service(s.slug)}>التفاصيل</a>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      ))}
+      <Filter cats={cats} total={SERVICES.length} label="مجموعات الخدمات">
+        {SERVICES.map((s) => <Tile img={IMG[s.image as ImgKey]} alt={ALT(s.image)} pos={POS(s.image)} name={s.name} desc={s.short} c={s.group} lb="services" topic={s.name} href={U.service(s.slug)} />)}
+        <Fragment slot="after">
+          {GROUPS.map((g) => <p class="for-link" data-for={g.id} hidden>{g.t}: {g.s}</p>)}
+        </Fragment>
+      </Filter>
     </div>
   </section>
   <CtaBand title="تبي أكثر من خدمة؟ خذ حفلاً كاملاً" text="نجمع لك الطاقم والكوش والبوفيه والتمور في عرض مكتوب واحد وفاتورة واحدة — قارن الباقات أو اطلب عرضك." wa={waMsg('حفل كامل')} link={{ href: U.hafl, t: 'قارن باقات الحفل الكامل' }} />
 </Inner>
 
-<script>
-  const bar = document.querySelector<HTMLElement>('[data-svc-bar]');
-  if (bar) {
-    const btns = [...bar.querySelectorAll<HTMLButtonElement>('[data-f]')];
-    const grps = [...document.querySelectorAll<HTMLElement>('.sgrp')];
-    const set = (f: string) => {
-      if (!btns.some((b) => b.dataset.f === f)) f = 'all';
-      btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.f === f)));
-      grps.forEach((g) => (g.hidden = f !== 'all' && g.dataset.g !== f));
-    };
-    btns.forEach((b) => b.addEventListener('click', () => {
-      set(b.dataset.f!);
-      const u = new URL(location.href); b.dataset.f === 'all' ? u.searchParams.delete('c') : u.searchParams.set('c', b.dataset.f!); history.replaceState(null, '', u);
-      const top = bar.parentElement!.getBoundingClientRect().top + scrollY - 70;
-      if (scrollY > top) scrollTo({ top, behavior: 'smooth' });
-    }));
-    const q = new URLSearchParams(location.search).get('c'); if (q) set(q);
-  }
-</script>
-
 <style>
   .svc-blk { padding-top: 6px; }
-  .sgrp { margin-top: 26px; scroll-margin-top: calc(var(--hdr-h) + 70px); }
-  .sg-h { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; font-size: 1.35rem; color: var(--rg); }
-  .sg-h::before { content: ""; align-self: center; width: 4px; height: 1.1em; border-radius: 2px; background: linear-gradient(180deg, #e2c27a, #8a6a2f); }
-  .sg-h small { font-family: var(--f); font-size: var(--fs-xs); font-weight: 400; color: var(--cream-3); }
-  .sg-h::after { content: ""; flex: 1; align-self: center; height: 1px; background: linear-gradient(90deg, rgba(226,194,122,.4), transparent); }
-  .sg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .sn { font-size: .7rem; color: var(--rg); letter-spacing: .2em; }
-
-  /* featured: glass card over the service's own photo (owner #8) */
-  .sfeat { grid-column: 1 / -1; display: flex; align-items: flex-end; min-height: 460px; padding: 10px; border-radius: 999px 999px 26px 26px / 200px 200px 26px 26px;
-    box-shadow: 0 0 0 1px rgba(201,162,74,.55), 0 0 0 6px rgba(10,14,24,.9), 0 0 0 7px rgba(201,162,74,.25), 0 30px 50px -28px #000; }
-  .sfeat .gbg img { transition: transform 1.4s var(--ease); }
-  .sfeat:hover .gbg img { transform: scale(1.05); }
-  .sfeat .gcard { width: 100%; display: grid; gap: 6px; }
-  .sfeat h3 { font-family: var(--f-head); font-size: clamp(1.45rem, 1.2rem + 1vw, 2rem); line-height: 1.4; color: var(--rg-hi); }
-  .sfeat p { font-size: var(--fs-sm); line-height: 1.8; color: var(--cream-2); }
-  .stg { display: flex; flex-wrap: wrap; gap: 6px; }
-  .stg li { min-height: 28px; display: inline-flex; align-items: center; padding: 0 10px; border-radius: 999px; font-size: var(--fs-xs); color: var(--rg-hi); box-shadow: inset 0 0 0 1px rgba(201,162,74,.35); background: rgba(10,14,22,.45); }
-  .sfeat .duo { margin-top: 6px; max-width: 380px; }
-
-  /* the rest: arch photo + framed body */
-  .scard { display: flex; flex-direction: column; gap: 6px; padding: 7px 7px 10px; border-radius: 22px;
-    background: linear-gradient(180deg, #171e2c, #0e121a); box-shadow: inset 0 1px 0 rgba(255,242,214,.08), 0 0 0 1px rgba(201,162,74,.24), 0 18px 34px -22px #000; }
-  .sc-img { aspect-ratio: 3 / 3.4; }
-  .scard .sn { padding-inline: 4px; margin-top: 2px; }
-  .scard h3 { padding-inline: 4px; font-family: var(--f-head); font-size: 1.06rem; line-height: 1.45; color: var(--rg-hi); }
-  .scard p { flex: 1; padding-inline: 4px; font-size: var(--fs-xs); line-height: 1.7; color: var(--cream-3); }
-  .scard .duo { gap: 6px; }
-  .scard .btn { height: 40px; font-size: .84rem; padding-inline: 4px; }
-  .sgrp .btn-glass::after { display: none; }
-  @media (min-width: 900px) {
-    .sg-grid { grid-template-columns: repeat(4, 1fr); gap: 18px; }
-    .sfeat { grid-column: span 2; grid-row: span 1; min-height: 520px; }
-    .scard .btn { height: 42px; font-size: .9rem; }
-    .sgrp { margin-top: 40px; }
-  }
+  .for-link { margin-top: 14px; text-align: center; font-size: var(--fs-sm); color: var(--cream-3); }
 </style>

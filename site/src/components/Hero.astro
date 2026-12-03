@@ -5,7 +5,7 @@
 //  • the dallah is smaller and lives in the card's top corner: the cup sits INSIDE the glass, the pot breaks OUT of the
 //    top edge while pouring (RIGHT corner since round 7); wordmark + latin sit beside it; H1, description and points are shown on every device;
 //  • the old floating chip is gone — cities now roll inside a realistic wine-velvet pill with a brushed rose-gold rim
-//    and an embedded «تواصل مباشر» button (owner reference), placed under the card;
+//    and an embedded «احجز طلبك» button (14469534: opens the order popup in place; was «تواصل مباشر»), placed under the card;
 //  • sizes derive from both width and height (svh) so short phones compress instead of overflowing.
 // Video frame 448×640 (padded): cup centre x≈.234, cup bottom y≈.973; pot right edge x≈.962.
 import { Picture } from 'astro:assets';
@@ -19,7 +19,7 @@ import { CITIES } from '../data/cities';
 
 // Round 1 (#13): local landing pages reuse THIS hero («كأنها الرئيسية») with their own indexable H1, line, points,
 // breadcrumb and WhatsApp text. The home page passes nothing.
-interface Props { h1?: string; lede?: string; pts?: string[]; crumbs?: { name: string; href: string }[]; wa?: string; proofCity?: { b: string; t: string; href: string } }
+interface Props { h1?: string; lede?: string; pts?: string[]; crumbs?: { name: string; href: string }[]; wa?: string; city?: string; proofCity?: { b: string; t: string; href: string } }
 const P = Astro.props as Props;
 const local = !!P.h1;
 const groups = [
@@ -67,7 +67,7 @@ const groups = [
       <span class="roll" aria-hidden="true"><span class="track">
         {[...groups, groups[0]].map((g) => <span class="grp">{g.join(' • ')}</span>)}
       </span></span>
-      <a class="pill-btn" href={telLink} data-ev="call_hero"><Icon name="phone" /> تواصل مباشر</a>
+      <a class="pill-btn" href="/contact/#order" data-order-open data-city={P.city} data-ev="order_hero" aria-haspopup="dialog"><Icon name="book" /> احجز طلبك</a>
     </div>
 
     <div class="cta">

@@ -1,7 +1,7 @@
 ---
 // Closing call to action — round 1 (#7): WhatsApp | call side by side at every width; optional third link (e.g. packages).
 import Icon from '../Icon.astro';
-import { waLink, telLink, SITE } from '../../lib/site';
+import { waLink } from '../../lib/site';
 interface Props { title: string; text?: string; wa: string; link?: { href: string; t: string } }
 const { title, text = 'اكتبوا نوع المناسبة وتاريخها والمدينة أو الحي وعدد الضيوف، ونرد عليكم بالترتيب المناسب.', wa, link } = Astro.props;
 ---
@@ -11,8 +11,8 @@ const { title, text = 'اكتبوا نوع المناسبة وتاريخها و�
       <h2>{title}</h2>
       <p>{text}</p>
       <div class="duo fit cb-duo">
-        <a href={waLink(wa)} class="btn btn-rg" target="_blank" rel="noopener"><Icon name="wa" /> واتساب</a>
-        <a href={telLink} class="btn btn-wine"><Icon name="phone" /> <span dir="ltr">{SITE.phone}</span></a>
+        <a href="/contact/#order" class="btn btn-rg" data-order-open aria-haspopup="dialog" data-ev="order_cta"><Icon name="book" /> احجز طلبك</a>
+        <a href={waLink(wa)} class="btn btn-wine" target="_blank" rel="noopener"><Icon name="wa" /> واتساب</a>
       </div>
       {link && <a class="cb-link" href={link.href}>{link.t} ‹</a>}
     </div>

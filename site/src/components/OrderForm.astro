@@ -1,0 +1,60 @@
+---
+// The ONE order form (super.moain 14469534 — «احجز طلبك» like Tayf r9.2): same markup on the home section, /contact/
+// and the global «احجز طلبك» popup (Header.astro). Selects are upgraded by scripts/picker.ts into the small in-page
+// popup (cities = compact 3-column grid); submit builds a tidy WhatsApp message to the official booking number.
+import Icon from './Icon.astro';
+import { CITIES } from '../data/cities';
+import { SERVICES } from '../data/services';
+interface Props { id: string; ev?: string; city?: string; title?: string }
+const { id, ev = 'wa_form', city, title } = Astro.props;
+const OCCASIONS = ['زواج', 'ملكة وخطوبة', 'فعالية رسمية أو حكومية', 'مؤتمر أو معرض', 'استقبال شركة', 'عزيمة ومجلس', 'عزاء', 'تخرج', 'مناسبة أخرى'];
+---
+<form class="order" id={id}>
+  {title && <h2 class="of-h">{title}</h2>}
+  <div class="two">
+    <label class="fld"><span>المناسبة</span><select name="occasion">{OCCASIONS.map((o) => <option>{o}</option>)}</select></label>
+    <label class="fld"><span>المدينة</span><select name="city" data-pk="grid">{CITIES.map((c) => <option selected={c.name === city}>{c.name}</option>)}</select></label>
+    <label class="fld"><span>التاريخ</span><input type="date" name="date" /></label>
+    <label class="fld"><span>عدد الضيوف</span><select name="guests"><option>أقل من 50</option><option>50 – 100</option><option>100 – 300</option><option>300 – 700</option><option>أكثر من 700</option></select></label>
+  </div>
+  <fieldset class="seg">
+    <legend>الخدمات <small>اختر واحدة أو أكثر</small></legend>
+    {SERVICES.map((s, i) => <label><input type="checkbox" name="svc" value={s.navName} checked={i === 0} /><span>{s.navName}</span></label>)}
+  </fieldset>
+  <button class="btn btn-rg send" type="submit" data-ev={ev}><Icon name="wa" /> أرسل الطلب عبر واتساب</button>
+</form>
+
+<script>
+  import '../scripts/picker';
+  import { waLink } from '../lib/site';
+  document.querySelectorAll<HTMLFormElement>('form.order').forEach((f) => {
+    if (f.dataset.bound) return; f.dataset.bound = '1';
+    f.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const d = new FormData(f);
+      const msg = `السلام عليكم، أبي أحجز ضيافة من كيف الشيوخ:\n• المناسبة: ${d.get('occasion')}\n• المدينة: ${d.get('city')}\n• التاريخ: ${d.get('date') || 'لم يحدد بعد'}\n• عدد الضيوف: ${d.get('guests')}\n• الخدمات: ${d.getAll('svc').join('، ') || 'حسب اقتراحكم'}`;
+      (window as unknown as { dataLayer?: unknown[] }).dataLayer?.push({ event: 'whatsapp_click', cta_place: f.querySelector<HTMLElement>('[data-ev]')?.dataset.ev || 'form', page_path: location.pathname });
+      window.open(waLink(msg), '_blank', 'noopener');
+    });
+  });
+</script>
+
+<style>
+  .order { width: 100%; max-width: 560px; margin-inline: auto; display: grid; gap: 12px; padding: 18px; border-radius: 20px; border: 1px solid rgba(226,194,122,.35);
+    background: linear-gradient(180deg, rgba(14,29,57,.55), rgba(15,20,29,.75)); box-shadow: 0 0 24px rgba(226,194,122,.08); }
+  .of-h { font-family: var(--f-head); font-size: var(--fs-h3); color: var(--rg-hi); text-align: center; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .fld { position: relative; min-width: 0; }
+  .fld > span, .seg legend { display: block; font-size: var(--fs-sm); color: var(--rg); margin-bottom: 4px; }
+  .seg legend small { font-size: .74rem; color: var(--cream-3); }
+  select, input[type='date'] { width: 100%; height: 44px; padding: 0 12px; border-radius: 12px; font: inherit; font-size: .9rem; color: var(--cream); background: #0b0e14; border: 1px solid rgba(226,194,122,.25); appearance: none; color-scheme: dark; }
+  select:focus, input:focus { outline: none; border-color: var(--rg-hi); }
+  .seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; border: 0; margin: 0; padding: 0; min-width: 0; }
+  .seg legend { grid-column: 1 / -1; padding: 0; }
+  .seg label { position: relative; }
+  .seg input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .seg span { display: grid; place-items: center; height: 100%; min-height: 46px; padding: 4px 6px; text-align: center; line-height: 1.3; border-radius: 12px; font-size: .78rem; color: var(--cream-2); background: #0b0e14; border: 1px solid rgba(226,194,122,.25); transition: all .25s; }
+  .seg input:checked + span { color: #0e1421; background: var(--grad-rg-v); border-color: transparent; font-weight: 600; }
+  .seg input:focus-visible + span { outline: 2px solid var(--rg-hi); outline-offset: 2px; }
+  .send { width: 100%; margin-top: 4px; }
+</style>

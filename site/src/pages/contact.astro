@@ -3,8 +3,7 @@ import Inner from '../layouts/Inner.astro';
 import PageHero from '../components/inner/PageHero.astro';
 import { IMG } from '../lib/images';
 import Icon from '../components/Icon.astro';
-import { CITIES } from '../data/cities';
-import { SERVICES } from '../data/services';
+import OrderForm from '../components/OrderForm.astro';
 import { CONTACT } from '../data/home';
 import { U, HOME_CRUMB, crumbsLd, waMsg } from '../lib/routes';
 import { SITE, waLink, telLink } from '../lib/site';
@@ -28,31 +27,11 @@ const map = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponen
       </ul>
       <a class="addr rv" href={map} target="_blank" rel="noopener"><span class="ic"><Icon name="pin" class="w-6 h-6" /></span><span><b>المقر الرئيسي — جدة</b><small>{A.street}، {A.district}، {A.city} {A.postal}</small></span></a>
       <p class="note-s" style="margin:-8px 0 20px">{CONTACT.hoursNote}</p>
-      <form class="order" id="order">
-        <h2 class="blk-h" style="font-size:var(--fs-h3)">جهّز رسالتك في 15 ثانية</h2>
-        <fieldset class="seg"><legend class="sr-only">الخدمات</legend>{SERVICES.map((s, i) => <label><input type="checkbox" name="staff" value={s.navName} checked={i === 0} /><span>{s.navName}</span></label>)}</fieldset>
-        <div class="two">
-          <label class="fld"><span>المناسبة</span><select name="occasion"><option>زواج</option><option>ملكة وخطوبة</option><option>فعالية رسمية أو حكومية</option><option>مؤتمر أو معرض</option><option>استقبال شركة</option><option>عزيمة ومجلس</option><option>عزاء</option><option>تخرج</option><option>مناسبة أخرى</option></select></label>
-          <label class="fld"><span>المدينة</span><select name="city">{CITIES.map((c) => <option>{c.name}</option>)}</select></label>
-          <label class="fld"><span>التاريخ</span><input type="date" name="date" /></label>
-          <label class="fld"><span>عدد الضيوف</span><select name="guests"><option>أقل من 50</option><option>50 – 100</option><option>100 – 300</option><option>300 – 700</option><option>أكثر من 700</option></select></label>
-        </div>
-        <button class="btn btn-rg send" type="submit" data-ev="wa_form"><Icon name="wa" /> أرسل عبر واتساب</button>
-      </form>
+      <OrderForm id="order" ev="wa_form" title="احجز طلبك في 15 ثانية" />
       <p class="note-s">{SITE.fullName} — إحدى علامات {SITE.parent} · س.ت <span dir="ltr">{SITE.cr}</span> · <a href={U.cities} class="rg-text">المدن التي نخدمها</a></p>
     </div>
   </section>
 </Inner>
-<script>
-  import { waLink } from '../lib/site';
-  const f = document.getElementById('order') as HTMLFormElement | null;
-  f?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const d = new FormData(f);
-    const msg = `السلام عليكم، أبي عرض سعر من كيف الشيوخ:\n• المناسبة: ${d.get('occasion')}\n• المدينة: ${d.get('city')}\n• التاريخ: ${d.get('date') || 'لم يحدد بعد'}\n• عدد الضيوف: ${d.get('guests')}\n• الخدمات: ${d.getAll('staff').join('، ') || 'حسب اقتراحكم'}`;
-    window.open(waLink(msg), '_blank', 'noopener');
-  });
-</script>
 <style>
   .chs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 560px; margin: 0 auto 22px; }
   .ch { display: grid; justify-items: center; gap: 4px; padding: 18px 10px; border-radius: 18px; text-align: center; background: linear-gradient(180deg, rgba(14,29,57,.55), rgba(15,20,29,.75)); box-shadow: inset 0 1px 0 rgba(255,242,214,.1), 0 0 0 1px rgba(201,162,74,.4); }
@@ -72,14 +51,4 @@ const map = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponen
   .addr .ic { flex: none; width: 46px; height: 46px; }
   .ch small.ar { font-family: var(--f); letter-spacing: 0; font-size: var(--fs-xs); }
   .ch small { font-family: var(--f-num); color: var(--cream-2); letter-spacing: .05em; }
-  .order { max-width: 560px; margin-inline: auto; display: grid; gap: 12px; padding: 18px; border-radius: 20px; border: 1px solid rgba(226,194,122,.35); background: linear-gradient(180deg, rgba(14,29,57,.55), rgba(15,20,29,.75)); }
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .fld span { display: block; font-size: var(--fs-sm); color: var(--rg); margin-bottom: 4px; }
-  select, input[type='date'] { width: 100%; height: 44px; padding: 0 12px; border-radius: 12px; font: inherit; font-size: .9rem; color: var(--cream); background: #0b0e14; border: 1px solid rgba(226,194,122,.25); appearance: none; color-scheme: dark; }
-  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; border: 0; margin: 0; padding: 0; min-width: 0; }
-  .seg label { position: relative; }
-  .seg input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
-  .seg span { display: grid; place-items: center; min-height: 46px; padding: 4px 8px; text-align: center; line-height: 1.35; border-radius: 12px; font-size: .9rem; color: var(--cream-2); background: #0b0e14; border: 1px solid rgba(226,194,122,.25); }
-  .seg input:checked + span { color: #0e1421; background: var(--grad-rg-v); border-color: transparent; font-weight: 600; }
-  .seg input:focus-visible + span { outline: 2px solid var(--rg-hi); outline-offset: 2px; }
 </style>

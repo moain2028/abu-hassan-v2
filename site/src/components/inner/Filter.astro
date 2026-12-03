@@ -1,0 +1,59 @@
+---
+// One catalogue pattern for the list pages (Tayf r8/r9 «طريقة الكتالوجات», super.moain 14469534), Keif skin:
+//   • the category buttons STICK under the header while scrolling (.stick — scripts/stick.ts adds the shadow);
+//   • first visit («الكل») shows only tiles marked data-first (a taste of every category) + «عرض الكل»;
+//   • tapping a category shows all of it in place, scrolls back to the grid top if you were deep in the list,
+//     updates ?c= (shareable) and a live counter «يُعرض 8 من 33».
+// Grid styles live in inner.css (.tgrid) — the grid div is rendered here, a page's scoped CSS would never reach it.
+interface Props { cats: { k: string; label: string; n: number }[]; total: number; label: string; more?: string }
+const { cats, total, label, more } = Astro.props;
+---
+<div class="filter" data-filter>
+  <div class="stick">
+    <div class="chips" role="toolbar" aria-label={label}>
+      <button type="button" aria-pressed="true" data-f="all">الكل <span>{total}</span></button>
+      {cats.map((c) => <button type="button" aria-pressed="false" data-f={c.k}>{c.label} <span>{c.n}</span></button>)}
+    </div>
+  </div>
+  <p class="flt-count" aria-live="polite" data-count></p>
+  <div class="tgrid" data-items><slot /></div>
+  <slot name="after" />
+  {more && <div class="sec-foot"><button type="button" class="btn btn-glass" data-more>{more}</button></div>}
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-filter]').forEach((root) => {
+    const bs = [...root.querySelectorAll<HTMLButtonElement>('.chips [data-f]')];
+    const its = [...root.querySelectorAll<HTMLElement>('[data-items] > [data-c]')];
+    const fors = [...root.querySelectorAll<HTMLElement>('[data-for]')];
+    const more = root.querySelector<HTMLElement>('[data-more]');
+    const count = root.querySelector<HTMLElement>('[data-count]');
+    const bar = root.querySelector<HTMLElement>('.chips');
+    const anyFirst = its.some((i) => i.hasAttribute('data-first'));
+    let open = false;
+    const apply = (f: string, user = true) => {
+      if (!bs.some((b) => b.dataset.f === f)) f = 'all';
+      let n = 0;
+      bs.forEach((b) => {
+        const on = b.dataset.f === f;
+        b.setAttribute('aria-pressed', String(on));
+        if (on && bar) bar.scrollTo({ left: b.offsetLeft - bar.clientWidth / 2 + b.clientWidth / 2, behavior: user ? 'smooth' : 'auto' });
+      });
+      its.forEach((it) => {
+        const on = f === 'all' ? open || !anyFirst || it.hasAttribute('data-first') : it.dataset.c!.split('|').includes(f);
+        it.hidden = !on;
+        if (on) n++;
+        it.querySelectorAll<HTMLElement>('[data-lb]').forEach((l) => { l.dataset.lbg ??= l.dataset.lb; l.dataset.lb = on ? l.dataset.lbg! : 'off'; });
+      });
+      fors.forEach((x) => (x.hidden = x.dataset.for !== f));
+      if (more) more.parentElement!.hidden = f !== 'all' || open || !anyFirst;
+      if (count) count.textContent = `يُعرض ${n} من ${its.length}`;
+      if (!user) return;
+      const u = new URL(location.href); f === 'all' ? u.searchParams.delete('c') : u.searchParams.set('c', f); history.replaceState(null, '', u);
+      const top = root.getBoundingClientRect().top;
+      if (top < 0) scrollTo({ top: scrollY + top - 70, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    };
+    bs.forEach((b) => b.addEventListener('click', () => apply(b.dataset.f!)));
+    more?.addEventListener('click', () => { open = true; apply('all'); });
+    apply(new URLSearchParams(location.search).get('c') || 'all', false);
+  });
+</script>

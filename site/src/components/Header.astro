@@ -5,6 +5,7 @@
 //   (min 220px so Arabic labels never wrap badly), same order as the desktop row, WhatsApp + call side by side.
 // Navigation comes from data/nav.ts only. Cities / service×city are secondary (footer + contextual links), not here.
 import Icon from './Icon.astro';
+import OrderForm from './OrderForm.astro';
 import { waLink, telLink, SITE } from '../lib/site';
 import { TOP_NAV as nav, isCurrent } from '../data/nav';
 const current = Astro.url.pathname;
@@ -44,7 +45,20 @@ const current = Astro.url.pathname;
       <a href={waLink()} class="btn btn-rg" target="_blank" rel="noopener" data-ev="wa_menu"><Icon name="wa" /> واتساب</a>
       <a href={telLink} class="btn btn-wine" data-ev="call_menu"><Icon name="phone" /> اتصال</a>
     </div>
+    <a class="sh-book" href="/contact/#order" data-order-open><Icon name="book" /> احجز طلبك</a>
     <p class="sh-num" dir="ltr">{SITE.phone}</p>
+  </div>
+</dialog>
+
+<!-- super.moain 14469534: «احجز طلبك» opens the order form as a small luxury popup ON THE SAME PAGE (no page jump);
+     links keep /contact/#order as the no-JS fallback -->
+<dialog class="op" id="order-pop" aria-labelledby="op-t">
+  <div class="op-in">
+    <div class="op-top">
+      <div><b id="op-t">احجز طلبك</b><small>اختر التفاصيل ونفتح لك واتساب برسالة مرتبة إلى <span dir="ltr">{SITE.phone}</span></small></div>
+      <button type="button" class="op-x" data-op-close aria-label="إغلاق"><Icon name="close" class="w-5 h-5" /></button>
+    </div>
+    <OrderForm id="order-pop-form" ev="wa_form_popup" />
   </div>
 </dialog>
 
@@ -63,11 +77,47 @@ const current = Astro.url.pathname;
     dlg?.querySelector('[data-menu-close]')?.addEventListener('click', shut);
     dlg?.addEventListener('click', (e) => { if (e.target === dlg) shut(); });
     dlg?.querySelectorAll('a[href^="/"]').forEach((a) => a.addEventListener('click', shut));
+    // order popup — any [data-order-open] (hero pill, cities pill, page heroes, CTA bands, menu) opens it in place
+    const op = document.getElementById('order-pop') as HTMLDialogElement | null;
+    const opClose = () => { op?.classList.remove('on'); setTimeout(() => op?.open && op.close(), 200); };
+    document.addEventListener('click', (e) => {
+      const t = (e.target as HTMLElement).closest('[data-order-open]');
+      if (!t || !op) return;
+      e.preventDefault();
+      if (dlg?.open) dlg.close();
+      const city = (t as HTMLElement).dataset.city;
+      if (city) { const sel = op.querySelector<HTMLSelectElement>('select[name=city]'); const i = sel ? [...sel.options].findIndex((o) => o.text === city) : -1;
+        if (sel && i >= 0) { sel.selectedIndex = i; const v = sel.nextElementSibling?.querySelector('.opk-v'); if (v) v.textContent = city; } }
+      op.showModal(); document.documentElement.classList.add('sheet-open');
+      requestAnimationFrame(() => op.classList.add('on'));
+    });
+    op?.querySelector('[data-op-close]')?.addEventListener('click', opClose);
+    op?.addEventListener('click', (e) => { if (e.target === op) opClose(); });
+    op?.addEventListener('cancel', (e) => { e.preventDefault(); opClose(); });
+    op?.addEventListener('close', () => document.documentElement.classList.remove('sheet-open'));
+    op?.querySelector('form')?.addEventListener('submit', () => setTimeout(opClose, 300));
     matchMedia('(min-width: 1000px)').addEventListener('change', (m) => { if (m.matches) shut(); });
   }
 </script>
 
 <style>
+  /* order popup — navy glass + brushed gold rim, centred, compact; the form inside is flat */
+  .op { position: fixed; inset: 0; margin: auto; width: min(460px, calc(100vw - 24px)); max-height: min(92dvh, 680px); padding: 0; border: 0; border-radius: 26px; color: var(--cream); overflow: hidden;
+    background: var(--brush), radial-gradient(120% 70% at 85% -10%, rgba(226,194,122,.18), transparent 55%), linear-gradient(180deg, rgba(16,32,60,.98), rgba(9,12,19,.98));
+    box-shadow: 0 0 0 1.5px #c9a24a, 0 0 0 2.5px rgba(255,242,214,.16), 0 40px 80px -24px rgba(0,0,0,.95);
+    opacity: 0; transform: translateY(18px) scale(.96); transition: opacity .2s, transform .25s var(--ease); }
+  .op.on { opacity: 1; transform: none; }
+  .op::backdrop { background: rgba(4,6,10,.62); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+  .op-in { max-height: inherit; overflow-y: auto; overscroll-behavior: contain; padding: 16px 16px 18px; }
+  .op-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid rgba(226,194,122,.22); }
+  .op-top b { display: block; font-family: var(--f-head); font-size: 1.4rem; background: var(--grad-rg-v); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .op-top small { display: block; margin-top: 2px; font-size: var(--fs-xs); color: var(--cream-3); }
+  .op-x { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; color: var(--rg-hi); box-shadow: 0 0 0 1px rgba(201,162,74,.45); }
+  .op :global(.order) { padding: 0; border: 0; background: none; box-shadow: none; max-width: none; }
+  .sh-book { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; margin-top: 10px; border-radius: 999px; font-family: var(--f-head); color: var(--rg-hi); box-shadow: 0 0 0 1px rgba(201,162,74,.5); }
+  .sh-book :global(svg) { width: 18px; height: 18px; }
+  @media (prefers-reduced-motion: reduce) { .op { transition: none; } }
+
   .hdr { position: fixed; z-index: 70; inset-inline: 0; top: 0; pointer-events: none; }
   .hdr > * { pointer-events: auto; }
   .bar {

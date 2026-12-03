@@ -3,13 +3,18 @@
 // Hero (glass over photo) → sticky filters + 2-col grid (photo = viewer, link = the service it comes with) → FAQ → folded long text → CTA.
 import Inner from '../layouts/Inner.astro';
 import PageHero from '../components/inner/PageHero.astro';
-import Catalog from '../components/inner/Catalog.astro';
+import Filter from '../components/inner/Filter.astro';
+import Tile from '../components/inner/Tile.astro';
 import Faq from '../components/inner/Faq.astro';
 import CtaBand from '../components/inner/CtaBand.astro';
 import { OFFERINGS_PAGE as P } from '../data/home';
-import { IMG, ALT } from '../lib/images';
+import { IMG, ALT, POS } from '../lib/images';
 import { SITE } from '../lib/site';
 import { U, HOME_CRUMB, crumbsLd, faqLd, abs, waMsg } from '../lib/routes';
+// Tayf «طريقة الكتالوجات» (14469534): sticky category buttons, first visit = 2 per category, then «عرض الكل»
+const seen: Record<string, number> = {};
+const items = P.items.map((it) => ({ ...it, first: (seen[it.cat] = (seen[it.cat] ?? 0) + 1) <= 2 }));
+const cats = P.cats.map((c) => ({ k: c.id, label: c.t, n: P.items.filter((i) => i.cat === c.id).length })).filter((c) => c.n);
 const crumbs = [HOME_CRUMB, { name: 'التقديمات', href: U.offerings }];
 const ld = [crumbsLd(crumbs), faqLd(P.faqs), { '@type': 'CollectionPage', name: P.seo.h1, about: { '@id': `${SITE.url}/#business` },
   hasPart: P.items.map((i) => ({ '@type': 'ImageObject', name: i.t, description: ALT(i.k), contentUrl: abs((IMG as Record<string, ImageMetadata>)[i.k].src) })) }].filter(Boolean) as Record<string, unknown>[];
@@ -18,7 +23,9 @@ const ld = [crumbsLd(crumbs), faqLd(P.faqs), { '@type': 'CollectionPage', name: 
   <PageHero crumbs={crumbs} kicker="التقديمات" h1={P.seo.h1} lede={P.lede} img={IMG.t201} pos="50% 35%" wa={waMsg(P.seo.h1)} compact facts={[{ b: String(P.items.length), t: ' صورة حقيقية' }, { t: 'من أعمالنا' }]} />
   <section class="blk on-ink cat-blk">
     <div class="wrap">
-      <Catalog items={P.items} cats={P.cats} group="offerings" label="تصنيفات التقديمات" frame="fcard" />
+      <Filter cats={cats} total={items.length} label="تصنيفات التقديمات" more={`عرض كل التقديمات (${items.length})`}>
+        {items.map((it) => <Tile img={(IMG as Record<string, ImageMetadata>)[it.k]} alt={ALT(it.k)} pos={POS(it.k)} name={it.t} desc={it.s} c={it.cat} first={it.first} lb="offerings" href={it.href} hrefT="الخدمة" />)}
+      </Filter>
     </div>
   </section>
   <Faq faqs={P.faqs} title="أسئلة عن التقديمات" />

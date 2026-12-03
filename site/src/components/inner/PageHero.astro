@@ -5,7 +5,7 @@
 // No dead space: the hero ends right where the card ends and the next section starts flush (sticky filters included).
 import { Picture } from 'astro:assets';
 import Icon from '../Icon.astro';
-import { waLink, telLink } from '../../lib/site';
+import { waLink } from '../../lib/site';
 import type { Crumb } from '../../lib/routes';
 
 interface Props {
@@ -35,7 +35,7 @@ const showKicker = !!kicker && !crumbs.slice(1).some((c) => kicker.includes(c.na
       {facts.length > 0 && <ul class="facts">{facts.map((f) => <li>{f.pre}{f.b && <b dir="ltr">{f.b}</b>}{f.t}</li>)}</ul>}
       <div class="duo ph-duo">
         <a href={waLink(wa)} class="btn btn-rg" target="_blank" rel="noopener" data-ev="wa_page_hero"><Icon name="wa" /> عرض سعر</a>
-        <a href={telLink} class="btn btn-wine" data-ev="call_page_hero"><Icon name="phone" /> اتصال مباشر</a>
+        <a href="/contact/#order" class="btn btn-wine" data-order-open aria-haspopup="dialog" data-ev="order_page_hero"><Icon name="book" /> احجز طلبك</a>
       </div>
     </div>
   </div>

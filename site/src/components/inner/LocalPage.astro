@@ -26,7 +26,7 @@ const p = Astro.props;
 <Base title={p.seo.title} desc={p.seo.desc} path={p.path} ld={p.ld} noindex={p.noindex} image={p.og} preload={[{ href: '/video/dallah-poster.avif', as: 'image', type: 'image/avif' }]}>
   <Header />
   <main id="main">
-    <Hero h1={p.seo.h1} lede={p.lede} pts={p.pts} crumbs={p.crumbs} wa={p.wa} proofCity={p.proofCity} />
+    <Hero h1={p.seo.h1} lede={p.lede} pts={p.pts} crumbs={p.crumbs} wa={p.wa} city={p.cityName} proofCity={p.proofCity} />
     <Body place={p.place} cityName={p.cityName} topic={p.topic} first={p.first} svcHref={p.svcHref} shots={p.shots} faqs={p.faqs}
       worksTitle={p.worksTitle} faqTitle={p.faqTitle} servicesTitle={p.servicesTitle}>
       <Partners slot="partners" />
