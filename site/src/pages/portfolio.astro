@@ -22,10 +22,9 @@ const ld = [crumbsLd(crumbs), { '@type': 'ImageGallery', name: 'معرض أعم�
         {used.map((c) => <button type="button" aria-pressed="false" data-f={c}>{CATS[c]} <span>{SHOTS.filter((s) => s.cat === c).length}</span></button>)}
       </div>
       <div class="gal">
-        {SHOTS.map((s) => (
-          <figure class="g fcard" data-cat={s.cat} data-lb="portfolio" data-cap={s.b} data-sub={s.s}>
+        {SHOTS.map((s, i) => (
+          <figure class:list={['g', i === 0 ? 'arch gfeat' : 'arch']} data-cat={s.cat} data-lb="portfolio" data-cap={s.b} data-sub={s.s}>
             <Image src={s.img} alt={ALT(s.k)} widths={[300, 520, 1100]} sizes="(min-width:900px) 280px, 46vw" loading="lazy" style={`object-position:${s.pos}`} />
-            <span class="frame" aria-hidden="true"></span>
             <figcaption class="cap"><b>{s.b}</b>{s.s}</figcaption>
           </figure>
         ))}
@@ -53,6 +52,9 @@ const ld = [crumbsLd(crumbs), { '@type': 'ImageGallery', name: 'معرض أعم�
   .flt button[aria-pressed='true'] { color: #0e1421; background: var(--brush), var(--metal-btn); font-weight: 700; }
   .gal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .g { aspect-ratio: 3 / 4; }
+  .gfeat { grid-column: 1 / -1; aspect-ratio: 4 / 3.4; }
+  .gfeat .cap b { font-size: 1.4rem; }
+  @media (min-width: 900px) { .gfeat { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; } }
   .g .cap { font-size: var(--fs-xs); }
   @media (min-width: 600px) { .gal { grid-template-columns: repeat(3, 1fr); } }
   @media (min-width: 900px) { .gal { grid-template-columns: repeat(4, 1fr); gap: 16px; } .flt { justify-content: center; } }

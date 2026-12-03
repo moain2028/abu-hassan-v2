@@ -14,7 +14,7 @@
 .crumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; font-size: var(--fs-xs); color: var(--cream-3); }
 .crumbs li { display: inline-flex; align-items: center; gap: 6px; }
 .crumbs li + li::before { content: "‹"; color: var(--rg-lo); }
-.crumbs a { display: inline-flex; align-items: center; min-height: 32px; color: var(--rg); }
+.crumbs a { display: inline-flex; align-items: center; min-height: 44px; color: var(--rg); }
 .crumbs a:hover { color: var(--rg-hi); }
 .crumbs [aria-current] { color: var(--cream-2); }
 .ph .kicker { display: block; margin-top: 6px; font-size: var(--fs-sm); color: var(--rg); }

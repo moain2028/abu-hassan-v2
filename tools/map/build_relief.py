@@ -32,8 +32,8 @@ s = np.clip((shade - shade.mean()) / (3 * shade.std()), -1, 1)
 # no live mix-blend-mode, so animations around it never force a re-blend.
 g = np.clip(.5 + s * .43, 0, 1)[..., None]
 t = ((xx / W + yy / H) / 2)[..., None]
-c0 = np.array([0x2a, 0x22, 0x19], np.float32) / 255
-c1 = np.array([0x1a, 0x15, 0x11], np.float32) / 255
+c0 = np.array([0x16, 0x1d, 0x2b], np.float32) / 255
+c1 = np.array([0x0d, 0x12, 0x1c], np.float32) / 255
 b = c0 + (c1 - c0) * t
 d = np.where(b <= .25, ((16 * b - 12) * b + 4) * b, np.sqrt(b))
 soft = np.where(g <= .5, b - (1 - 2 * g) * b * (1 - b), b + (2 * g - 1) * (d - b))
