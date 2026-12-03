@@ -1,0 +1,151 @@
+---
+// Service page — one job: explain THIS service and book it. Direct answer (hero) → story + «ماذا تشمل» → real photos
+// of this service (lightbox) → options/uniforms (each with its own prefilled WhatsApp) → how we count & price (no
+// numbers, owner rule) → occasions + cities → FAQ (FAQPage schema) → services ordered with it → one closing CTA.
+import { Image } from 'astro:assets';
+import Inner from '../../layouts/Inner.astro';
+import PageHero from '../../components/inner/PageHero.astro';
+import Faq from '../../components/inner/Faq.astro';
+import CtaBand from '../../components/inner/CtaBand.astro';
+import Works from '../../components/sec/Works.astro';
+import Icon from '../../components/Icon.astro';
+import { SERVICES, serviceBySlug } from '../../data/services';
+import { CITIES } from '../../data/cities';
+import { GROUPS } from '../../data/nav';
+import { IMG, ALT, POS, type ImgKey } from '../../lib/images';
+import { byCats, type Cat } from '../../lib/gallery';
+import { U, HOME_CRUMB, crumbsLd, faqLd, serviceLd, waMsg } from '../../lib/routes';
+import { SITE, waLink } from '../../lib/site';
+import type { Service } from '../../data/types';
+
+export function getStaticPaths() {
+  return SERVICES.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: Service };
+const path = U.service(s.slug);
+const crumbs = [HOME_CRUMB, { name: 'خدماتنا', href: U.services }, { name: s.name, href: path }];
+const img = IMG[s.image as ImgKey];
+const CAT: Record<string, Cat[]> = {
+  qahwajiin: ['qahwajiin', 'taqm'], qahwajiyat: ['qahwajiyat'], 'taqm-rasmi': ['rasmi', 'taqm'], 'kosha-qaat': ['kosha'],
+  'makatib-mukhayamat': ['makatib', 'rasmi'], 'rukn-shaabi': ['shaabi'], 'tumur-shokolata': ['tumur'], 'buffet-muqabbilat': ['buffet', 'shaabi'], 'idda-dalal': ['idda'],
+};
+const shots = byCats(CAT[s.slug] ?? [], 10, [s.image]);
+const related = s.related.map(serviceBySlug);
+const group = GROUPS.find((g) => g.id === s.group)!;
+const ld = [
+  crumbsLd(crumbs),
+  serviceLd({ name: s.name, desc: s.seo.desc, path, areas: CITIES.map((c) => c.name), type: s.keyword, image: img.src }),
+  faqLd(s.faqs),
+].filter(Boolean) as Record<string, unknown>[];
+const facts = [{ pre: 'منذ ', b: String(SITE.since) }, { t: group.t }, { b: '5', t: ' مدن من جدة' }];
+---
+<Inner title={s.seo.title} desc={s.seo.desc} ld={ld} og={img}>
+  <PageHero crumbs={crumbs} kicker={`الخدمة ${s.no} · ${group.t}`} h1={s.seo.h1} lede={s.lede.replace('\n', ' ')} img={img} pos={POS(s.image)} facts={facts} wa={waMsg(s.name)} />
+
+  <section class="blk on-ink" aria-labelledby="intro-h">
+    <div class="wrap">
+      <h2 class="blk-h" id="intro-h">{s.name}</h2>
+      <div class="split blk-body">
+        <div class="prose rv">{s.intro.map((p) => <p>{p}</p>)}</div>
+        <aside class="rv">
+          <figure class="lead pcard" data-lb="lead" data-cap={s.name} data-sub={ALT(s.image)}>
+            <span class="pimg"><Image src={img} alt={ALT(s.image)} widths={[420, 640, 900]} sizes="(min-width:900px) 420px, 92vw" loading="lazy" style={`object-position:${POS(s.image)}`} /></span>
+          </figure>
+          <div class="panel">
+            <h3>ماذا تشمل الخدمة؟</h3>
+            <ul class="inc2">{s.includes.map((i) => <li><b>{i.title}</b><span>{i.desc}</span></li>)}</ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  {shots.length >= 3 && <Works title={`صور حقيقية: ${s.name}`} shots={shots} id="svc-works" bg="on-deep" />}
+
+  <section class="blk on-ink" aria-labelledby="opt-h">
+    <div class="wrap">
+      <h2 class="blk-h" id="opt-h">اختر ما يناسب مناسبتك</h2>
+      <p class="blk-sub">خيارات شائعة نعدّلها معك بحسب المكان وعدد الضيوف — لكل خيار رسالة جاهزة.</p>
+      <ol class="opts blk-body">
+        {s.options.map((o, i) => (
+          <li class="opt rim rv" style={`transition-delay:${i * 70}ms`}>
+            <span class="latin on">Option 0{i + 1}</span>
+            <b>{o.title}</b>
+            <p>{o.desc}</p>
+            <small>يناسب: {o.fit}</small>
+            <a class="btn btn-glass btn-sm" href={waLink(waMsg(`${s.name} — ${o.title}`))} target="_blank" rel="noopener" data-ev={`wa_opt_${s.slug}`}><Icon name="wa" /> اطلب هذا الخيار</a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="blk on-deep" aria-labelledby="price-h">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <h2 class="blk-h start" id="price-h">كيف نحسب العدد والسعر؟</h2>
+          <div class="prose blk-body rv">{s.pricing.map((p) => <p>{p}</p>)}</div>
+        </div>
+        <aside class="panel rv">
+          <h3>مناسبات تناسبها</h3>
+          <ul class="tags">{s.occasions.map((o) => <li>{o}</li>)}</ul>
+          <h3 class="mt">نقدّمها في</h3>
+          <ul class="tags">{CITIES.map((c) => <li><a href={U.city(c.slug)}>{c.name}{c.slug === SITE.hq && ' (المقر)'}</a></li>)}</ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <Faq faqs={s.faqs} title={`أسئلة عن ${s.name}`} />
+
+  <section class="blk on-ink" aria-labelledby="rel-h">
+    <div class="wrap">
+      <h2 class="blk-h" id="rel-h">تُطلب معها عادة</h2>
+      <div class="cards four blk-body">
+        {related.map((o, i) => (
+          <a href={U.service(o.slug)} class="pcard rv" style={`transition-delay:${i * 60}ms`}>
+            <span class="pimg"><Image src={IMG[o.image as ImgKey]} alt={ALT(o.image)} widths={[280, 480]} sizes="(min-width:900px) 270px, 44vw" loading="lazy" style={`object-position:${POS(o.image)}`} /></span>
+            <b class="pt">{o.navName}</b><small class="ps">{o.short}</small>
+          </a>
+        ))}
+        <a href={U.hafl} class="hafl rv">
+          <span class="kick">حفل كامل</span>
+          <b>الضيافة والكوش والبوفيه من جهة واحدة</b>
+          <span class="go">الباقات ‹</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title={`اطلب ${s.name}`} wa={waMsg(s.name)} />
+</Inner>
+
+<style>
+  .lead { padding: 7px; margin: 0 0 12px; cursor: zoom-in; }
+  .lead .pimg { aspect-ratio: 4 / 3; }
+  .inc2 { display: grid; gap: 10px; }
+  .inc2 li { display: grid; gap: 2px; padding-inline-start: 22px; position: relative; }
+  .inc2 li::before { content: ""; position: absolute; inset-inline-start: 2px; top: .7em; width: 11px; height: 6px; border-inline-start: 1.6px solid var(--rg); border-bottom: 1.6px solid var(--rg); transform: rotate(-45deg) scaleX(-1); }
+  .inc2 b { font-size: var(--fs-sm); color: var(--rg-hi); }
+  .inc2 span { font-size: var(--fs-xs); color: var(--cream-2); line-height: 1.8; }
+  .opts { display: grid; gap: 12px; }
+  .opt { display: flex; flex-direction: column; gap: 6px; padding: 18px 16px; border-radius: 20px; --rim-w: 1.2px; background: var(--brush), linear-gradient(180deg, rgba(40,34,27,.85), rgba(20,17,14,.9)); }
+  .opt .on { font-size: .66rem; color: var(--rg); }
+  .opt b { font-family: var(--f-head); font-size: 1.25rem; color: var(--cream); line-height: 1.45; }
+  .opt p { flex: 1; font-size: var(--fs-sm); color: var(--cream-2); line-height: 1.85; }
+  .opt small { font-size: var(--fs-xs); color: var(--rg); line-height: 1.7; }
+  .opt .btn { margin-top: 8px; align-self: flex-start; }
+  .opt .btn::after { display: none; }
+  @media (min-width: 600px) { .opts { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1100px) { .opts { grid-template-columns: repeat(4, 1fr); gap: 16px; } }
+  .blk-h.start { text-align: start; }
+  .blk-h.start::after { margin-inline: 0; }
+  .panel h3.mt { margin-top: 16px; }
+  .hafl { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; padding: 18px; border-radius: 20px; color: var(--cream);
+    background: var(--brush), radial-gradient(90% 90% at 80% 0%, rgba(226,194,122,.16), transparent 60%), linear-gradient(180deg, #5e1a26, #2a0912); box-shadow: 0 0 0 1px rgba(201,162,74,.45), 0 18px 34px -20px #000; transition: transform .4s var(--ease); }
+  .hafl .kick { font-size: var(--fs-xs); color: var(--rg); }
+  .hafl b { font-family: var(--f-head); font-size: 1.2rem; line-height: 1.5; }
+  .hafl .go { font-size: var(--fs-sm); color: var(--rg-hi); }
+  .hafl:hover { transform: translateY(-4px); }
+</style>

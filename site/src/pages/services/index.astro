@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets';
+import Inner from '../../layouts/Inner.astro';
+import HubHero from '../../components/inner/HubHero.astro';
+import CtaBand from '../../components/inner/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
+import { SERVICES } from '../../data/services';
+import { GROUPS } from '../../data/nav';
+import { SERVICES_INDEX } from '../../data/home';
+import { IMG, ALT, POS, type ImgKey } from '../../lib/images';
+import { U, HOME_CRUMB, crumbsLd, waMsg, abs } from '../../lib/routes';
+import { waLink } from '../../lib/site';
+const crumbs = [HOME_CRUMB, { name: 'خدماتنا', href: U.services }];
+const ld = [crumbsLd(crumbs), { '@type': 'ItemList', name: 'خدمات كيف الشيوخ', itemListElement: SERVICES.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.name, url: abs(U.service(s.slug)) })) }];
+---
+<Inner title={SERVICES_INDEX.seo.title} desc={SERVICES_INDEX.seo.desc} ld={ld} og={IMG.t166}>
+  <HubHero crumbs={crumbs} kicker="خدماتنا" h1={SERVICES_INDEX.seo.h1} lede={SERVICES_INDEX.lede} wa={waMsg('خدمات الضيافة')} />
+  {GROUPS.map((g, gi) => (
+    <section class:list={['blk', gi % 2 ? 'on-deep' : 'on-ink']} aria-labelledby={`g-${g.id}`}>
+      <div class="wrap">
+        <h2 class="blk-h" id={`g-${g.id}`}>{g.t}</h2>
+        <p class="blk-sub">{g.s}</p>
+        <div class="cards wide blk-body">
+          {SERVICES.filter((s) => s.group === g.id).map((s, i) => (
+            <article class="pcard rv sv" style={`transition-delay:${i * 60}ms`}>
+              <a href={U.service(s.slug)} class="pimg" aria-hidden="true" tabindex="-1"><Image src={IMG[s.image as ImgKey]} alt={ALT(s.image)} widths={[240, 420, 640]} sizes="(min-width:900px) 240px, 38vw" loading="lazy" style={`object-position:${POS(s.image)}`} /></a>
+              <span class="sv-t">
+                <a href={U.service(s.slug)}><b class="pt">{s.name}</b></a>
+                <small class="ps">{s.short}</small>
+                <span class="sv-a"><a class="lnk" href={U.service(s.slug)}>التفاصيل والصور</a><a class="lnk wa" href={waLink(waMsg(s.name))} target="_blank" rel="noopener" data-ev={`wa_svcidx_${s.slug}`}><Icon name="wa" /> اطلب</a></span>
+              </span>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+  <CtaBand title="تبي أكثر من خدمة؟ خذ حفلاً كاملاً" text="نجمع لك الطاقم والكوش والبوفيه والتمور في عرض مكتوب واحد وفاتورة واحدة." wa={waMsg('حفل كامل')} />
+</Inner>
+<style>
+  .sv .sv-t { display: grid; gap: 4px; }
+  .sv-a { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 4px; }
+  .lnk { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; font-size: var(--fs-sm); color: var(--rg); }
+  .lnk.wa { color: #8be3a8; }
+  .lnk :global(svg) { width: 16px; height: 16px; }
+</style>

@@ -1,0 +1,58 @@
+---
+import { Image } from 'astro:assets';
+import Inner from '../../layouts/Inner.astro';
+import HubHero from '../../components/inner/HubHero.astro';
+import Coverage from '../../components/Coverage.astro';
+import CtaBand from '../../components/inner/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
+import { CITIES, hasPage } from '../../data/cities';
+import { CITIES_INDEX } from '../../data/home';
+import { IMG, ALT, POS, type ImgKey } from '../../lib/images';
+import { U, HOME_CRUMB, crumbsLd, km, waMsg, abs } from '../../lib/routes';
+import { SITE, waLink } from '../../lib/site';
+const crumbs = [HOME_CRUMB, { name: 'المدن', href: U.cities }];
+const ld = [crumbsLd(crumbs), { '@type': 'ItemList', name: 'المدن التي يخدمها كيف الشيوخ', itemListElement: CITIES.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, ...(hasPage(c.slug) ? { url: abs(U.cityPage(c.slug)) } : {}) })) }];
+---
+<Inner title={CITIES_INDEX.seo.title} desc={CITIES_INDEX.seo.desc} ld={ld}>
+  <HubHero crumbs={crumbs} kicker="نطاق الخدمة" h1={CITIES_INDEX.seo.h1} lede={CITIES_INDEX.lede} wa={waMsg('ضيافة خارج جدة')} />
+  <section class="blk on-ink" aria-labelledby="cl-h">
+    <div class="wrap">
+      <h2 class="blk-h" id="cl-h">اختر مدينتك</h2>
+      <div class="cl blk-body">
+        {CITIES.map((c, i) => { const d = km(c.slug); const page = hasPage(c.slug); return (
+          <article class:list={['ci pcard rv', { hq: c.slug === SITE.hq }]} id={c.slug} style={`transition-delay:${i * 60}ms`}>
+            <span class="pimg"><Image src={IMG[c.image as ImgKey]} alt={ALT(c.image)} widths={[320, 520]} sizes="(min-width:900px) 360px, 92vw" loading="lazy" style={`object-position:${POS(c.image)}`} /></span>
+            <div class="ci-b">
+              <b class="pt">{c.name}{c.slug === SITE.hq && <span class="tagq">المقر</span>}</b>
+              <small class="ps">{d ? <>نحو <span dir="ltr">{d}</span> كم من مقرنا في جدة · بالحجز المسبق</> : 'حي المروة — الطاقم والعُدّة يخرجون من هنا يومياً'}</small>
+              <p class="lede-s">{c.lede.split('،').slice(0, 2).join('،')}.</p>
+              <span class="ci-a">
+                {page ? <a class="btn btn-glass btn-sm" href={U.cityPage(c.slug)}>صفحة {c.name}</a> : <span class="soon">صفحتها قريباً</span>}
+                <a class="btn btn-rg btn-sm" href={waLink(waMsg(`ضيافة في ${c.name}`, c.name))} target="_blank" rel="noopener" data-ev={`wa_city_${c.slug}`}><Icon name="wa" /> اطلب في {c.name}</a>
+              </span>
+            </div>
+          </article>
+        ); })}
+      </div>
+    </div>
+  </section>
+  <Coverage />
+  <CtaBand title="مدينتك خارج القائمة؟ اسألنا" wa={waMsg('ضيافة في مدينة أخرى')} />
+</Inner>
+<style>
+  .cl { display: grid; gap: 14px; }
+  .ci { padding-bottom: 7px; scroll-margin-top: 130px; }
+  .ci .pimg { aspect-ratio: 16 / 9; }
+  .ci.hq { box-shadow: inset 0 1px 0 rgba(255,242,214,.14), 0 0 0 1.5px var(--rg), 0 18px 34px -20px #000; }
+  .ci-b { display: grid; gap: 6px; padding: 10px 8px 6px; }
+  .ci .pt, .ci .ps { text-align: start; padding: 0; }
+  .ci .pt { display: flex; align-items: center; gap: 10px; font-size: 1.3rem; }
+  .tagq { font-family: var(--f); font-size: .74rem; padding: 2px 10px; border-radius: 999px; color: #241a0a; background: var(--grad-rg-v); }
+  .lede-s { font-size: var(--fs-sm); color: var(--cream-2); line-height: 1.85; }
+  .ci-a { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px; }
+  .ci-a .btn { flex: 1 1 140px; }
+  .ci-a .btn-glass::after { display: none; }
+  .soon { flex: 1 1 140px; display: inline-flex; align-items: center; justify-content: center; min-height: 40px; font-size: var(--fs-xs); color: var(--cream-3); border: 1px dashed var(--line-2); border-radius: 999px; }
+  @media (min-width: 700px) { .cl { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1000px) { .cl { grid-template-columns: repeat(3, 1fr); gap: 18px; } }
+</style>

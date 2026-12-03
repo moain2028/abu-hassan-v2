@@ -1,0 +1,59 @@
+---
+// /portfolio/ — full gallery with simple category filter buttons (one tap, no reload) + lightbox per photo.
+import { Image } from 'astro:assets';
+import Inner from '../layouts/Inner.astro';
+import HubHero from '../components/inner/HubHero.astro';
+import CtaBand from '../components/inner/CtaBand.astro';
+import { ALL_SHOTS as SHOTS, CATS } from '../lib/gallery';
+import { PORTFOLIO } from '../data/home';
+import { ALT } from '../lib/images';
+import { SITE } from '../lib/site';
+import { U, HOME_CRUMB, crumbsLd, waMsg } from '../lib/routes';
+const crumbs = [HOME_CRUMB, { name: 'أعمالنا', href: U.works }];
+const used = [...new Set(SHOTS.map((s) => s.cat))];
+const ld = [crumbsLd(crumbs), { '@type': 'ImageGallery', name: 'معرض أعمال كيف الشيوخ', author: { '@id': `${SITE.url}/#business` }, image: SHOTS.map((s) => ({ '@type': 'ImageObject', contentUrl: new URL(s.img.src, SITE.url).href, name: s.b, description: ALT(s.k) })) }];
+---
+<Inner title={PORTFOLIO.seo.title} desc={PORTFOLIO.seo.desc} ld={ld} og={SHOTS[0].img}>
+  <HubHero crumbs={crumbs} kicker="أعمالنا" h1={PORTFOLIO.seo.h1} lede={PORTFOLIO.lede} wa={waMsg('معرض الأعمال')} />
+  <section class="blk on-ink">
+    <div class="wrap">
+      <div class="flt" role="toolbar" aria-label="تصفية الصور">
+        <button type="button" aria-pressed="true" data-f="all">الكل <span>{SHOTS.length}</span></button>
+        {used.map((c) => <button type="button" aria-pressed="false" data-f={c}>{CATS[c]} <span>{SHOTS.filter((s) => s.cat === c).length}</span></button>)}
+      </div>
+      <div class="gal">
+        {SHOTS.map((s) => (
+          <figure class="g fcard" data-cat={s.cat} data-lb="portfolio" data-cap={s.b} data-sub={s.s}>
+            <Image src={s.img} alt={ALT(s.k)} widths={[300, 520, 1100]} sizes="(min-width:900px) 280px, 46vw" loading="lazy" style={`object-position:${s.pos}`} />
+            <span class="frame" aria-hidden="true"></span>
+            <figcaption class="cap"><b>{s.b}</b>{s.s}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <p class="note-s">كل الصور من أعمالنا الفعلية — <span dir="ltr">{SHOTS.length}</span> صورة.</p>
+    </div>
+  </section>
+  <CtaBand title="تبي مناسبتك تكون الصورة الجاية؟" wa={waMsg('ضيافة مناسبة')} />
+</Inner>
+<script>
+  const bs = document.querySelectorAll<HTMLButtonElement>('.flt [data-f]');
+  const gs = document.querySelectorAll<HTMLElement>('.gal .g');
+  bs.forEach((b) => b.addEventListener('click', () => {
+    const f = b.dataset.f!;
+    bs.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    gs.forEach((g) => { const on = f === 'all' || g.dataset.cat === f; g.hidden = !on; g.dataset.lb = on ? 'portfolio' : 'off'; });
+  }));
+</script>
+<style>
+  .flt { display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; padding: 2px 2px 14px; margin-inline: calc(-1 * var(--pad)); padding-inline: var(--pad); }
+  .flt::-webkit-scrollbar { display: none; }
+  .flt button { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 0 14px; border-radius: 999px; font-size: var(--fs-sm); color: var(--rg-hi);
+    background: rgba(24,20,16,.75); box-shadow: inset 0 1px 0 rgba(255,242,214,.08), 0 0 0 1px rgba(201,162,74,.4); transition: background .25s, color .25s; }
+  .flt button span { font-family: var(--f-num); font-size: .78rem; opacity: .75; }
+  .flt button[aria-pressed='true'] { color: #241a0a; background: var(--brush), var(--metal-btn); font-weight: 700; }
+  .gal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .g { aspect-ratio: 3 / 4; }
+  .g .cap { font-size: var(--fs-xs); }
+  @media (min-width: 600px) { .gal { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 900px) { .gal { grid-template-columns: repeat(4, 1fr); gap: 16px; } .flt { justify-content: center; } }
+</style>

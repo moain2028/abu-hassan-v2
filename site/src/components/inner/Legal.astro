@@ -1,0 +1,23 @@
+---
+import Inner from '../../layouts/Inner.astro';
+import HubHero from './HubHero.astro';
+import { HOME_CRUMB, crumbsLd, waMsg } from '../../lib/routes';
+interface Props { doc: { seo: { title: string; desc: string; h1: string }; updated: string; sections: { h: string; p: string[] }[] }; path: string }
+const { doc, path } = Astro.props;
+const crumbs = [HOME_CRUMB, { name: doc.seo.h1, href: path }];
+---
+<Inner title={doc.seo.title} desc={doc.seo.desc} ld={[crumbsLd(crumbs)]}>
+  <HubHero crumbs={crumbs} kicker="آخر تحديث: 3 ديسمبر 2026" h1={doc.seo.h1} lede={doc.seo.desc} wa={waMsg(doc.seo.h1)} />
+  <section class="blk on-ink">
+    <div class="wrap prose">
+      {doc.sections.map((s, i) => (
+        <section class="lg"><h2 class="blk-h" style={`font-size:var(--fs-h3);text-align:start${i ? '' : ''}`}>{s.h}</h2>{s.p.map((p) => <p>{p}</p>)}</section>
+      ))}
+    </div>
+  </section>
+</Inner>
+<style>
+  .lg + .lg { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); }
+  .lg :global(.blk-h::after) { margin-inline: 0; }
+  .lg p { margin-top: 10px; }
+</style>

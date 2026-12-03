@@ -3,6 +3,7 @@
 //   /services/{slug}/ · /cities/{slug}/ · /hafl-kamil/ · /portfolio/ · /partners/ · /about/ · /faq/ · /contact/
 import { SITE } from './site';
 import { CITY_LL } from './maps';
+import { CITY_PAGES } from '../data/cities';
 import type { Faq } from '../data/types';
 
 export const U = {
@@ -10,7 +11,8 @@ export const U = {
   services: '/services/',
   service: (s: string) => `/services/${s}/`,
   cities: '/cities/',
-  city: (s: string) => `/cities/${s}/`,
+  city: (s: string) => (CITY_PAGES.includes(s) ? `/cities/${s}/` : `/cities/#${s}`),
+  cityPage: (s: string) => `/cities/${s}/`,
   hafl: '/hafl-kamil/',
   works: '/portfolio/',
   partners: '/partners/',

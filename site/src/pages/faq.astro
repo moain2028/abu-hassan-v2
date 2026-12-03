@@ -1,0 +1,32 @@
+---
+import Inner from '../layouts/Inner.astro';
+import HubHero from '../components/inner/HubHero.astro';
+import CtaBand from '../components/inner/CtaBand.astro';
+import { FAQS, FAQ_PAGE } from '../data/home';
+import { U, HOME_CRUMB, crumbsLd, faqLd, waMsg } from '../lib/routes';
+const crumbs = [HOME_CRUMB, { name: 'الأسئلة الشائعة', href: U.faq }];
+const all = FAQS.flatMap((c) => c.items);
+const ld = [crumbsLd(crumbs), faqLd(all)].filter(Boolean) as Record<string, unknown>[];
+---
+<Inner title={FAQ_PAGE.seo.title} desc={FAQ_PAGE.seo.desc} ld={ld}>
+  <HubHero crumbs={crumbs} kicker="أسئلة شائعة" h1={FAQ_PAGE.seo.h1} lede={FAQ_PAGE.lede} wa={waMsg('سؤال')} />
+  <section class="blk on-ink">
+    <div class="wrap">
+      <nav class="fq-jump" aria-label="أقسام الأسئلة">{FAQS.map((c, i) => <a href={`#fq-${i}`}>{c.cat}</a>)}</nav>
+      {FAQS.map((c, i) => (
+        <section class="fq-cat" id={`fq-${i}`} aria-labelledby={`fqh-${i}`}>
+          <h2 class="blk-h" id={`fqh-${i}`} style="font-size:var(--fs-h3)">{c.cat}</h2>
+          <div class="faqs blk-body">{c.items.map((f, j) => <details name={`fq${i}`} open={i === 0 && j === 0}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+        </section>
+      ))}
+    </div>
+  </section>
+  <CtaBand title="سؤالك ما لقيته هنا؟" wa={waMsg('سؤال')} />
+</Inner>
+<style>
+  .fq-jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 22px; }
+  .fq-jump a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; font-size: var(--fs-sm); color: var(--rg-hi); background: rgba(24,20,16,.75); box-shadow: 0 0 0 1px rgba(201,162,74,.4); }
+  .fq-jump a:hover { color: #241a0a; background: var(--metal-btn); }
+  .fq-cat { scroll-margin-top: 130px; }
+  .fq-cat + .fq-cat { margin-top: 34px; }
+</style>

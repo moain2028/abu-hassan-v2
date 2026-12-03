@@ -4,7 +4,7 @@ import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { createHash } from 'node:crypto';
 
-const DIST = new URL('../site/dist/', import.meta.url).pathname;
+const DIST = new URL('../../site/dist/', import.meta.url).pathname;
 const PHONE = '966555449674';                 // رقم الحجز المعتمد (ADR-0008)
 // الرقم الثاني للعميل لا يُكتب في المستودع؛ نقارن بصمته (sha256 لآخر 9 أرقام بلا 0/966).
 const FORBIDDEN_SHA = 'caa7e3b9c5fdabdf7dd05de7ea8d414b1d590f5e2b1d4f6fa6f84a6ad6a4f993';
@@ -52,7 +52,7 @@ for (const file of pages) {
   if (!rel.startsWith('404') && !/hreflang="ar-SA"/.test(html)) errors.push(`${rel}: hreflang ar-SA مفقود`);
   if (!/<meta property="og:image" content="https:\/\//.test(html)) errors.push(`${rel}: og:image مفقود`);
   for (const im of html.replace(/<script[\s\S]*?<\/script>/g, "").matchAll(/<img\b[^>]*>/g)) {
-    if (!/\salt="/.test(im[0])) errors.push(`${rel}: صورة بلا alt`);
+    if (!/\salt(="|[\s>])/.test(im[0])) errors.push(`${rel}: صورة بلا alt`);
     if (!/\swidth="/.test(im[0]) || !/\sheight="/.test(im[0])) errors.push(`${rel}: صورة بلا أبعاد ${im[0].slice(0, 80)}`);
   }
   for (const m of html.matchAll(/(?:src|srcset|href)="(\/(?:_astro|brand|partners|og|fonts)\/[^" ,]+)/g)) {
