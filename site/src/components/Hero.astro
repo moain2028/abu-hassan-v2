@@ -190,10 +190,13 @@ const groups = [
   .pin { position: relative; flex: none; width: 8px; height: 8px; border-radius: 50%; background: #ffc95c; box-shadow: 0 0 6px 1px rgba(255,170,60, .9); }
   .pin::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1px solid rgba(255,180,80, .7); animation: ping 2.2s ease-out infinite; }
   @keyframes ping { from { transform: scale(.5); opacity: 1; } to { transform: scale(1.9); opacity: 0; } }
-  .roll { flex: 1; min-width: 0; height: 1.7em; overflow: hidden; font-family: var(--f-head); font-size: clamp(.9rem, .82rem + .5vw, 1.05rem); line-height: 1.7em; color: #f6ead0; text-shadow: 0 1px 1px rgba(0,0,0,.6); text-align: start; }
+  .roll { flex: 1; min-width: 0; height: 1.7em; overflow: hidden; font-family: var(--f-head); font-size: clamp(.9rem, .82rem + .5vw, 1.05rem); line-height: 1.7em; color: #f6ead0; text-shadow: 0 1px 1px rgba(0,0,0,.6); text-align: start;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 12%, #000 88%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 12%, #000 88%, transparent 100%); }
   .track { display: block; animation: roll 17s cubic-bezier(.7, 0, .3, 1) 1.6s infinite; }
-  .grp { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  @keyframes roll { 0%, 16% { transform: translateY(0); } 20%, 36% { transform: translateY(-1.7em); } 40%, 56% { transform: translateY(-3.4em); } 60%, 76% { transform: translateY(-5.1em); } 80%, 96% { transform: translateY(-6.8em); } 100% { transform: translateY(-8.5em); } }
+  /* 2026-12-03 (desktop 1271px report): each line owns a 2.4em slot inside a 1.7em window, so the next city line never peeks
+     in clipped under the current one (Amiri's tall marks used to bleed across a 1.7em step); one line, ellipsis if long */
+  .grp { display: block; height: 2.4em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  @keyframes roll { 0%, 16% { transform: translateY(0); } 20%, 36% { transform: translateY(-2.4em); } 40%, 56% { transform: translateY(-4.8em); } 60%, 76% { transform: translateY(-7.2em); } 80%, 96% { transform: translateY(-9.6em); } 100% { transform: translateY(-12em); } }
   .pill-btn { position: relative; z-index: 1; flex: none; overflow: hidden; display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 16px; border-radius: 999px;
     font-family: var(--f-head); font-size: .96rem; color: #11192a; text-shadow: 0 1px 0 rgba(255,244,222, .6);
     background: var(--brush), linear-gradient(180deg, #efd6a2 0%, #dcb86a 38%, #c29d55 70%, #a9853f 100%);
