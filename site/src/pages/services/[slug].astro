@@ -37,7 +37,7 @@ const ld = [
   serviceLd({ name: s.name, desc: s.seo.desc, path, areas: CITIES.map((c) => c.name), type: s.keyword, image: img.src }),
   faqLd(s.faqs),
 ].filter(Boolean) as Record<string, unknown>[];
-const facts = [{ pre: 'منذ ', b: String(SITE.since) }, { t: group.t }, { b: '5', t: ' مدن من جدة' }];
+const facts = [{ pre: 'منذ ', b: String(SITE.since) }, { t: 'المقر في جدة' }, { b: '5', t: ' مدن ومناطق' }];
 ---
 <Inner title={s.seo.title} desc={s.seo.desc} ld={ld} og={img}>
   <PageHero crumbs={crumbs} kicker={`${group.t}`} h1={s.seo.h1} lede={s.short} img={img} pos={POS(s.image)} facts={facts} wa={waMsg(s.name)} />

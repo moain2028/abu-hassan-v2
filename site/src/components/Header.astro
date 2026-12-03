@@ -34,7 +34,7 @@ const current = Astro.url.pathname;
 <dialog class="sheet" id="site-menu" aria-label="القائمة">
   <div class="sh-in">
     <div class="sh-top">
-      <img src="/brand/emblem-96.webp" width="40" height="40" alt="" loading="lazy" />
+      <a href="/" class="sh-brand"><img src="/brand/emblem-96.webp" width="40" height="40" alt="" loading="lazy" /><b>كيف الشيوخ</b></a>
       <button type="button" class="sh-x" data-menu-close aria-label="إغلاق القائمة"><Icon name="close" class="w-6 h-6" /></button>
     </div>
     <nav class="sh-main" aria-label="الصفحات">
@@ -100,7 +100,9 @@ const current = Astro.url.pathname;
   :global(html.sheet-open) { overflow: hidden; }
   .sh-in { min-height: 100%; padding: calc(10px + env(safe-area-inset-top)) 12px calc(18px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 10px; }
   .sh-top { display: flex; align-items: center; justify-content: space-between; }
-  .sh-x { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; color: var(--rg-hi); box-shadow: 0 0 0 1px rgba(201,162,74,.45); }
+  .sh-brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .sh-brand b { font-family: var(--f-head); font-size: 1.05rem; white-space: nowrap; background: var(--grad-rg-v); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .sh-x { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; color: var(--rg-hi); box-shadow: 0 0 0 1px rgba(201,162,74,.45); }
   .sh-main { display: grid; gap: 4px; }
   .sh-main a { display: flex; align-items: center; min-height: 46px; padding: 0 12px; border-radius: 12px; font-family: var(--f-head); font-size: 1.02rem; color: var(--rg-hi);
     border-inline-start: 2px solid transparent; transition: background .2s; }
