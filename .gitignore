@@ -36,3 +36,6 @@ npm-debug.log*
 tools/agents/runs/
 tools/out/
 .dev.vars
+
+# فيديوهات العميل المصنّفة تُرفع عبر LFS (طلب super.moain 2026-12-03)
+!content/media/telegram-ahlam/12-فيديوهات/*.mp4
