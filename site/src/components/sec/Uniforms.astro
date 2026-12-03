@@ -16,10 +16,9 @@ const { title = 'اختر زيّ طاقمك', sub = 'زي موحّد للطاق�
     </div>
     <div class="strip" data-auto>
       {UNIFORMS.map((u) => (
-        <figure class="uni fcard" data-lb="uniforms" data-cap={u.b}>
+        <figure class="uni arch" data-lb="uniforms" data-cap={u.b}>
           <Image src={u.img} alt={`${u.b} — ${u.s}`} widths={[240, 420, 1000]} sizes="(min-width:900px) 240px, 44vw" loading="lazy" style={`object-position:${u.pos}`} />
-          <span class="frame" aria-hidden="true"></span>
-          <figcaption class="banner">{u.b}</figcaption>
+          <figcaption class="cap"><b>{u.b}</b></figcaption>
         </figure>
       ))}
     </div>
@@ -28,6 +27,6 @@ const { title = 'اختر زيّ طاقمك', sub = 'زي موحّد للطاق�
 </section>
 <style>
   .uni { width: 44%; max-width: 220px; aspect-ratio: 3 / 4.4; }
-  .uni .banner { top: auto; bottom: 14px; font-size: .8rem; }
+  .uni .cap b { font-size: .95rem; }
   @media (min-width: 900px) { .uni { width: 240px; } }
 </style>

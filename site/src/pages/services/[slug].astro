@@ -122,7 +122,8 @@ const facts = [{ pre: 'منذ ', b: String(SITE.since) }, { t: group.t }, { b: '
 </Inner>
 
 <style>
-  .lead { padding: 7px; margin: 0 0 12px; cursor: zoom-in; }
+  .lead { position: relative; padding: 7px; margin: 0 0 12px; cursor: zoom-in; }
+  @media (max-width: 899px) { .split > aside { order: -1; } }
   .lead .pimg { aspect-ratio: 4 / 3; }
   .inc2 { display: grid; gap: 10px; }
   .inc2 li { display: grid; gap: 2px; padding-inline-start: 22px; position: relative; }
@@ -130,7 +131,7 @@ const facts = [{ pre: 'منذ ', b: String(SITE.since) }, { t: group.t }, { b: '
   .inc2 b { font-size: var(--fs-sm); color: var(--rg-hi); }
   .inc2 span { font-size: var(--fs-xs); color: var(--cream-2); line-height: 1.8; }
   .opts { display: grid; gap: 12px; }
-  .opt { display: flex; flex-direction: column; gap: 6px; padding: 18px 16px; border-radius: 20px; --rim-w: 1.2px; background: var(--brush), linear-gradient(180deg, rgba(40,34,27,.85), rgba(20,17,14,.9)); }
+  .opt { display: flex; flex-direction: column; gap: 6px; padding: 18px 16px; border-radius: 20px; --rim-w: 1.2px; background: var(--brush), linear-gradient(180deg, rgba(24,31,44,.85), rgba(12,16,22,.9)); }
   .opt .on { font-size: .66rem; color: var(--rg); }
   .opt b { font-family: var(--f-head); font-size: 1.25rem; color: var(--cream); line-height: 1.45; }
   .opt p { flex: 1; font-size: var(--fs-sm); color: var(--cream-2); line-height: 1.85; }
@@ -143,7 +144,7 @@ const facts = [{ pre: 'منذ ', b: String(SITE.since) }, { t: group.t }, { b: '
   .blk-h.start::after { margin-inline: 0; }
   .panel h3.mt { margin-top: 16px; }
   .hafl { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; padding: 18px; border-radius: 20px; color: var(--cream);
-    background: var(--brush), radial-gradient(90% 90% at 80% 0%, rgba(226,194,122,.16), transparent 60%), linear-gradient(180deg, #5e1a26, #2a0912); box-shadow: 0 0 0 1px rgba(201,162,74,.45), 0 18px 34px -20px #000; transition: transform .4s var(--ease); }
+    background: var(--brush), radial-gradient(90% 90% at 80% 0%, rgba(226,194,122,.16), transparent 60%), linear-gradient(180deg, #16305c, #091427); box-shadow: 0 0 0 1px rgba(201,162,74,.45), 0 18px 34px -20px #000; transition: transform .4s var(--ease); }
   .hafl .kick { font-size: var(--fs-xs); color: var(--rg); }
   .hafl b { font-family: var(--f-head); font-size: 1.2rem; line-height: 1.5; }
   .hafl .go { font-size: var(--fs-sm); color: var(--rg-hi); }

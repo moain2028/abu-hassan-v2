@@ -39,12 +39,12 @@ const svcName = (slug: string) => SERVICES.find((s) => s.slug === slug)?.navName
 
 <style>
   .pks { display: grid; gap: 16px; }
-  .pk { display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; background: linear-gradient(180deg, #2b241d, #17130f); box-shadow: inset 0 1px 0 rgba(255,242,214,.08), 0 0 0 1px rgba(201,162,74,.28), 0 24px 40px -24px #000; }
+  .pk { display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; background: linear-gradient(180deg, #1a2130, #0d1119); box-shadow: inset 0 1px 0 rgba(255,242,214,.08), 0 0 0 1px rgba(201,162,74,.28), 0 24px 40px -24px #000; }
   .pk.star { box-shadow: inset 0 1px 0 rgba(255,242,214,.14), 0 0 0 1.5px #c9a24a, 0 0 34px rgba(226,194,122,.14), 0 24px 40px -24px #000; }
   .pk-img { position: relative; margin: 0; aspect-ratio: 16 / 9; overflow: hidden; }
   .pk-img :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  .pk-img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(23,19,15,.95)); }
-  .pk-badge { position: absolute; z-index: 1; top: 12px; right: 12px; padding: 3px 12px; border-radius: 999px; font-family: var(--f-head); font-size: .86rem; color: #241a0a; background: var(--brush), var(--metal-btn); }
+  .pk-img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(13,17,25,.95)); }
+  .pk-badge { position: absolute; z-index: 1; top: 12px; right: 12px; padding: 3px 12px; border-radius: 999px; font-family: var(--f-head); font-size: .86rem; color: #0e1421; background: var(--brush), var(--metal-btn); }
   .pk-body { display: flex; flex-direction: column; gap: 10px; padding: 0 18px 20px; margin-top: -26px; position: relative; flex: 1; }
   .pk h3 { font-size: 1.45rem; color: var(--rg-hi); }
   .fit { font-size: var(--fs-sm); color: var(--cream-2); line-height: 1.7; }

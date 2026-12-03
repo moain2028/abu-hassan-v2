@@ -21,7 +21,16 @@ const ld = [crumbsLd(crumbs), { '@type': 'ItemList', name: 'خدمات كيف ا
         <h2 class="blk-h" id={`g-${g.id}`}>{g.t}</h2>
         <p class="blk-sub">{g.s}</p>
         <div class="cards wide blk-body">
-          {SERVICES.filter((s) => s.group === g.id).map((s, i) => (
+          {SERVICES.filter((s) => s.group === g.id).map((s, i) => i === 0 ? (
+            <article class="feat rv">
+              <figure class="fimg"><Image src={IMG[s.image as ImgKey]} alt={ALT(s.image)} widths={[480, 800, 1200]} sizes="(min-width:900px) 1100px, 92vw" loading={gi === 0 ? 'eager' : 'lazy'} style={`object-position:${POS(s.image)}`} /></figure>
+              <span class="seal" aria-hidden="true">{s.no}</span>
+              <span class="kick">{g.t}</span>
+              <a href={U.service(s.slug)}><h3 class="ft">{s.name}</h3></a>
+              <p>{s.short}</p>
+              <span class="fl"><a href={U.service(s.slug)}>التفاصيل والصور ‹</a><a href={waLink(waMsg(s.name))} target="_blank" rel="noopener" data-ev={`wa_svcidx_${s.slug}`}><Icon name="wa" /> اطلب على واتساب</a></span>
+            </article>
+          ) : (
             <article class="pcard rv sv" style={`transition-delay:${i * 60}ms`}>
               <a href={U.service(s.slug)} class="pimg" aria-hidden="true" tabindex="-1"><Image src={IMG[s.image as ImgKey]} alt={ALT(s.image)} widths={[240, 420, 640]} sizes="(min-width:900px) 240px, 38vw" loading="lazy" style={`object-position:${POS(s.image)}`} /></a>
               <span class="sv-t">

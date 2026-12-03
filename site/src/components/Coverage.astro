@@ -49,7 +49,7 @@ const view = `${-pad} ${-pad} ${KSA_VIEW.w + pad * 2} ${KSA_VIEW.h + pad * 2}`;
     <figure class="map rv" data-map>
       <svg viewBox={view} role="img" direction="ltr" aria-label={`خريطة المملكة العربية السعودية تبيّن المدن التي نخدمها من مقرنا في جدة: ${CITIES.map((c) => c.name).join('، ')}`}>
         <defs>
-          <linearGradient id="ksa-fill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2219" /><stop offset="1" stop-color="#1a1511" /></linearGradient>
+          <linearGradient id="ksa-fill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#171e2e" /><stop offset="1" stop-color="#0f141d" /></linearGradient>
           <linearGradient id="ksa-edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#efd7a3" /><stop offset=".5" stop-color="#c9a24a" /><stop offset="1" stop-color="#8a6a2f" /></linearGradient>
           <radialGradient id="east-fill" cx=".4" cy=".25" r=".9"><stop offset="0" stop-color="#e2c27a" stop-opacity=".22" /><stop offset="1" stop-color="#e2c27a" stop-opacity=".04" /></radialGradient>
           <radialGradient id="hubglow"><stop offset="0" stop-color="#ffd9a8" stop-opacity=".85" /><stop offset="1" stop-color="#ffaa2b" stop-opacity="0" /></radialGradient>
@@ -174,9 +174,9 @@ const view = `${-pad} ${-pad} ${KSA_VIEW.w + pad * 2} ${KSA_VIEW.h + pad * 2}`;
   .city .pin { transform-box: fill-box; transform-origin: 50% 100%; transform: translateY(-6px) scale(.4); transition: transform .7s cubic-bezier(.34, 1.56, .64, 1) var(--d); }
   .map.in .city .pin, html:not(.js) .city .pin { transform: none; }
   .map.in .city, html:not(.js) .city { opacity: 1; }
-  .pin { fill: #efd7a3; stroke: #1a1511; stroke-width: .5; filter: drop-shadow(0 0 2px rgba(255,205,120, .9)); }
+  .pin { fill: #efd7a3; stroke: #0f141d; stroke-width: .5; filter: drop-shadow(0 0 2px rgba(255,205,120, .9)); }
   .main .pin { fill: #fff6e4; }
-  .city text { font-size: 13px; fill: #f5efe2; fill-opacity: .92; paint-order: stroke; stroke: #15120f; stroke-width: 3px; stroke-linejoin: round; transition: fill .3s, fill-opacity .3s; }
+  .city text { font-size: 13px; fill: #f5efe2; fill-opacity: .92; paint-order: stroke; stroke: #0d1118; stroke-width: 3px; stroke-linejoin: round; transition: fill .3s, fill-opacity .3s; }
   .main text { font-family: var(--f-head); font-size: 18px; fill: #f6e7c1; fill-opacity: 1; }
   .city:focus-visible text { fill: #ffe2a8; text-decoration: underline; }
 
@@ -190,11 +190,11 @@ const view = `${-pad} ${-pad} ${KSA_VIEW.w + pad * 2} ${KSA_VIEW.h + pad * 2}`;
   @media (prefers-reduced-motion: reduce) { .sweep { display: none; } }
   .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin-top: 16px; }
   .chips button { position: relative; font-size: var(--fs-sm); min-height: 36px; padding: 0 13px; border-radius: 999px; color: var(--rg-hi);
-    background: linear-gradient(180deg, rgba(50,42,34, .7), rgba(24,20,16, .8)); box-shadow: inset 0 1px 0 rgba(255,242,214,.1), 0 0 0 1px rgba(201,162,74,.4);
+    background: linear-gradient(180deg, rgba(30,39,55, .7), rgba(14,18,27, .8)); box-shadow: inset 0 1px 0 rgba(255,242,214,.1), 0 0 0 1px rgba(201,162,74,.4);
     transition: background .25s, color .25s, box-shadow .25s, transform .2s; }
   .chips button::after { content: ""; position: absolute; inset: -4px -2px; }
   .chips button:active { transform: scale(.96); }
-  .chips button.main, .chips button[aria-pressed='true'] { color: #241a0a; background: var(--brush), var(--metal-btn); box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 0 0 1px #6e5424, 0 4px 14px rgba(226,194,122,.25); font-weight: 700; }
+  .chips button.main, .chips button[aria-pressed='true'] { color: #0e1421; background: var(--brush), var(--metal-btn); box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 0 0 1px #2b406a, 0 4px 14px rgba(226,194,122,.25); font-weight: 700; }
 
   @media (min-width: 900px) {
     .grid { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 56px; }

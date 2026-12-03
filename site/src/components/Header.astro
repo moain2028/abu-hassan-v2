@@ -1,13 +1,14 @@
 ---
 // Header — two physical pieces (Tayf pattern, re-skinned gold):
 //   1) .bar  — brand bar flush to the top (rounded bottom), smoked glass + brushed gold rim, emblem badge + name
-//   2) .nav  — a separate floating metal pill: 7 real pages (Keif's nav, simplified); every service is one tap from «خدماتنا» or the sheet
+//   2) .nav  — a separate floating metal pill: the 6 core pages only (Keif's header, read from its code)
 // Navigation is generated from data/nav.ts (services.ts + cities.ts) — a new service or city appears everywhere by itself.
 // Phones: the pill scrolls sideways (active item auto-centred) + «القائمة» opens a full-site sheet (<dialog>).
 import Icon from './Icon.astro';
 import { waLink, telLink, SITE } from '../lib/site';
 import { U } from '../lib/routes';
-import { TOP_NAV as nav, SHEET as groups, isCurrent } from '../data/nav';
+import { TOP_NAV as nav, isCurrent } from '../data/nav';
+import { SERVICES } from '../data/services';
 const current = Astro.url.pathname;
 ---
 <header class="hdr" data-header>
@@ -33,23 +34,19 @@ const current = Astro.url.pathname;
 
 </header>
 
-<dialog class="sheet" id="site-menu" aria-label="كل صفحات الموقع">
+<dialog class="sheet" id="site-menu" aria-label="القائمة">
   <div class="sh-in">
     <div class="sh-top">
       <b>كيف الشيوخ</b>
       <button type="button" class="sh-x" data-menu-close aria-label="إغلاق القائمة"><Icon name="close" class="w-6 h-6" /></button>
     </div>
-    <nav class="sh-main" aria-label="الصفحات الرئيسية">
+    <nav class="sh-main" aria-label="الصفحات">
       {nav.map((n) => <a href={n.href} aria-current={isCurrent(n.href, current) ? 'page' : undefined}>{n.label}</a>)}
-      <a href={U.partners}>شركاؤنا</a>
-      <a href={U.faq}>الأسئلة</a>
     </nav>
-    {groups.map((g, i) => (
-      <details class="sh-grp" name="sh" open={i === 0}>
-        <summary>{g.t}<span>{g.items.length}</span></summary>
-        <ul>{g.items.map((it) => <li><a href={it.href}>{it.t}</a></li>)}</ul>
-      </details>
-    ))}
+    <details class="sh-grp">
+      <summary>الخدمات التسع<span>{SERVICES.length}</span></summary>
+      <ul>{SERVICES.map((s) => <li><a href={U.service(s.slug)}>{s.navName}</a></li>)}</ul>
+    </details>
     <div class="sh-cta">
       <a href={waLink()} class="btn btn-rg" target="_blank" rel="noopener" data-ev="wa_menu"><Icon name="wa" /> واتساب</a>
       <a href={telLink} class="btn btn-wine" data-ev="call_menu"><Icon name="phone" /> <span dir="ltr">{SITE.phone}</span></a>
@@ -118,7 +115,7 @@ const current = Astro.url.pathname;
     background:
       var(--brush),
       radial-gradient(120% 140% at 85% -40%, rgba(226,194,122, .14), transparent 55%),
-      linear-gradient(180deg, rgba(44,38,30, .9) 0%, rgba(24,20,16, .92) 100%);
+      linear-gradient(180deg, rgba(27,34,49, .9) 0%, rgba(14,18,27, .92) 100%);
     backdrop-filter: blur(18px) saturate(150%); -webkit-backdrop-filter: blur(18px) saturate(150%);
     box-shadow: inset 0 -1px 0 rgba(255,242,214, .12), inset 0 -10px 18px -12px rgba(0,0,0, .6), 0 16px 30px -18px rgba(0,0,0, .95);
   }
@@ -130,30 +127,30 @@ const current = Astro.url.pathname;
   .cta { height: 38px; padding: 0 15px; font-size: .86rem; }
   .acts { display: flex; align-items: center; gap: 6px; }
   .menu-btn { position: relative; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; color: var(--rg-hi);
-    background: var(--brush), linear-gradient(180deg, rgba(60,51,40,.8), rgba(26,22,17,.9)); box-shadow: inset 0 1px 0 rgba(255,242,214,.14), 0 0 0 1px rgba(201,162,74,.5); }
+    background: var(--brush), linear-gradient(180deg, rgba(36,46,66,.8), rgba(15,20,29,.9)); box-shadow: inset 0 1px 0 rgba(255,242,214,.14), 0 0 0 1px rgba(201,162,74,.5); }
   .menu-btn::after { content: ""; position: absolute; inset: -3px; }
 
   /* full-site sheet — slides in from the start edge (RTL: right), wine glass, rose-gold rim */
   .sheet { position: fixed; inset: 0 0 0 auto; margin: 0; width: min(92vw, 420px); max-width: none; height: 100dvh; max-height: none; padding: 0; border: 0; color: var(--cream);
-    background: var(--brush), linear-gradient(180deg, #1f1a14, #120f0c); box-shadow: -1px 0 0 rgba(201,162,74,.5), -30px 0 60px rgba(0,0,0,.6);
+    background: var(--brush), linear-gradient(180deg, #121722, #0b0e14); box-shadow: -1px 0 0 rgba(201,162,74,.5), -30px 0 60px rgba(0,0,0,.6);
     overflow-y: auto; overscroll-behavior: contain; transform: translateX(100%); transition: transform .45s var(--ease), display .45s allow-discrete, overlay .45s allow-discrete; }
   .sheet[open] { transform: none; }
   @starting-style { .sheet[open] { transform: translateX(100%); } }
-  .sheet::backdrop { background: rgba(8,7,5,.6); backdrop-filter: blur(3px); }
+  .sheet::backdrop { background: rgba(5,6,9,.6); backdrop-filter: blur(3px); }
   :global(html.sheet-open) { overflow: hidden; }
   .sh-in { padding: calc(14px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom)); display: grid; gap: 14px; }
   .sh-top { display: flex; align-items: center; justify-content: space-between; }
   .sh-top b { font-family: var(--f-head); font-size: 1.3rem; background: var(--grad-rg-v); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
   .sh-x { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; color: var(--rg-hi); box-shadow: 0 0 0 1px rgba(201,162,74,.45); }
-  .sh-main { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .sh-main { display: grid; gap: 6px; }
   .sh-main a { display: flex; align-items: center; min-height: 48px; padding: 0 14px; border-radius: 14px; font-family: var(--f-head); font-size: 1.06rem; color: var(--rg-hi);
-    background: rgba(36,30,24,.8); box-shadow: inset 0 1px 0 rgba(255,242,214,.08), 0 0 0 1px rgba(201,162,74,.3); }
-  .sh-main a[aria-current] { color: #241a0a; background: var(--brush), var(--metal-btn); }
-  .sh-grp { border-radius: 14px; box-shadow: 0 0 0 1px rgba(201,162,74,.25); background: rgba(24,20,16,.6); }
+    background: rgba(21,28,40,.8); box-shadow: inset 0 1px 0 rgba(255,242,214,.08), 0 0 0 1px rgba(201,162,74,.3); }
+  .sh-main a[aria-current] { color: #0e1421; background: var(--brush), var(--metal-btn); }
+  .sh-grp { border-radius: 14px; box-shadow: 0 0 0 1px rgba(201,162,74,.25); background: rgba(14,18,27,.6); }
   .sh-grp summary { list-style: none; display: flex; align-items: center; justify-content: space-between; min-height: 50px; padding: 0 14px; cursor: pointer; font-family: var(--f-head); font-size: 1.05rem; color: var(--cream); }
   .sh-grp summary::-webkit-details-marker { display: none; }
-  .sh-grp summary span { font-family: var(--f-num); font-size: .8rem; color: #241a0a; padding: 1px 9px; border-radius: 999px; background: var(--grad-rg-v); }
-  .sh-grp ul { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 10px; padding: 0 12px 12px; }
+  .sh-grp summary span { font-family: var(--f-num); font-size: .8rem; color: #0e1421; padding: 1px 9px; border-radius: 999px; background: var(--grad-rg-v); }
+  .sh-grp ul { display: grid; gap: 0; padding: 0 12px 10px; }
   .sh-grp li a { display: flex; align-items: center; min-height: 42px; font-size: var(--fs-sm); color: var(--cream-2); border-bottom: 1px solid rgba(201,162,74,.12); }
   .sh-grp li a:hover { color: var(--rg-hi); }
   .sh-cta { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
@@ -164,7 +161,7 @@ const current = Astro.url.pathname;
   .nav {
     position: relative; z-index: 1; display: flex; align-items: center; justify-content: flex-start; gap: 2px;
     width: calc(100% - 16px); max-width: 560px; height: 40px; margin: 6px auto 0; padding: 0 4px; border-radius: 999px;
-    background: var(--brush), linear-gradient(180deg, rgba(38,32,26, .88), rgba(20,17,14, .9));
+    background: var(--brush), linear-gradient(180deg, rgba(23,29,42, .88), rgba(12,16,22, .9));
     backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%);
     box-shadow: inset 0 1px 0 rgba(255,242,214, .1), inset 0 -6px 12px -8px rgba(0,0,0, .7), 0 12px 24px -14px rgba(0,0,0, .95);
     overflow-x: auto; scrollbar-width: none;
@@ -179,7 +176,7 @@ const current = Astro.url.pathname;
   /* pressed metal: wine velvet inset + brushed rose-gold edge */
   .link[aria-current='page'], .link[aria-current='true'] {
     color: var(--rg-hi); text-shadow: 0 1px 0 rgba(0,0,0,.6);
-    background: radial-gradient(100% 120% at 50% 0%, rgba(255,255,255,.1), transparent 60%), linear-gradient(180deg, #4a1424, #260810);
+    background: radial-gradient(100% 120% at 50% 0%, rgba(255,255,255,.1), transparent 60%), linear-gradient(180deg, #112548, #081223);
     box-shadow: inset 0 2px 4px rgba(0,0,0,.55), inset 0 -1px 0 rgba(255,232,190,.12), 0 0 0 1px #b08a45, 0 0 0 1.5px rgba(255,240,205, .25), 0 0 14px rgba(226,194,122,.18);
   }
 

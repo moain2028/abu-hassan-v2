@@ -35,11 +35,9 @@ const whoHref = [U.hafl, U.service('taqm-rasmi'), U.service('makatib-mukhayamat'
     </div>
     <div class="who-grid">
       {AUDIENCES.map((w, i) => (
-        <a href={whoHref[i]} class="who fcard rv" style={`transition-delay:${i * 80}ms`}>
+        <a href={whoHref[i]} class="who arch rv" style={`transition-delay:${i * 80}ms`}>
           <Image src={IMG[w.image as ImgKey]} alt={ALT(w.image)} widths={[240, 420, 640]} sizes="(min-width:900px) 360px, 31vw" loading="lazy" style={`object-position:${POS(w.image)}`} />
-          <span class="frame" aria-hidden="true"></span>
-          <span class="banner">{w.t}</span>
-          <span class="cap">{w.d}</span>
+          <span class="cap"><b>{w.t}</b><span class="cd">{w.d}</span></span>
         </a>
       ))}
     </div>
@@ -57,30 +55,41 @@ const whoHref = [U.hafl, U.service('taqm-rasmi'), U.service('makatib-mukhayamat'
     <nav class="jump rv" aria-label="مجموعات الخدمات">
       {groups.map((g) => <a href={`#g-${g.id}`}>{g.t}<span dir="ltr">{g.items.length}</span></a>)}
     </nav>
-    {groups.map((g) => (
+    {groups.map((g) => { const [first, ...rest] = g.items; return (
       <div class="grp" id={`g-${g.id}`}>
         <h3 class="svc-grp"><span>{g.t}</span><small>{g.s}</small></h3>
-        <div class="svcs">
-          {g.items.map((s, i) => (
-            <article class="svc pcard rv" style={`transition-delay:${(i % 3) * 70}ms`} id={`svc-${s.slug}`}>
-              <figure class="pimg" data-lb="services" data-cap={s.name} data-sub={s.short}>
-                <Image src={IMG[s.image as ImgKey]} alt={ALT(s.image)} widths={[320, 520, 760, 1100]} sizes="(min-width:900px) 360px, (min-width:600px) 45vw, 92vw" loading="lazy" style={`object-position:${POS(s.image)}`} />
-                <span class="no latin" aria-hidden="true">{s.no}</span>
-              </figure>
-              <div class="svc-body">
-                <h4 class="pt">{s.name}</h4>
-                <p class="ps">{s.short}</p>
-                <ul class="inc">{s.includes.slice(0, 3).map((x) => <li>{x.title}</li>)}</ul>
-                <div class="svc-act">
-                  <a class="btn btn-rg btn-sm" href={waLink(waMsg(s.name))} target="_blank" rel="noopener" data-ev={`wa_svc_${s.slug}`}><Icon name="wa" /> اطلب</a>
-                  <a class="more" href={U.service(s.slug)}>التفاصيل<span class="sr-only"> عن {s.name}</span></a>
+        <div class="svc-row">
+          <article class="feat rv" id={`svc-${first.slug}`}>
+            <figure class="fimg" data-lb="services" data-cap={first.name} data-sub={first.short}><Image src={IMG[first.image as ImgKey]} alt={ALT(first.image)} widths={[420, 640, 900, 1200]} sizes="(min-width:900px) 520px, 92vw" loading="lazy" style={`object-position:${POS(first.image)}`} /></figure>
+            <span class="seal" aria-hidden="true">{first.no}</span>
+            <span class="kick">{g.t}</span>
+            <h4 class="ft">{first.name}</h4>
+            <p>{first.short}</p>
+            <ul class="inc">{first.includes.slice(0, 3).map((x) => <li>{x.title}</li>)}</ul>
+            <div class="svc-act">
+              <a class="btn btn-rg btn-sm" href={waLink(waMsg(first.name))} target="_blank" rel="noopener" data-ev={`wa_svc_${first.slug}`}><Icon name="wa" /> اطلب</a>
+              <a class="more" href={U.service(first.slug)}>التفاصيل<span class="sr-only"> عن {first.name}</span></a>
+            </div>
+          </article>
+          <div class="svc-side">
+            {rest.map((s, i) => (
+              <article class="svc rv" style={`transition-delay:${(i + 1) * 80}ms`} id={`svc-${s.slug}`}>
+                <a href={U.service(s.slug)} class="arch svc-img" tabindex="-1" aria-hidden="true"><Image src={IMG[s.image as ImgKey]} alt="" widths={[240, 400, 600]} sizes="(min-width:900px) 200px, 34vw" loading="lazy" style={`object-position:${POS(s.image)}`} /></a>
+                <div class="svc-body">
+                  <span class="no latin">{s.no}</span>
+                  <h4 class="pt"><a href={U.service(s.slug)}>{s.name}</a></h4>
+                  <p class="ps">{s.short}</p>
+                  <div class="svc-act">
+                    <a class="btn btn-rg btn-sm" href={waLink(waMsg(s.name))} target="_blank" rel="noopener" data-ev={`wa_svc_${s.slug}`}><Icon name="wa" /> اطلب</a>
+                    <a class="more" href={U.service(s.slug)}>التفاصيل<span class="sr-only"> عن {s.name}</span></a>
+                  </div>
                 </div>
-              </div>
-            </article>
-          ))}
+              </article>
+            ))}
+          </div>
         </div>
       </div>
-    ))}
+    ); })}
   </div>
 </section>
 
@@ -169,16 +178,17 @@ const whoHref = [U.hafl, U.service('taqm-rasmi'), U.service('makatib-mukhayamat'
   .who-sec { padding-block: 40px; }
   .who-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .who { aspect-ratio: 3 / 4.4; }
-  .who .banner { font-size: .78rem; padding: 2px 6px 3px; }
-  .who .cap { display: none; }
-  @media (min-width: 900px) { .who-grid { gap: 20px; } .who { aspect-ratio: 4 / 4.6; } .who .banner { font-size: 1rem; top: 22px; padding: 4px 16px 5px; } .who .cap { display: block; font-size: .9rem; } }
+  .who .cap { padding: 40px 6px 14px; }
+  .who .cap b { font-size: .86rem; line-height: 1.4; }
+  .who .cd { display: none; }
+  @media (min-width: 900px) { .who-grid { gap: 20px; } .who { aspect-ratio: 4 / 4.6; } .who .cap b { font-size: 1.25rem; } .who .cd { display: block; font-size: .9rem; } }
 
   /* service group jump chips */
   .jump { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin: -6px 0 18px; }
   .jump a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; font-family: var(--f-head); font-size: .98rem; color: var(--rg-hi);
-    background: var(--brush), linear-gradient(180deg, rgba(50,42,34,.75), rgba(24,20,16,.85)); box-shadow: inset 0 1px 0 rgba(255,242,214,.1), 0 0 0 1px rgba(201,162,74,.45); transition: background .25s, color .25s; }
-  .jump a span { font-family: var(--f-num); font-size: .8rem; display: grid; place-items: center; min-width: 22px; height: 22px; border-radius: 50%; color: #241a0a; background: var(--grad-rg-v); }
-  .jump a:hover { color: #241a0a; background: var(--brush), var(--metal-btn); }
+    background: var(--brush), linear-gradient(180deg, rgba(30,39,55,.75), rgba(14,18,27,.85)); box-shadow: inset 0 1px 0 rgba(255,242,214,.1), 0 0 0 1px rgba(201,162,74,.45); transition: background .25s, color .25s; }
+  .jump a span { font-family: var(--f-num); font-size: .8rem; display: grid; place-items: center; min-width: 22px; height: 22px; border-radius: 50%; color: #0e1421; background: var(--grad-rg-v); }
+  .jump a:hover { color: #0e1421; background: var(--brush), var(--metal-btn); }
 
   .grp { scroll-margin-top: 120px; }
   .grp + .grp { margin-top: 30px; }
@@ -186,37 +196,41 @@ const whoHref = [U.hafl, U.service('taqm-rasmi'), U.service('makatib-mukhayamat'
   .svc-grp::before { content: ""; align-self: center; width: 4px; height: 1.1em; border-radius: 2px; background: linear-gradient(180deg, #e2c27a, #8a6a2f); }
   .svc-grp small { font-family: var(--f); font-size: var(--fs-xs); font-weight: 400; color: var(--cream-3); }
   .svc-grp::after { content: ""; flex: 1; align-self: center; height: 1px; background: linear-gradient(90deg, rgba(226,194,122,.4), transparent); }
-  .svcs { display: grid; gap: 14px; }
-  .svc { padding-bottom: 7px; scroll-margin-top: 120px; }
-  .svc .pimg { aspect-ratio: 16 / 10; margin: 0; }
-  .svc .no { position: absolute; z-index: 2; top: 8px; right: 8px; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; font-size: .78rem; letter-spacing: .04em; color: #241a0a; background: var(--grad-rg-v); box-shadow: 0 2px 8px rgba(0,0,0,.5); }
-  .svc-body { display: flex; flex-direction: column; gap: 6px; padding: 10px 8px 6px; flex: 1; }
-  .svc .pt { padding: 0; text-align: start; font-size: 1.2rem; }
-  .svc .ps { padding: 0; text-align: start; font-size: var(--fs-sm); color: var(--cream-2); line-height: 1.75; }
-  .inc { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
-  .inc li { display: inline-flex; align-items: center; min-height: 30px; padding: 0 10px; border-radius: 999px; font-size: var(--fs-xs); color: var(--rg-hi); background: rgba(94,26,38,.45); box-shadow: inset 0 0 0 1px rgba(201,162,74,.3); }
-  .svc-act { display: flex; align-items: center; gap: 12px; margin-top: auto; padding-top: 8px; }
-  .svc-act .btn { flex: 1; height: 46px; }
+  .svc-row { display: grid; gap: 14px; }
+  .feat .inc li { background: rgba(10,14,24,.55); }
+  .feat .svc-act { margin-top: 10px; }
+  .feat .more { color: var(--rg-hi); }
+  .svc-side { display: grid; gap: 12px; }
+  .svc { display: grid; grid-template-columns: 34% 1fr; gap: 14px; align-items: center; padding: 10px; border-radius: 22px; scroll-margin-top: 120px;
+    background: linear-gradient(180deg, rgba(20,27,42,.85), rgba(11,15,25,.9)); box-shadow: inset 0 1px 0 rgba(255,242,214,.07), 0 0 0 1px rgba(201,162,74,.22); }
+  .svc-img { aspect-ratio: 3 / 4; }
+  .svc-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .svc .no { font-size: .7rem; color: var(--rg); letter-spacing: .2em; }
+  .svc .pt { font-family: var(--f-head); font-size: 1.12rem; line-height: 1.45; color: var(--rg-hi); }
+  .svc .ps { font-size: var(--fs-xs); color: var(--cream-2); line-height: 1.75; }
+  .inc { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .inc li { display: inline-flex; align-items: center; min-height: 30px; padding: 0 10px; border-radius: 999px; font-size: var(--fs-xs); color: var(--rg-hi); background: rgba(17,32,60,.55); box-shadow: inset 0 0 0 1px rgba(201,162,74,.3); }
+  .svc-act { display: flex; align-items: center; gap: 12px; margin-top: auto; padding-top: 6px; }
+  .svc-act .btn { flex: 1; height: 44px; max-width: 200px; }
   .more { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding-inline: 6px; font-size: var(--fs-sm); color: var(--rg); border-bottom: 1px dashed rgba(226,194,122,.45); }
   .more::after { content: "‹"; font-size: 1.2em; }
-  @media (min-width: 600px) { .svcs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (min-width: 900px) { .svcs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; } .grp + .grp { margin-top: 44px; } .svc-grp { font-size: 1.45rem; } }
+  @media (min-width: 900px) { .svc-row { grid-template-columns: 1.05fr 1fr; gap: 22px; align-items: stretch; } .svc-side { align-content: space-between; } .svc { grid-template-columns: 150px 1fr; } .grp + .grp { margin-top: 44px; } .svc-grp { font-size: 1.45rem; } }
 
   /* why + steps */
   .why { display: grid; gap: 10px; }
-  .why li { display: grid; gap: 2px; padding: 14px 16px; border-radius: 16px; border: 1px solid var(--line-2); background: linear-gradient(180deg, rgba(36,31,26,.75), rgba(22,19,15,.8)); }
+  .why li { display: grid; gap: 2px; padding: 14px 16px; border-radius: 16px; border: 1px solid var(--line-2); background: linear-gradient(180deg, rgba(23,29,40,.75), rgba(13,17,24,.8)); }
   .why b { font-family: var(--f-head); font-size: var(--fs-lg); color: var(--rg-hi); }
   .why span { font-size: var(--fs-sm); color: var(--cream-2); line-height: 1.8; }
   .steps4 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; counter-reset: s; }
-  .steps4 li { counter-increment: s; position: relative; padding: 14px 12px 12px; border-radius: 16px; background: linear-gradient(180deg, rgba(94,26,38,.45), rgba(26,22,17,.7)); border: 1px solid var(--line); }
-  .steps4 li::before { content: counter(s, arabic-indic); display: grid; place-items: center; width: 30px; height: 30px; margin-bottom: 6px; border-radius: 50%; font-size: .9rem; color: #241a0a; background: var(--grad-rg-v); }
+  .steps4 li { counter-increment: s; position: relative; padding: 14px 12px 12px; border-radius: 16px; background: linear-gradient(180deg, rgba(22,48,92,.45), rgba(15,20,29,.7)); border: 1px solid var(--line); }
+  .steps4 li::before { content: counter(s, arabic-indic); display: grid; place-items: center; width: 30px; height: 30px; margin-bottom: 6px; border-radius: 50%; font-size: .9rem; color: #0e1421; background: var(--grad-rg-v); }
   .steps4 b { display: block; font-family: var(--f-head); font-size: 1.02rem; color: var(--rg-hi); line-height: 1.5; }
   .steps4 span { display: block; font-size: var(--fs-xs); color: var(--cream-2); line-height: 1.7; }
   @media (min-width: 900px) { .why { grid-template-columns: repeat(4, 1fr); gap: 14px; } .steps4 { grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 22px; } }
 
   /* faq (Keif) */
   .faqs { display: grid; gap: 10px; }
-  details { background: rgba(36,31,26,.6); border: 1px solid var(--line-2); border-radius: 16px; padding: 0 16px; transition: border-color .3s; }
+  details { background: rgba(23,29,40,.6); border: 1px solid var(--line-2); border-radius: 16px; padding: 0 16px; transition: border-color .3s; }
   details[open] { border-color: var(--line-hi); }
   summary { list-style: none; cursor: pointer; font-weight: 600; font-size: .98rem; min-height: 48px; padding: 12px 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
   summary::-webkit-details-marker { display: none; }
@@ -226,16 +240,16 @@ const whoHref = [U.hafl, U.service('taqm-rasmi'), U.service('makatib-mukhayamat'
   @media (min-width: 900px) { .faqs { grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; } }
 
   /* contact / order */
-  .order { max-width: 620px; margin-inline: auto; display: grid; gap: 12px; padding: 18px; border-radius: 22px; border: 1px solid rgba(226,194,122,.35); background: linear-gradient(180deg, rgba(94,26,38,.45), rgba(26,22,17,.8)); box-shadow: 0 0 24px rgba(226,194,122,.08); }
+  .order { max-width: 620px; margin-inline: auto; display: grid; gap: 12px; padding: 18px; border-radius: 22px; border: 1px solid rgba(226,194,122,.35); background: linear-gradient(180deg, rgba(22,48,92,.45), rgba(15,20,29,.8)); box-shadow: 0 0 24px rgba(226,194,122,.08); }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .fld span { display: block; font-size: var(--fs-sm); color: var(--rg); margin-bottom: 4px; }
-  select, input[type='date'] { width: 100%; height: 46px; padding: 0 12px; border-radius: 12px; font: inherit; font-size: .92rem; color: var(--cream); background: #120f0c; border: 1px solid rgba(226,194,122,.28); appearance: none; color-scheme: dark; }
+  select, input[type='date'] { width: 100%; height: 46px; padding: 0 12px; border-radius: 12px; font: inherit; font-size: .92rem; color: var(--cream); background: #0b0e14; border: 1px solid rgba(226,194,122,.28); appearance: none; color-scheme: dark; }
   select:focus, input:focus { outline: none; border-color: var(--rg-hi); }
   .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; border: 0; margin: 0; padding: 0; min-width: 0; }
   .seg label { position: relative; }
   .seg input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
-  .seg span { display: grid; place-items: center; min-height: 46px; padding: 4px 8px; text-align: center; line-height: 1.35; border-radius: 12px; font-size: .84rem; color: var(--cream-2); background: #120f0c; border: 1px solid rgba(226,194,122,.25); transition: all .25s; }
-  .seg input:checked + span { color: #241a0a; background: var(--grad-rg-v); border-color: transparent; font-weight: 700; }
+  .seg span { display: grid; place-items: center; min-height: 46px; padding: 4px 8px; text-align: center; line-height: 1.35; border-radius: 12px; font-size: .84rem; color: var(--cream-2); background: #0b0e14; border: 1px solid rgba(226,194,122,.25); transition: all .25s; }
+  .seg input:checked + span { color: #0e1421; background: var(--grad-rg-v); border-color: transparent; font-weight: 700; }
   .seg input:focus-visible + span { outline: 2px solid var(--rg-hi); outline-offset: 2px; }
   @media (min-width: 600px) { .seg.three { grid-template-columns: repeat(3, 1fr); } }
   .send { width: 100%; margin-top: 4px; }
