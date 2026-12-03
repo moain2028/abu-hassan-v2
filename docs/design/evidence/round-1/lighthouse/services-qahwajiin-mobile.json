@@ -1,0 +1,13 @@
+{
+ "url": "http://127.0.0.1:4321/services/qahwajiin/",
+ "scores": {
+  "performance": 96,
+  "accessibility": 100,
+  "best-practices": 100,
+  "seo": 100
+ },
+ "LCP": "2.8 s",
+ "CLS": "0",
+ "TBT": "0 ms",
+ "fetchTime": "2026-12-03T09:19:40.575Z"
+}

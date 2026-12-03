@@ -1,0 +1,13 @@
+{
+ "url": "http://127.0.0.1:4321/",
+ "scores": {
+  "performance": 92,
+  "accessibility": 100,
+  "best-practices": 100,
+  "seo": 100
+ },
+ "LCP": "3.2 s",
+ "CLS": "0",
+ "TBT": "20 ms",
+ "fetchTime": "2026-12-03T09:19:02.668Z"
+}
