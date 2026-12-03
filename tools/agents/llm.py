@@ -14,6 +14,10 @@ from pathlib import Path
 
 
 def cfg():
+    # بيئة GenTeam: OPENAI_BASE_URL + GSK_API_KEY؛ وإلا ملف ~/.genspark_llm.yaml (بيئة طيف)
+    key = os.environ.get("OPENAI_API_KEY") or os.environ.get("GSK_API_KEY")
+    if os.environ.get("OPENAI_BASE_URL") and key:
+        return os.environ["OPENAI_BASE_URL"], key
     import yaml
     c = yaml.safe_load(open(os.path.expanduser("~/.genspark_llm.yaml")))["openai"]
     return os.environ.get("OPENAI_BASE_URL", c["base_url"]), os.environ.get("OPENAI_API_KEY", c["api_key"])
