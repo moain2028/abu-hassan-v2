@@ -1,0 +1,208 @@
+---
+// «أين نخدم» — ONE complete map of the Kingdom, drawn directly on the section (no frame, no crop),
+// following Diafat al-Kaif's coverage map. Natural Earth 1:10m admin-1 (tools/map/build_maps.py).
+// The Makkah region (HQ Jeddah) is softly lit; real WGS84 city centres; arcs grow from the Jeddah hub when the map
+// enters view and a light keeps travelling on the long routes (Riyadh, Eastern Province). Tap a city to light it.
+import { CITIES } from '../data/cities';
+import { KSA_VIEW, KSA_PATH, EAST_PATH, REGIONS_PATH, CITY_XY } from '../lib/maps';
+
+const hub = CITY_XY.jeddah;
+// label positions (viewBox units) — Hijaz cluster sits close together, so labels fan out with curved leaders
+const LBL: Record<string, { x: number; y: number; a: 'start' | 'end' }> = {
+  jeddah: { x: 70, y: 246, a: 'end' },
+  makkah: { x: 92, y: 272, a: 'end' },
+  taif: { x: 146, y: 262, a: 'start' },
+  riyadh: { x: 214, y: 150, a: 'start' },
+  sharqiya: { x: 312, y: 104, a: 'start' },
+};
+const name = (slug: string) => CITIES.find((c) => c.slug === slug)?.name ?? slug;
+const items = CITIES.filter((c) => CITY_XY[c.slug]).map((c, k) => {
+  const [x, y] = CITY_XY[c.slug];
+  const l = LBL[c.slug];
+  const ex = l.a === 'end' ? l.x + 3 : l.x - 3, ey = l.y - 3.5;
+  const leader = `M${x} ${y} C${(x + ex) / 2} ${y} ${(x + ex) / 2} ${ey} ${ex} ${ey}`;
+  const dist = Math.hypot(x - hub[0], y - hub[1]);
+  let route = '';
+  if (c.slug !== 'jeddah') {
+    let nx = -(y - hub[1]) / (dist || 1), ny = (x - hub[0]) / (dist || 1);
+    if (ny > 0) { nx = -nx; ny = -ny; }
+    const off = Math.min(26, dist * 0.22 + 2);
+    route = `M${hub[0]} ${hub[1]} Q${((hub[0] + x) / 2 + nx * off).toFixed(1)} ${((hub[1] + y) / 2 + ny * off).toFixed(1)} ${x} ${y}`;
+  }
+  return { slug: c.slug, name: c.name, x, y, l, leader, route, long: dist > 30, k };
+});
+const pad = 6;
+const view = `${-pad} ${-pad} ${KSA_VIEW.w + pad * 2} ${KSA_VIEW.h + pad * 2}`;
+---
+<section class="sec cov" id="cities" aria-labelledby="cov-title">
+  <div class="wrap grid">
+    <div class="txt rv">
+      <span class="kicker">نطاق الخدمة</span>
+      <h2 id="cov-title">من جدة إلى مكة والطائف والرياض والشرقية</h2>
+      <p>مقرنا في حي المروة بجدة، ومنه يخرج الطاقم والعُدّة يومياً لقاعات جدة ومكة المكرمة والطائف، ونصل الرياض والمنطقة الشرقية بالحجز المسبق — والنقل والإقامة مكتوبة في العرض.</p>
+      <p class="hq"><span class="dot" aria-hidden="true"></span>المقرّ: جدة · 5 مدن · <a href="/cities/" class="all">صفحات المدن</a></p>
+      <ul class="chips" aria-label="المدن">
+        {CITIES.map((c) => <li><button type="button" data-city={c.slug} class:list={[{ main: c.slug === 'jeddah' }]}>{c.name}</button></li>)}
+      </ul>
+    </div>
+
+    <figure class="map rv" data-map>
+      <svg viewBox={view} role="img" direction="ltr" aria-label={`خريطة المملكة العربية السعودية تبيّن المدن التي نخدمها من مقرنا في جدة: ${CITIES.map((c) => c.name).join('، ')}`}>
+        <defs>
+          <linearGradient id="ksa-fill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2219" /><stop offset="1" stop-color="#1a1511" /></linearGradient>
+          <linearGradient id="ksa-edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#efd7a3" /><stop offset=".5" stop-color="#c9a24a" /><stop offset="1" stop-color="#8a6a2f" /></linearGradient>
+          <radialGradient id="east-fill" cx=".4" cy=".25" r=".9"><stop offset="0" stop-color="#e2c27a" stop-opacity=".22" /><stop offset="1" stop-color="#e2c27a" stop-opacity=".04" /></radialGradient>
+          <radialGradient id="hubglow"><stop offset="0" stop-color="#ffd9a8" stop-opacity=".85" /><stop offset="1" stop-color="#ffaa2b" stop-opacity="0" /></radialGradient>
+          <filter id="soft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="5" /></filter>
+          <clipPath id="ksa-clip"><path d={KSA_PATH} /></clipPath>
+          <radialGradient id="sweep-g" gradientUnits="userSpaceOnUse" cx={hub[0]} cy={hub[1]} r="34"><stop offset="0" stop-color="#ffe0a0" stop-opacity=".35" /><stop offset="1" stop-color="#ffe0a0" stop-opacity="0" /></radialGradient>
+          <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.2" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
+        </defs>
+
+        <!-- the Kingdom: soft outer halo, body, rose-gold edge -->
+        <path d={KSA_PATH} fill="#c9a24a" fill-opacity=".1" filter="url(#soft)" />
+        <path d={KSA_PATH} fill="url(#ksa-fill)" class="ksa" />
+        <!-- desert relief: pre-rendered hillshade with the fill baked in (tools/map/build_relief.py) — opaque, no live filter or blend -->
+        <image href="/map/relief.webp" x="0" y="0" width={KSA_VIEW.w} height={KSA_VIEW.h} preserveAspectRatio="none" clip-path="url(#ksa-clip)" class="relief" />
+        <path d={REGIONS_PATH} fill="none" stroke="#e2c27a" stroke-opacity=".14" stroke-width=".55" stroke-dasharray="2 2.4" class="regions" />
+        <path d={KSA_PATH} fill="none" stroke="url(#ksa-edge)" stroke-width="1.15" stroke-linejoin="round" pathLength="1" class="edge" />
+        <!-- Makkah region (HQ), softly lit -->
+        <path d={EAST_PATH} fill="url(#east-fill)" stroke="#e2c27a" stroke-opacity=".38" stroke-width=".7" stroke-dasharray="2.5 2" class="east" />
+
+        <g class="lines" filter="url(#glow)">
+          {items.map((it) => (
+            <g data-c={it.slug}>
+              {it.route && <path d={it.route} pathLength="1" class="route" style={`--d:${200 + it.k * 70}ms`} />}
+              {it.route && it.long && <path d={it.route} pathLength="1" class="flow" style={`animation-delay:${(it.k * 0.4).toFixed(2)}s`} />}
+              <path d={it.leader} pathLength="1" class="lead" style={`--d:${700 + it.k * 60}ms`} />
+            </g>
+          ))}
+        </g>
+
+        <!-- radar sweep around the Jeddah hub (exact SVG rotation about the hub point) -->
+        <g class="sweep">
+          <path d={`M${hub[0]} ${hub[1]} L${hub[0] + 34} ${hub[1]} A34 34 0 0 0 ${(hub[0] + 34 * Math.cos(-0.9)).toFixed(1)} ${(hub[1] + 34 * Math.sin(-0.9)).toFixed(1)} Z`} fill="url(#sweep-g)">
+            <animateTransform attributeName="transform" type="rotate" from={`0 ${hub[0]} ${hub[1]}`} to={`-360 ${hub[0]} ${hub[1]}`} dur="6s" repeatCount="indefinite" />
+          </path>
+        </g>
+        <circle cx={hub[0]} cy={hub[1]} r="34" fill="none" stroke="#ffe0a0" stroke-opacity=".12" stroke-width=".5" stroke-dasharray="1.5 2" />
+        <circle cx={hub[0]} cy={hub[1]} r="12" fill="url(#hubglow)" class="hub-glow" />
+        <circle cx={hub[0]} cy={hub[1]} r="4" class="ring" />
+        <circle cx={hub[0]} cy={hub[1]} r="4" class="ring r2" />
+
+        {items.map((it) => (
+          <g class:list={['city', { main: it.slug === 'jeddah' }]} data-c={it.slug} style={`--d:${900 + it.k * 60}ms`} tabindex="0" role="button" aria-label={it.name}>
+            <circle cx={it.x} cy={it.y} r={it.slug === 'jeddah' ? 2.6 : 1.9} class="pin" />
+            <text x={it.l.x} y={it.l.y} text-anchor={it.l.a}>{it.name}</text>
+          </g>
+        ))}
+      </svg>
+    </figure>
+  </div>
+</section>
+
+<script>
+  const map = document.querySelector<HTMLElement>('[data-map]');
+  if (map) {
+    const svg = map.querySelector('svg')!;
+    const chips = document.querySelectorAll<HTMLButtonElement>('.cov [data-city]');
+    let cur = '';
+    const set = (slug: string) => {
+      cur = cur === slug ? '' : slug;
+      svg.classList.toggle('focus', !!cur);
+      svg.querySelectorAll('[data-c]').forEach((g) => g.classList.toggle('hl', g.getAttribute('data-c') === cur));
+      chips.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.city === cur)));
+    };
+    chips.forEach((b) => b.addEventListener('click', () => set(b.dataset.city!)));
+    svg.querySelectorAll<SVGGElement>('.city').forEach((g) => {
+      const go = () => set(g.dataset.c!);
+      g.addEventListener('click', go);
+      g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+    });
+  }
+</script>
+
+<style>
+  .cov { overflow: hidden; background:
+      radial-gradient(60% 55% at 30% 45%, rgba(226,170,80, .07), transparent 70%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23c9a24a' stroke-opacity='.06'%3E%3Cpath d='M60 6 114 60 60 114 6 60Z'/%3E%3Cpath d='M60 26 94 60 60 94 26 60Z'/%3E%3Ccircle cx='60' cy='60' r='7'/%3E%3C/g%3E%3C/svg%3E") center/120px,
+      var(--deep); }
+  .grid { display: grid; gap: 18px; align-items: center; }
+
+  .txt { text-align: center; }
+  .kicker { display: block; font-size: var(--fs-sm); color: var(--rg); margin-bottom: 4px; }
+  .txt h2 { font-size: var(--fs-h2); color: var(--cream); }
+  .txt p { font-size: var(--fs-body); color: var(--cream-2); line-height: 1.9; max-width: 46ch; margin: 10px auto 0; }
+  .txt .hq { display: inline-flex; align-items: center; gap: 8px; color: var(--rg-hi); font-size: var(--fs-sm); }
+  .hq .all { display: inline-flex; align-items: center; min-height: 40px; color: var(--rg-hi); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(226,194,122,.5); }
+  .hq .dot { position: relative; width: 8px; height: 8px; border-radius: 50%; background: #ffaa2b; box-shadow: 0 0 8px #ffaa2b; }
+  .hq .dot::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1px solid rgba(255,170,43,.7); animation: hqPing 2.2s ease-out infinite; }
+  @keyframes hqPing { from { transform: scale(.5); opacity: 1; } to { transform: scale(1.8); opacity: 0; } }
+
+  /* the map — no frame: drawn on the section itself */
+  .map { margin: 0 calc(-1 * var(--pad) + 2px); }
+  svg { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--f); }
+  .ksa { filter: drop-shadow(0 10px 24px rgba(0,0,0, .55)); }
+  .relief { opacity: 0; transition: opacity 1.4s var(--ease) .2s; }
+  .regions { opacity: 0; transition: opacity 1s var(--ease) .9s; }
+  /* the Kingdom's outline draws itself in, then the Eastern Province rises */
+  .edge { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2.2s var(--ease); filter: drop-shadow(0 0 3px rgba(226,194,122, .35)); }
+  .east { opacity: 0; transform-box: fill-box; transform-origin: 50% 40%; transform: scale(.96); transition: opacity 1s var(--ease) 1s, transform 1.2s var(--ease) 1s; }
+  .sweep { opacity: 0; transition: opacity .8s 1.8s; }
+  .map.in .relief, html:not(.js) .relief { opacity: 1; }
+  .map.in .regions, html:not(.js) .regions { opacity: 1; }
+  .map.in .edge, html:not(.js) .edge { stroke-dashoffset: 0; }
+  .map.in .east, html:not(.js) .east { opacity: 1; transform: none; }
+  .map.in .sweep { opacity: 1; }
+  .map.in .east { animation: eastPulse 5s ease-in-out 2.4s infinite; }
+  @keyframes eastPulse { 50% { fill-opacity: .6; stroke-opacity: .6; } }
+
+  .route { fill: none; stroke: #f0d6a0; stroke-width: .9; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.3s var(--ease) var(--d), stroke-width .3s, stroke .3s; }
+  .flow { fill: none; stroke: #fff3d6; stroke-width: 1.8; stroke-linecap: round; stroke-dasharray: .12 .88; stroke-dashoffset: .12; opacity: 0; transition: opacity .6s 1.6s; animation: flow 2.8s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -.88; } }
+  .lead { fill: none; stroke: #d4b36c; stroke-opacity: .55; stroke-width: .45; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1s var(--ease) var(--d), stroke-opacity .3s, stroke-width .3s; }
+  .map.in .route, .map.in .lead, html:not(.js) .route, html:not(.js) .lead { stroke-dashoffset: 0; }
+  .map.in .flow { opacity: .95; }
+
+  .hub-glow { transform-box: fill-box; transform-origin: center; animation: breathe 3s ease-in-out infinite; }
+  @keyframes breathe { 50% { opacity: .5; transform: scale(.8); } }
+  .ring { fill: none; stroke: #ffaa2b; stroke-width: .7; transform-box: fill-box; transform-origin: center; animation: ring 2.6s ease-out infinite; }
+  .ring.r2 { animation-delay: 1.3s; }
+  @keyframes ring { from { transform: scale(.5); opacity: 1; } to { transform: scale(3); opacity: 0; } }
+
+  .city { cursor: pointer; opacity: 0; transition: opacity .6s var(--d); outline: none; }
+  .city .pin { transform-box: fill-box; transform-origin: 50% 100%; transform: translateY(-6px) scale(.4); transition: transform .7s cubic-bezier(.34, 1.56, .64, 1) var(--d); }
+  .map.in .city .pin, html:not(.js) .city .pin { transform: none; }
+  .map.in .city, html:not(.js) .city { opacity: 1; }
+  .pin { fill: #efd7a3; stroke: #1a1511; stroke-width: .5; filter: drop-shadow(0 0 2px rgba(255,205,120, .9)); }
+  .main .pin { fill: #fff6e4; }
+  .city text { font-size: 13px; fill: #f5efe2; fill-opacity: .92; paint-order: stroke; stroke: #15120f; stroke-width: 3px; stroke-linejoin: round; transition: fill .3s, fill-opacity .3s; }
+  .main text { font-family: var(--f-head); font-size: 18px; fill: #f6e7c1; fill-opacity: 1; }
+  .city:focus-visible text { fill: #ffe2a8; text-decoration: underline; }
+
+  svg.focus .lines g:not(.hl) .route, svg.focus .lines g:not(.hl) .lead { stroke-opacity: .12; }
+  svg.focus .lines g:not(.hl) .flow { opacity: .1; }
+  svg.focus .lines g.hl .route { stroke: #ffe0a0; stroke-width: 1.6; }
+  svg.focus .lines g.hl .lead { stroke: #ffe0a0; stroke-opacity: 1; stroke-width: .9; }
+  svg.focus .city:not(.hl):not(.main) text { fill-opacity: .32; }
+  svg.focus .city.hl text { fill: #ffe2a8; fill-opacity: 1; }
+
+  @media (prefers-reduced-motion: reduce) { .sweep { display: none; } }
+  .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin-top: 16px; }
+  .chips button { position: relative; font-size: var(--fs-sm); min-height: 36px; padding: 0 13px; border-radius: 999px; color: var(--rg-hi);
+    background: linear-gradient(180deg, rgba(50,42,34, .7), rgba(24,20,16, .8)); box-shadow: inset 0 1px 0 rgba(255,242,214,.1), 0 0 0 1px rgba(201,162,74,.4);
+    transition: background .25s, color .25s, box-shadow .25s, transform .2s; }
+  .chips button::after { content: ""; position: absolute; inset: -4px -2px; }
+  .chips button:active { transform: scale(.96); }
+  .chips button.main, .chips button[aria-pressed='true'] { color: #241a0a; background: var(--brush), var(--metal-btn); box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 0 0 1px #6e5424, 0 4px 14px rgba(226,194,122,.25); font-weight: 700; }
+
+  @media (min-width: 900px) {
+    .grid { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 56px; }
+    .txt { text-align: start; }
+    .txt p { margin-inline: 0; }
+    .chips { justify-content: flex-start; }
+    .map { margin: 0; }
+    .city text { font-size: 11px; stroke-width: 2.4px; }
+    .main text { font-size: 14px; }
+  }
+</style>

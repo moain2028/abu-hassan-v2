@@ -1,0 +1,38 @@
+---
+// Inner-page hero: real photo behind a smoked-glass card — breadcrumb, H1, a two-line direct answer
+// (what AI Overviews and impatient visitors read first), quick facts and the two actions.
+import { Picture } from 'astro:assets';
+import Icon from '../Icon.astro';
+import { waLink, telLink } from '../../lib/site';
+import type { Crumb } from '../../lib/routes';
+
+interface Props {
+  crumbs: Crumb[]; h1: string; lede: string; img: ImageMetadata; pos?: string;
+  kicker?: string; facts?: { pre?: string; b?: string; t?: string }[]; wa: string;
+}
+const { crumbs, h1, lede, img, pos = '50% 40%', kicker, facts = [], wa } = Astro.props;
+---
+<section class="ph">
+  <div class="ph-bg" aria-hidden="true">
+    <Picture src={img} formats={['avif', 'webp']} widths={[480, 800, 1200]} sizes="100vw" alt="" loading="eager" fetchpriority="high" style={`object-position:${pos}`} />
+  </div>
+  <div class="wrap">
+    <div class="ph-card rim">
+      <nav class="crumbs" aria-label="مسار التصفح">
+        <ol>
+          {crumbs.map((c, i) => i < crumbs.length - 1
+            ? <li><a href={c.href}>{c.name}</a></li>
+            : <li><span aria-current="page">{c.name}</span></li>)}
+        </ol>
+      </nav>
+      {kicker && <span class="kicker">{kicker}</span>}
+      <h1>{h1}</h1>
+      <p class="lede">{lede}</p>
+      {facts.length > 0 && <ul class="facts">{facts.map((f) => <li>{f.pre}{f.b && <b dir="ltr">{f.b}</b>}{f.t}</li>)}</ul>}
+      <div class="ph-cta">
+        <a href={waLink(wa)} class="btn btn-rg" target="_blank" rel="noopener"><Icon name="wa" /> اسألنا على واتساب</a>
+        <a href={telLink} class="btn btn-wine"><Icon name="phone" /> اتصال مباشر</a>
+      </div>
+    </div>
+  </div>
+</section>

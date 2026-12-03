@@ -1,0 +1,24 @@
+---
+// Short hero for hub pages (lists): breadcrumb + H1 + one-paragraph answer, no photo card clutter.
+import Icon from '../Icon.astro';
+import { waLink } from '../../lib/site';
+import type { Crumb } from '../../lib/routes';
+interface Props { crumbs: Crumb[]; h1: string; lede: string; kicker?: string; wa: string }
+const { crumbs, h1, lede, kicker, wa } = Astro.props;
+---
+<section class="ph hub">
+  <div class="wrap">
+    <div class="ph-card rim">
+      <nav class="crumbs" aria-label="مسار التصفح">
+        <ol>{crumbs.map((c, i) => i < crumbs.length - 1 ? <li><a href={c.href}>{c.name}</a></li> : <li><span aria-current="page">{c.name}</span></li>)}</ol>
+      </nav>
+      {kicker && <span class="kicker">{kicker}</span>}
+      <h1>{h1}</h1>
+      <p class="lede">{lede}</p>
+      <div class="ph-cta"><a href={waLink(wa)} class="btn btn-rg" target="_blank" rel="noopener"><Icon name="wa" /> اسألنا على واتساب</a></div>
+    </div>
+  </div>
+</section>
+<style>
+  .hub { background: radial-gradient(70% 60% at 50% 0%, rgba(74,20,36,.55), transparent 70%), var(--ink); }
+</style>

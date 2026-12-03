@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Body from '../components/Body.astro';
+import Partners from '../components/Partners.astro';
+import Footer from '../components/Footer.astro';
+import { HOME } from '../data/home';
+const HOME_SEO = HOME.seo;
+---
+<Base title={HOME_SEO.title} desc={HOME_SEO.desc} path="/" preload={[{ href: '/video/dallah-poster.avif', as: 'image', type: 'image/avif' }]}>
+  <Header />
+  <main id="main">
+    <Hero />
+    <Body>
+      <Partners slot="partners" />
+    </Body>
+  </main>
+  <Footer />
+</Base>

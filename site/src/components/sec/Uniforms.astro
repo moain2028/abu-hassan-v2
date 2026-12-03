@@ -1,0 +1,33 @@
+---
+import { Image } from 'astro:assets';
+import Icon from '../Icon.astro';
+import { UNIFORMS } from '../../lib/gallery';
+import { U } from '../../lib/routes';
+interface Props { title?: string; sub?: string; bg?: string }
+const { title = 'اختر زيّ طاقمك', sub = 'زي موحّد للطاقم كله تختاره بحسب طابع المناسبة — وزي نسائي محتشم لقسم النساء.', bg = 'on-ink glow' } = Astro.props;
+---
+<section data-chrome class:list={['sec', bg]} id="staff">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="label">الطاقم والزي</span>
+      <h2>{title}</h2>
+      <p>{sub}</p>
+      <span class="hint">اسحب لليسار <Icon name="arrow" /></span>
+    </div>
+    <div class="strip" data-auto>
+      {UNIFORMS.map((u) => (
+        <figure class="uni fcard" data-lb="uniforms" data-cap={u.b}>
+          <Image src={u.img} alt={`${u.b} — ${u.s}`} widths={[240, 420, 1000]} sizes="(min-width:900px) 240px, 44vw" loading="lazy" style={`object-position:${u.pos}`} />
+          <span class="frame" aria-hidden="true"></span>
+          <figcaption class="banner">{u.b}</figcaption>
+        </figure>
+      ))}
+    </div>
+    <div class="sec-foot rv"><a class="btn btn-glass" href={U.service('qahwajiin')}>الأزياء وأدوار الطاقم</a></div>
+  </div>
+</section>
+<style>
+  .uni { width: 44%; max-width: 220px; aspect-ratio: 3 / 4.4; }
+  .uni .banner { top: auto; bottom: 14px; font-size: .8rem; }
+  @media (min-width: 900px) { .uni { width: 240px; } }
+</style>

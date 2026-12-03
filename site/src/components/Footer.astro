@@ -1,0 +1,102 @@
+---
+import Icon from './Icon.astro';
+import { SERVICES } from '../data/services';
+import { CITIES } from '../data/cities';
+import { SITE, waLink, telLink } from '../lib/site';
+import { U } from '../lib/routes';
+const A = SITE.address;
+---
+<footer class="ftr">
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbrand">
+        <a href="/" class="bf">
+          <picture><source srcset="/brand/emblem-96.avif 1x, /brand/emblem-192.avif 2x" type="image/avif" /><img src="/brand/emblem-96.webp" width="52" height="52" alt="" loading="lazy" /></picture>
+          <span><b>كيف الشيوخ</b><small>للضيافة والمناسبات · منذ {SITE.since}</small></span>
+        </a>
+        <p class="fdesc">قهوجيين وصبابين، وضيافة نسائية، وطاقم رسمي، وكوش وتجهيز قاعات ومخيمات، وبوفيهات وتقديمات — في جدة ومكة والرياض والطائف والشرقية.</p>
+        <div class="fcta">
+          <a href={waLink()} class="btn btn-rg btn-sm" target="_blank" rel="noopener" data-ev="wa_footer"><Icon name="wa" /> واتساب</a>
+          <a href={telLink} class="ftel" data-ev="call_footer">اتصال: <span>{SITE.phone}</span></a>
+        </div>
+        <address class="nap">
+          <span>{SITE.fullName} — إحدى علامات <b>{SITE.parent}</b></span>
+          <span>{A.street}، {A.district}، {A.city} {A.postal}</span>
+          <span>السجل التجاري <span dir="ltr">{SITE.cr}</span> · الرقم الضريبي <span dir="ltr">{SITE.vat}</span></span>
+        </address>
+      </div>
+      <div class="fcol">
+        <h3>خدماتنا</h3>
+        <ul>{SERVICES.map((s) => <li><a href={U.service(s.slug)}>{s.navName}</a></li>)}</ul>
+      </div>
+      <div class="fcol">
+        <h3>المدن</h3>
+        <ul>{CITIES.map((c) => <li><a href={U.city(c.slug)}>{c.name}{c.slug === SITE.hq && ' (المقر)'}</a></li>)}</ul>
+        <h3 class="mt">عن كيف الشيوخ</h3>
+        <ul>
+          <li><a href={U.hafl}>حفل كامل</a></li>
+          <li><a href={U.works}>أعمالنا</a></li>
+          <li><a href={U.partners}>شركاء النجاح</a></li>
+          <li><a href={U.about}>قصتنا</a></li>
+          <li><a href={U.faq}>الأسئلة الشائعة</a></li>
+          <li><a href={U.contact}>تواصل</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>© {new Date().getFullYear()} {SITE.fullName} — {A.city}، المملكة العربية السعودية</span>
+      <span class="flinks-row"><a href={U.links} class="flinks">صفحة الروابط</a><a href={U.privacy} class="flinks">الخصوصية</a><a href={U.terms} class="flinks">الشروط</a></span>
+      <span class="tag latin">Keif Alshuyukh · Since {SITE.since}</span>
+      <a class="dev" href="https://alabbasi.uk" target="_blank" rel="noopener" title="مؤسسة العباسي تك — alabbasi.uk">إعداد وتطوير <b>مؤسسة العباسي تك</b> <span class="latin">Alabbasi Tech</span></a>
+    </div>
+  </div>
+</footer>
+
+<a href={waLink()} class="fab hide" data-fab target="_blank" rel="noopener" aria-label="تواصل عبر واتساب" data-ev="wa_fab"><Icon name="wa" class="w-7 h-7" /></a>
+
+<style>
+  .ftr { background: #0a0907; padding: 44px 0 96px; color: var(--cream-3); font-size: .86rem; border-top: 1px solid var(--line); }
+  .fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 18px; }
+  .fbrand { grid-column: 1 / -1; display: grid; gap: 12px; justify-items: start; }
+  .bf { display: inline-flex; align-items: center; gap: 10px; }
+  .bf img { width: 52px; height: 52px; filter: drop-shadow(0 4px 10px rgba(0,0,0,.6)); }
+  .bf span { display: grid; line-height: 1.3; }
+  .bf small { font-size: .78rem; color: var(--cream-3); }
+  .fcta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
+  .nap { font-style: normal; display: grid; gap: 4px; font-size: var(--fs-xs); line-height: 1.7; color: var(--cream-3); padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: rgba(24,20,16,.5); }
+  .nap b { color: var(--rg); font-weight: 600; }
+  .fcol h3.mt { margin-top: 18px; }
+  .bf b { font-size: 1.2rem; font-weight: 600; background: var(--grad-rg-v); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .fdesc { color: var(--cream-2); line-height: 1.9; max-width: 46ch; }
+  .ftel { display: inline-flex; align-items: center; min-height: 44px; color: var(--cream-2); }
+  .ftel span { color: var(--rg-hi); direction: ltr; unicode-bidi: embed; letter-spacing: .05em; }
+  .fcol h3 { font-size: .98rem; color: var(--rg-hi); margin-bottom: 10px; }
+  .fcol ul { display: grid; gap: 8px; }
+  .fcol a { display: flex; align-items: center; min-height: 40px; color: var(--cream-2); transition: color .25s; }
+  .fcol li { line-height: 1.2; }
+  .fcol a:hover { color: var(--rg-hi); }
+  .bottom { margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--line); display: grid; gap: 8px; justify-items: center; text-align: center; }
+  .flinks-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 16px; }
+  .dev { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; font-size: var(--fs-xs); color: var(--cream-3); }
+  .dev b { color: var(--rg); font-weight: 600; }
+  .dev .latin { font-size: .66rem; letter-spacing: .14em; color: var(--rg-lo); }
+  .dev:hover b { color: var(--rg-hi); }
+  .flinks { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding-inline: 4px; color: var(--rg); }
+  .tag { font-size: .66rem; color: var(--rg-lo); letter-spacing: .26em; }
+  @media (min-width: 900px) { .ftr { padding: 56px 0 44px; } .fgrid { grid-template-columns: 1.6fr 1fr 1fr; gap: 32px 48px; } .fbrand { grid-column: auto; } }
+
+  .fab { position: fixed; z-index: 65; bottom: max(20px, env(safe-area-inset-bottom)); inset-inline-end: 16px; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #25d366; color: #fff; box-shadow: 0 4px 20px rgba(37,211,102,.4); transition: transform .3s; }
+  .fab::before { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid rgba(37,211,102,.5); animation: waPulse 2.2s ease-out infinite; }
+  @keyframes waPulse { 0% { transform: scale(.9); opacity: .8; } 100% { transform: scale(1.4); opacity: 0; } }
+  .fab:hover { transform: scale(1.06); }
+  .fab.hide { opacity: 0; transform: translateY(20px); pointer-events: none; }
+  .fab { transition: transform .3s, opacity .3s; }
+</style>
+
+<script>
+  // Keif pattern: FAB stays hidden while the hero (which has its own CTAs) is on screen
+  const fab = document.querySelector('[data-fab]');
+  const hero = document.querySelector('.hero, .ph');
+  if (fab && hero) new IntersectionObserver(([e]) => fab.classList.toggle('hide', e.isIntersecting), { threshold: 0.15 }).observe(hero);
+  else fab?.classList.remove('hide');
+</script>

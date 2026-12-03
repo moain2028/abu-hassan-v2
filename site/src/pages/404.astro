@@ -1,0 +1,20 @@
+---
+import Inner from '../layouts/Inner.astro';
+import HubHero from '../components/inner/HubHero.astro';
+import { U, HOME_CRUMB, waMsg } from '../lib/routes';
+import { SERVICES } from '../data/services';
+import { CITIES } from '../data/cities';
+---
+<Inner title="الصفحة غير موجودة | كيف الشيوخ" desc="الصفحة التي تبحث عنها غير موجودة. تصفح خدماتنا ومدننا أو راسلنا على واتساب لعرض سعر." noindex>
+  <HubHero crumbs={[HOME_CRUMB, { name: 'غير موجودة', href: '/404' }]} kicker="404" h1="الصفحة ما لقيناها.. بس الفنجال جاهز" lede="يمكن الرابط تغيّر أو انكتب خطأ. اختر من هنا أو راسلنا مباشرة." wa={waMsg('استفسار')} />
+  <section class="blk on-ink">
+    <div class="wrap">
+      <ul class="tags center">
+        <li><a href="/">الرئيسية</a></li><li><a href={U.services}>خدماتنا</a></li><li><a href={U.hafl}>حفل كامل</a></li>
+        <li><a href={U.works}>أعمالنا</a></li><li><a href={U.cities}>المدن</a></li><li><a href={U.contact}>تواصل</a></li>
+      </ul>
+      <ul class="tags center" style="margin-top:14px">{SERVICES.map((s) => <li><a href={U.service(s.slug)}>{s.navName}</a></li>)}</ul>
+      <ul class="tags center" style="margin-top:14px">{CITIES.map((c) => <li><a href={U.city(c.slug)}>{c.name}</a></li>)}</ul>
+    </div>
+  </section>
+</Inner>

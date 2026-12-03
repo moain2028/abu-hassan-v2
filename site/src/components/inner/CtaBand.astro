@@ -1,0 +1,18 @@
+---
+import Icon from '../Icon.astro';
+import { waLink, telLink, SITE } from '../../lib/site';
+interface Props { title: string; text?: string; wa: string }
+const { title, text = 'اكتبوا نوع المناسبة وتاريخها والمدينة أو الحي وعدد الضيوف، ونرد عليكم بالترتيب المناسب.', wa } = Astro.props;
+---
+<section class="blk on-ink" data-chrome>
+  <div class="wrap">
+    <div class="cta-band rim rv">
+      <h2>{title}</h2>
+      <p>{text}</p>
+      <div class="ph-cta">
+        <a href={waLink(wa)} class="btn btn-rg" target="_blank" rel="noopener"><Icon name="wa" /> أرسل التفاصيل على واتساب</a>
+        <a href={telLink} class="btn btn-wine"><Icon name="phone" /> <span dir="ltr">{SITE.phone}</span></a>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,44 @@
+---
+// Keif v7 partners pattern: cream band, white logo cards. Official logos from each organisation's own source
+// (content/media/partners — never cropped from photos). Pending client confirmation: SHOW_PARTNERS in data/partners.ts.
+import { PARTNERS, SHOW_PARTNERS } from '../data/partners';
+import { PARTNERS_NOTE } from '../data/home';
+interface Props { full?: boolean }
+const { full = false } = Astro.props;
+const logos = PARTNERS.map((p) => ({ src: p.light.replace('-light', ''), name: p.name, where: p.where, w: p.w, h: p.h }));
+---
+{SHOW_PARTNERS && <section class="sec partners" id="partners" data-chrome>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="label">شركاء النجاح</span>
+      <h2>جهات استقبلنا ضيوفها</h2>
+    </div>
+    <p class="kinds">جهات حكومية · شركات · جامعات · أجنحة مؤتمر ومعرض الحج</p>
+    <div class:list={['logos', { collapsed: !full }]} id="logos">
+      {logos.map((l) => (
+        <figure class="logo" title={`${l.name} — ${l.where}`}><img src={l.src} alt={l.name} width={l.w} height={l.h} loading="lazy" decoding="async" /><figcaption>{l.name}</figcaption></figure>
+      ))}
+    </div>
+    {!full && logos.length > 9 && <div class="more-row"><a class="btn btn-sm" href="/partners/">كل الجهات · {logos.length}</a></div>}
+    <p class="note">{PARTNERS_NOTE.split('\n')[1]}</p>
+  </div>
+</section>}
+
+<style>
+  .partners { background: #f6f0e4; color: #241a0a; }
+  .partners .sec-head { margin-bottom: 10px; }
+  .partners .sec-head h2 { color: #241a0a; }
+  .partners .sec-head h2::after { box-shadow: none; background: linear-gradient(90deg, transparent, #b07a66 30%, #d8a993 60%, transparent); }
+  .partners .sec-head .label { color: #7d5f2c; }
+  .kinds { text-align: center; font-size: .82rem; color: #7a4a3c; margin-bottom: 14px; }
+  .logos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .logo { position: relative; margin: 0; height: 104px; border-radius: 12px; background: #fff; border: 1px solid rgba(0,0,0,.07); box-shadow: 0 1px 4px rgba(0,0,0,.04); overflow: hidden; transition: transform .3s, box-shadow .3s; }
+  .logo img { position: absolute; inset: 14px 14px 26px; width: calc(100% - 28px); height: calc(100% - 40px); object-fit: contain; }
+  .logo figcaption { position: absolute; inset-inline: 4px; bottom: 4px; text-align: center; font-size: .75rem; line-height: 1.3; color: #6b5a40; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .logo:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,0,0,.08); }
+  .logos.collapsed .logo:nth-child(n+10) { display: none; }
+  .more-row { display: flex; justify-content: center; margin-top: 12px; }
+  .more-row .btn { background: #fff; color: #241a0a; border: 1px solid rgba(176,122,102,.5); }
+  .note { text-align: center; font-size: var(--fs-xs); color: #8a6a5e; margin-top: 10px; }
+  @media (min-width: 900px) { .logos { grid-template-columns: repeat(5, 1fr); gap: 14px; } .logo { height: 128px; } .logo figcaption { font-size: .8rem; } .logos.collapsed .logo:nth-child(n+10) { display: block; } .logos.collapsed .logo:nth-child(n+16) { display: none; } }
+</style>

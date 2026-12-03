@@ -1,0 +1,18 @@
+---
+// Shared shell for every inner page: Base (head, JSON-LD) + Header + main + Footer + inner.css.
+// OG image = the page's own hero photo (1200px JPEG) so links shared on WhatsApp show the right picture.
+import { getImage } from 'astro:assets';
+import Base from './Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/inner.css';
+
+interface Props { title: string; desc: string; ld?: Record<string, unknown>[]; og?: ImageMetadata; noindex?: boolean }
+const { title, desc, ld = [], og, noindex = false } = Astro.props;
+const ogSrc = og ? (await getImage({ src: og, width: 1200, format: 'jpg', quality: 78 })).src : undefined;
+---
+<Base title={title} desc={desc} ld={ld.filter(Boolean)} image={ogSrc} noindex={noindex}>
+  <Header />
+  <main id="main"><slot /></main>
+  <Footer />
+</Base>

@@ -1,0 +1,284 @@
+---
+// Homepage body — Keif v7 structure (owner 14411689: «حلل كيف الضيافة… وطوّره»), developed:
+//   who we serve → nine services (photo + short + includes + «اطلب» WhatsApp prefilled + «التفاصيل» → its page)
+//   → works (real photos) → partners (official logos) → uniforms → offerings → packages → why + steps → map → faq → order.
+// Keif flaws fixed (docs/research/reference-sites/00-keif-structure-luxury-analysis.md §5): no keyword cloud, no
+// repeated phone blocks, one floating WhatsApp, services grouped (staff / setup / offerings) instead of a flat wall.
+// Visual system = tayfaldiafa-v2 (brushed metal, frames, drifting strips, lightbox) re-skinned in the logo's gold.
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import Coverage from './Coverage.astro';
+import Works from './sec/Works.astro';
+import Uniforms from './sec/Uniforms.astro';
+import Offerings from './sec/Offerings.astro';
+import { IMG, ALT, POS } from '../lib/images';
+import { waLink, SITE } from '../lib/site';
+import { U, waMsg } from '../lib/routes';
+import { SERVICES } from '../data/services';
+import { CITIES } from '../data/cities';
+import { GROUPS } from '../data/nav';
+import { PACKAGES, HOME_FAQS, WHY, STEPS, AUDIENCES } from '../data/home';
+import { MIX } from '../lib/gallery';
+import type { ImgKey } from '../lib/images';
+
+const groups = GROUPS.map((g) => ({ ...g, items: SERVICES.filter((s) => s.group === g.id) }));
+const svcName = (slug: string) => SERVICES.find((s) => s.slug === slug)?.navName ?? slug;
+const whoHref = [U.hafl, U.service('taqm-rasmi'), U.service('makatib-mukhayamat')];
+---
+
+<!-- لمن نخدم (كيف §2) -->
+<section class="sec on-deep glow who-sec" id="who" aria-labelledby="who-title">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="label">لمن نخدم</span>
+      <h2 id="who-title">طاقم واحد يعرف أصول كل مجلس</h2>
+    </div>
+    <div class="who-grid">
+      {AUDIENCES.map((w, i) => (
+        <a href={whoHref[i]} class="who fcard rv" style={`transition-delay:${i * 80}ms`}>
+          <Image src={IMG[w.image as ImgKey]} alt={ALT(w.image)} widths={[240, 420, 640]} sizes="(min-width:900px) 360px, 31vw" loading="lazy" style={`object-position:${POS(w.image)}`} />
+          <span class="frame" aria-hidden="true"></span>
+          <span class="banner">{w.t}</span>
+          <span class="cap">{w.d}</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- الخدمات التسع — كاملة هنا: صورة + وصف + ما تشمله + واتساب باسم الخدمة -->
+<section class="sec on-ink" id="services" aria-labelledby="svc-title">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="label">خدماتنا</span>
+      <h2 id="svc-title">كل ما تحتاجه مناسبتك — من جهة واحدة</h2>
+      <p>تسع خدمات تختار منها ما يناسبك — «اطلب» يفتح واتساب برسالة جاهزة باسم الخدمة، و«التفاصيل» تأخذك لصفحتها.</p>
+    </div>
+    <nav class="jump rv" aria-label="مجموعات الخدمات">
+      {groups.map((g) => <a href={`#g-${g.id}`}>{g.t}<span dir="ltr">{g.items.length}</span></a>)}
+    </nav>
+    {groups.map((g) => (
+      <div class="grp" id={`g-${g.id}`}>
+        <h3 class="svc-grp"><span>{g.t}</span><small>{g.s}</small></h3>
+        <div class="svcs">
+          {g.items.map((s, i) => (
+            <article class="svc pcard rv" style={`transition-delay:${(i % 3) * 70}ms`} id={`svc-${s.slug}`}>
+              <figure class="pimg" data-lb="services" data-cap={s.name} data-sub={s.short}>
+                <Image src={IMG[s.image as ImgKey]} alt={ALT(s.image)} widths={[320, 520, 760, 1100]} sizes="(min-width:900px) 360px, (min-width:600px) 45vw, 92vw" loading="lazy" style={`object-position:${POS(s.image)}`} />
+                <span class="no latin" aria-hidden="true">{s.no}</span>
+              </figure>
+              <div class="svc-body">
+                <h4 class="pt">{s.name}</h4>
+                <p class="ps">{s.short}</p>
+                <ul class="inc">{s.includes.slice(0, 3).map((x) => <li>{x.title}</li>)}</ul>
+                <div class="svc-act">
+                  <a class="btn btn-rg btn-sm" href={waLink(waMsg(s.name))} target="_blank" rel="noopener" data-ev={`wa_svc_${s.slug}`}><Icon name="wa" /> اطلب</a>
+                  <a class="more" href={U.service(s.slug)}>التفاصيل<span class="sr-only"> عن {s.name}</span></a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<!-- أعمالنا — صور حقيقية من مناسباتنا -->
+<Works shots={MIX(12)} />
+
+<slot name="partners" />
+
+<!-- أزياء الطاقم -->
+<Uniforms />
+
+<!-- التقديمات والعُدّة -->
+<Offerings />
+
+<!-- الباقات (حفل كامل) -->
+<section class="sec on-ink glow" id="packages" aria-labelledby="pk-title">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="label">حفل كامل</span>
+      <h2 id="pk-title">باقات جاهزة — تعدّل فيها ما تريد</h2>
+      <p>منسق واحد، وعرض مكتوب واحد، وفاتورة ضريبية واحدة من {SITE.parent}.</p>
+    </div>
+    <div class="pks">
+      {PACKAGES.map((p, i) => (
+        <article class:list={['pk rv', { star: p.featured }]} style={`transition-delay:${i * 80}ms`}>
+          <figure class="pk-img"><Image src={IMG[p.image as ImgKey]} alt={ALT(p.image)} widths={[360, 560, 800]} sizes="(min-width:900px) 360px, 92vw" loading="lazy" style={`object-position:${POS(p.image)}`} />{p.featured && <span class="pk-badge">الأكثر طلباً</span>}</figure>
+          <div class="pk-body">
+            <h3>{p.name}</h3>
+            <p class="fit">{p.fit}</p>
+            <ul class="ticks">{p.items.slice(0, 5).map((it) => <li>{it}</li>)}</ul>
+            <p class="pk-svcs">{p.services.map((s) => <a href={U.service(s)}>{svcName(s)}</a>)}</p>
+            <a class:list={['btn', p.featured ? 'btn-rg' : 'btn-wine']} href={waLink(waMsg(`باقة ${p.name}`))} target="_blank" rel="noopener" data-ev={`wa_pkg_${p.id}`}><Icon name="wa" /> اطلب هذه الباقة</a>
+          </div>
+        </article>
+      ))}
+    </div>
+    <div class="sec-foot rv"><a class="btn btn-glass" href={U.hafl}>تفاصيل حفل كامل والإضافات</a></div>
+  </div>
+</section>
+
+<!-- لماذا كيف الشيوخ + كيف نعمل -->
+<section class="sec on-deep" id="why" aria-labelledby="why-title">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="label">لماذا كيف الشيوخ</span>
+      <h2 id="why-title">خمسة وعشرون عاماً في ضيافة المناسبات</h2>
+    </div>
+    <ul class="why">{WHY.map((w, i) => <li class="rv" style={`transition-delay:${i * 60}ms`}><b>{w.t}</b><span>{w.d}</span></li>)}</ul>
+    <ol class="steps4">{STEPS.map((s) => <li class="rv"><b>{s.t}</b><span>{s.d}</span></li>)}</ol>
+  </div>
+</section>
+
+<!-- أين نخدم — خريطة متحركة -->
+<Coverage />
+
+<!-- الأسئلة -->
+<section class="sec on-ink" id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="label">أسئلة شائعة</span>
+      <h2 id="faq-title">قبل ما تراسلنا</h2>
+    </div>
+    <div class="faqs">
+      {HOME_FAQS.map((f) => (
+        <details name="faq"><summary>{f.q}</summary><p>{f.a}</p></details>
+      ))}
+    </div>
+    <div class="sec-foot rv"><a class="btn btn-glass" href={U.faq}>كل الأسئلة</a></div>
+  </div>
+</section>
+
+<!-- تواصل + جهّز طلبك -->
+<section class="sec on-deep glow contact" id="contact" aria-labelledby="ct-title">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="label">عرض سعر</span>
+      <h2 id="ct-title">جهّز طلبك <span class="rg-text">في ثلاث ثوانٍ</span></h2>
+      <p>اختر التفاصيل ونفتح لك واتساب برسالة مرتبة — بدون نماذج طويلة. أو اتصل مباشرة على <a href={`tel:+${SITE.phoneIntl}`} dir="ltr" class="rg-text">{SITE.phone}</a>.</p>
+    </div>
+    <form class="order" id="order">
+      <fieldset class="seg three">
+        <legend class="sr-only">الخدمات المطلوبة</legend>
+        {SERVICES.map((s, i) => <label><input type="checkbox" name="svc" value={s.navName} checked={i === 0} /><span>{s.navName}</span></label>)}
+      </fieldset>
+      <div class="two">
+        <label class="fld"><span>المناسبة</span><select name="occasion"><option>زواج</option><option>ملكة وخطوبة</option><option>فعالية رسمية أو حكومية</option><option>مؤتمر أو معرض</option><option>استقبال شركة</option><option>عزيمة ومجلس</option><option>عزاء</option><option>تخرج</option><option>مناسبة أخرى</option></select></label>
+        <label class="fld"><span>المدينة</span><select name="city">{CITIES.map((c) => <option>{c.name}</option>)}</select></label>
+        <label class="fld"><span>التاريخ</span><input type="date" name="date" /></label>
+        <label class="fld"><span>عدد الضيوف</span><select name="guests"><option>أقل من 50</option><option>50 – 100</option><option>100 – 300</option><option>300 – 700</option><option>أكثر من 700</option></select></label>
+      </div>
+      <button class="btn btn-rg send" type="submit" data-ev="wa_order"><Icon name="wa" /> أرسل الطلب عبر واتساب</button>
+    </form>
+  </div>
+</section>
+
+<script>
+  import { waLink } from '../lib/site';
+  const f = document.getElementById('order') as HTMLFormElement | null;
+  f?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = new FormData(f);
+    const msg = `السلام عليكم، أبي عرض سعر من كيف الشيوخ:\n• الخدمات: ${d.getAll('svc').join('، ') || 'حسب اقتراحكم'}\n• المناسبة: ${d.get('occasion')}\n• المدينة: ${d.get('city')}\n• التاريخ: ${d.get('date') || 'لم يحدد بعد'}\n• عدد الضيوف: ${d.get('guests')}`;
+    window.open(waLink(msg), '_blank', 'noopener');
+  });
+</script>
+
+<style>
+  /* who — 3 tall framed cards per row (Keif §2) */
+  .who-sec { padding-block: 40px; }
+  .who-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .who { aspect-ratio: 3 / 4.4; }
+  .who .banner { font-size: .78rem; padding: 2px 6px 3px; }
+  .who .cap { display: none; }
+  @media (min-width: 900px) { .who-grid { gap: 20px; } .who { aspect-ratio: 4 / 4.6; } .who .banner { font-size: 1rem; top: 22px; padding: 4px 16px 5px; } .who .cap { display: block; font-size: .9rem; } }
+
+  /* service group jump chips */
+  .jump { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin: -6px 0 18px; }
+  .jump a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; font-family: var(--f-head); font-size: .98rem; color: var(--rg-hi);
+    background: var(--brush), linear-gradient(180deg, rgba(50,42,34,.75), rgba(24,20,16,.85)); box-shadow: inset 0 1px 0 rgba(255,242,214,.1), 0 0 0 1px rgba(201,162,74,.45); transition: background .25s, color .25s; }
+  .jump a span { font-family: var(--f-num); font-size: .8rem; display: grid; place-items: center; min-width: 22px; height: 22px; border-radius: 50%; color: #241a0a; background: var(--grad-rg-v); }
+  .jump a:hover { color: #241a0a; background: var(--brush), var(--metal-btn); }
+
+  .grp { scroll-margin-top: 120px; }
+  .grp + .grp { margin-top: 30px; }
+  .svc-grp { display: flex; align-items: baseline; gap: 12px; margin-bottom: 12px; font-size: 1.25rem; color: var(--rg); }
+  .svc-grp::before { content: ""; align-self: center; width: 4px; height: 1.1em; border-radius: 2px; background: linear-gradient(180deg, #e2c27a, #8a6a2f); }
+  .svc-grp small { font-family: var(--f); font-size: var(--fs-xs); font-weight: 400; color: var(--cream-3); }
+  .svc-grp::after { content: ""; flex: 1; align-self: center; height: 1px; background: linear-gradient(90deg, rgba(226,194,122,.4), transparent); }
+  .svcs { display: grid; gap: 14px; }
+  .svc { padding-bottom: 7px; scroll-margin-top: 120px; }
+  .svc .pimg { aspect-ratio: 16 / 10; margin: 0; }
+  .svc .no { position: absolute; z-index: 2; top: 8px; right: 8px; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; font-size: .78rem; letter-spacing: .04em; color: #241a0a; background: var(--grad-rg-v); box-shadow: 0 2px 8px rgba(0,0,0,.5); }
+  .svc-body { display: flex; flex-direction: column; gap: 6px; padding: 10px 8px 6px; flex: 1; }
+  .svc .pt { padding: 0; text-align: start; font-size: 1.2rem; }
+  .svc .ps { padding: 0; text-align: start; font-size: var(--fs-sm); color: var(--cream-2); line-height: 1.75; }
+  .inc { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+  .inc li { display: inline-flex; align-items: center; min-height: 30px; padding: 0 10px; border-radius: 999px; font-size: var(--fs-xs); color: var(--rg-hi); background: rgba(94,26,38,.45); box-shadow: inset 0 0 0 1px rgba(201,162,74,.3); }
+  .svc-act { display: flex; align-items: center; gap: 12px; margin-top: auto; padding-top: 8px; }
+  .svc-act .btn { flex: 1; height: 46px; }
+  .more { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding-inline: 6px; font-size: var(--fs-sm); color: var(--rg); border-bottom: 1px dashed rgba(226,194,122,.45); }
+  .more::after { content: "‹"; font-size: 1.2em; }
+  @media (min-width: 600px) { .svcs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 900px) { .svcs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; } .grp + .grp { margin-top: 44px; } .svc-grp { font-size: 1.45rem; } }
+
+  /* packages */
+  .pks { display: grid; gap: 16px; }
+  .pk { display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; background: linear-gradient(180deg, #2b241d, #17130f); box-shadow: inset 0 1px 0 rgba(255,242,214,.08), 0 0 0 1px rgba(201,162,74,.28), 0 24px 40px -24px #000; }
+  .pk.star { box-shadow: inset 0 1px 0 rgba(255,242,214,.14), 0 0 0 1.5px #c9a24a, 0 0 34px rgba(226,194,122,.14), 0 24px 40px -24px #000; }
+  .pk-img { position: relative; margin: 0; aspect-ratio: 16 / 9; overflow: hidden; }
+  .pk-img :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .pk-img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(23,19,15,.95)); }
+  .pk-badge { position: absolute; z-index: 1; top: 12px; right: 12px; padding: 3px 12px; border-radius: 999px; font-family: var(--f-head); font-size: .86rem; color: #241a0a; background: var(--brush), var(--metal-btn); }
+  .pk-body { display: flex; flex-direction: column; gap: 10px; padding: 0 18px 20px; margin-top: -26px; position: relative; flex: 1; }
+  .pk h3 { font-size: 1.45rem; color: var(--rg-hi); }
+  .fit { font-size: var(--fs-sm); color: var(--cream-2); line-height: 1.7; }
+  .ticks { display: grid; gap: 7px; }
+  .ticks li { position: relative; padding-inline-start: 22px; font-size: var(--fs-sm); line-height: 1.75; color: var(--cream-2); }
+  .ticks li::before { content: ""; position: absolute; inset-inline-start: 2px; top: .62em; width: 11px; height: 6px; border-inline-start: 1.6px solid var(--rg); border-bottom: 1.6px solid var(--rg); transform: rotate(-45deg) scaleX(-1); }
+  .pk-svcs { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: var(--fs-xs); }
+  .pk-svcs a { display: inline-flex; align-items: center; min-height: 32px; color: var(--rg); text-decoration: underline; text-decoration-color: rgba(226,194,122,.35); text-underline-offset: 4px; }
+  .pk .btn { margin-top: auto; width: 100%; }
+  @media (min-width: 900px) { .pks { grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: stretch; } }
+
+  /* why + steps */
+  .why { display: grid; gap: 10px; }
+  .why li { display: grid; gap: 2px; padding: 14px 16px; border-radius: 16px; border: 1px solid var(--line-2); background: linear-gradient(180deg, rgba(36,31,26,.75), rgba(22,19,15,.8)); }
+  .why b { font-family: var(--f-head); font-size: var(--fs-lg); color: var(--rg-hi); }
+  .why span { font-size: var(--fs-sm); color: var(--cream-2); line-height: 1.8; }
+  .steps4 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; counter-reset: s; }
+  .steps4 li { counter-increment: s; position: relative; padding: 14px 12px 12px; border-radius: 16px; background: linear-gradient(180deg, rgba(94,26,38,.45), rgba(26,22,17,.7)); border: 1px solid var(--line); }
+  .steps4 li::before { content: counter(s, arabic-indic); display: grid; place-items: center; width: 30px; height: 30px; margin-bottom: 6px; border-radius: 50%; font-size: .9rem; color: #241a0a; background: var(--grad-rg-v); }
+  .steps4 b { display: block; font-family: var(--f-head); font-size: 1.02rem; color: var(--rg-hi); line-height: 1.5; }
+  .steps4 span { display: block; font-size: var(--fs-xs); color: var(--cream-2); line-height: 1.7; }
+  @media (min-width: 900px) { .why { grid-template-columns: repeat(4, 1fr); gap: 14px; } .steps4 { grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 22px; } }
+
+  /* faq (Keif) */
+  .faqs { display: grid; gap: 10px; }
+  details { background: rgba(36,31,26,.6); border: 1px solid var(--line-2); border-radius: 16px; padding: 0 16px; transition: border-color .3s; }
+  details[open] { border-color: var(--line-hi); }
+  summary { list-style: none; cursor: pointer; font-weight: 600; font-size: .98rem; min-height: 48px; padding: 12px 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--rg); font-size: 1.35rem; transition: transform .3s; flex: none; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { color: var(--cream-2); font-size: .92rem; padding-bottom: 14px; }
+  @media (min-width: 900px) { .faqs { grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; } }
+
+  /* contact / order */
+  .order { max-width: 620px; margin-inline: auto; display: grid; gap: 12px; padding: 18px; border-radius: 22px; border: 1px solid rgba(226,194,122,.35); background: linear-gradient(180deg, rgba(94,26,38,.45), rgba(26,22,17,.8)); box-shadow: 0 0 24px rgba(226,194,122,.08); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .fld span { display: block; font-size: var(--fs-sm); color: var(--rg); margin-bottom: 4px; }
+  select, input[type='date'] { width: 100%; height: 46px; padding: 0 12px; border-radius: 12px; font: inherit; font-size: .92rem; color: var(--cream); background: #120f0c; border: 1px solid rgba(226,194,122,.28); appearance: none; color-scheme: dark; }
+  select:focus, input:focus { outline: none; border-color: var(--rg-hi); }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; border: 0; margin: 0; padding: 0; min-width: 0; }
+  .seg label { position: relative; }
+  .seg input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .seg span { display: grid; place-items: center; min-height: 46px; padding: 4px 8px; text-align: center; line-height: 1.35; border-radius: 12px; font-size: .84rem; color: var(--cream-2); background: #120f0c; border: 1px solid rgba(226,194,122,.25); transition: all .25s; }
+  .seg input:checked + span { color: #241a0a; background: var(--grad-rg-v); border-color: transparent; font-weight: 700; }
+  .seg input:focus-visible + span { outline: 2px solid var(--rg-hi); outline-offset: 2px; }
+  @media (min-width: 600px) { .seg.three { grid-template-columns: repeat(3, 1fr); } }
+  .send { width: 100%; margin-top: 4px; }
+</style>

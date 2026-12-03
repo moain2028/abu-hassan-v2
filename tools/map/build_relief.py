@@ -26,14 +26,14 @@ az, el = np.radians(315), np.radians(45)
 shade = np.sin(el) + np.cos(el) * (np.cos(az) * -gx + np.sin(az) * gy)
 shade = shade / np.sqrt(1 + gx**2 + gy**2)
 s = np.clip((shade - shade.mean()) / (3 * shade.std()), -1, 1)
-# Bake the composite offline: map fill gradient (#2a1a21 -> #1a1216, same
+# Bake the composite offline: map fill gradient (#2a2219 -> #1a1511, same
 # diagonal as <linearGradient id="ksa-fill">) soft-lit by the hillshade at 50%.
 # Result is an opaque RGB image drawn plainly in the SVG (clip-path only):
 # no live mix-blend-mode, so animations around it never force a re-blend.
 g = np.clip(.5 + s * .43, 0, 1)[..., None]
 t = ((xx / W + yy / H) / 2)[..., None]
-c0 = np.array([0x2a, 0x1a, 0x21], np.float32) / 255
-c1 = np.array([0x1a, 0x12, 0x16], np.float32) / 255
+c0 = np.array([0x2a, 0x22, 0x19], np.float32) / 255
+c1 = np.array([0x1a, 0x15, 0x11], np.float32) / 255
 b = c0 + (c1 - c0) * t
 d = np.where(b <= .25, ((16 * b - 12) * b + 4) * b, np.sqrt(b))
 soft = np.where(g <= .5, b - (1 - 2 * g) * b * (1 - b), b + (2 * g - 1) * (d - b))

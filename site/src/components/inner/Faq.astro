@@ -1,0 +1,16 @@
+---
+import type { Faq } from '../../data/types';
+interface Props { faqs: Faq[]; title?: string; sub?: string }
+const { faqs, title = 'أسئلة يسألها أهل المناسبات', sub } = Astro.props;
+---
+{faqs.length > 0 && (
+  <section class="blk on-deep" aria-labelledby="faq-h">
+    <div class="wrap">
+      <h2 class="blk-h" id="faq-h">{title}</h2>
+      {sub && <p class="blk-sub">{sub}</p>}
+      <div class="faqs blk-body">
+        {faqs.map((f, i) => <details name="faq" open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      </div>
+    </div>
+  </section>
+)}

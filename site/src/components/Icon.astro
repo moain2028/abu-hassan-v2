@@ -1,0 +1,19 @@
+---
+interface Props { name: 'wa' | 'phone' | 'arrow' | 'menu' | 'close' | 'pin' | 'play' | 'plus' | 'insta' | 'snap' | 'tiktok' | 'x'; class?: string }
+const { name, class: cls = 'w-5 h-5' } = Astro.props;
+const P: Record<string, string> = {
+  wa: '<path fill="currentColor" d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2C6.6 2 2.17 6.43 2.17 11.87c0 1.74.46 3.44 1.32 4.94L2.08 22l5.32-1.4a9.86 9.86 0 0 0 4.64 1.18h.01c5.44 0 9.87-4.43 9.87-9.87 0-2.64-1.03-5.12-2.87-7Zm-7.01 15.2h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.16.83.84-3.08-.2-.32a8.17 8.17 0 0 1-1.25-4.34c0-4.52 3.68-8.2 8.21-8.2a8.2 8.2 0 0 1 8.2 8.21c0 4.52-3.68 8.2-8.15 8.23Zm4.5-6.15c-.25-.12-1.46-.72-1.68-.8-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.96-.15.17-.29.19-.54.06-.24-.12-1.04-.38-1.97-1.22a7.4 7.4 0 0 1-1.37-1.7c-.14-.24-.01-.37.11-.5.11-.1.25-.28.37-.42.12-.15.16-.25.24-.41.08-.17.04-.31-.02-.43-.06-.13-.55-1.34-.76-1.83-.2-.48-.4-.42-.56-.42h-.47a.9.9 0 0 0-.66.31c-.22.25-.86.85-.86 2.07 0 1.21.88 2.39 1 2.55.13.17 1.74 2.66 4.22 3.73.59.25 1.05.4 1.4.52.6.19 1.13.16 1.56.1.47-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/>',
+  phone: '<path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+  arrow: '<path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6-6-6 6 6 6"/>',
+  menu: '<path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M4 7h16M4 12h16M10 17h10"/>',
+  close: '<path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/>',
+  pin: '<path fill="none" stroke="currentColor" stroke-width="1.6" d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/>',
+  play: '<path fill="currentColor" d="M8 5.5v13l11-6.5z"/>',
+  plus: '<path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M12 5v14M5 12h14"/>',
+  insta: '<rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor"/>',
+  snap: '<path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M12 3c3 0 5 2.2 5 5v2.5l1.8-.6c.6 0 .9.7.4 1.1-.8.6-2.2 1-2.2 1.6 0 1.2 2 3.2 3.5 3.5-.4 1-2 1-2.6 1.3-.2.4-.2 1.3-.7 1.3-.8 0-1.7-.4-2.9 0-1.1.4-1.7 1.3-2.3 1.3s-1.2-.9-2.3-1.3c-1.2-.4-2.1 0-2.9 0-.5 0-.5-.9-.7-1.3-.6-.3-2.2-.3-2.6-1.3C5 16.8 7 14.8 7 13.6c0-.6-1.4-1-2.2-1.6-.5-.4-.2-1.1.4-1.1l1.8.6V8c0-2.8 2-5 5-5Z"/>',
+  tiktok: '<path fill="currentColor" d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6Z"/>',
+  x: '<path fill="currentColor" d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8Zm-1.1 16.2h1.7L7.4 4.7H5.5Z"/>',
+};
+---
+<svg class={cls} viewBox="0 0 24 24" aria-hidden="true" set:html={P[name]} />

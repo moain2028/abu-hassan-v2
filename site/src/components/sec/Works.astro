@@ -1,0 +1,38 @@
+---
+// «أعمالنا» module — a drifting, draggable strip of event photos (lightbox on tap) + one button to the full gallery.
+// Reused on the home page and every inner page (Keif v7 pattern: a sample here, everything on /portfolio/).
+import { Image } from 'astro:assets';
+import Icon from '../Icon.astro';
+import { MIX, CATS, type Shot } from '../../lib/gallery';
+import { U } from '../../lib/routes';
+import { ALT } from '../../lib/images';
+interface Props { title?: string; sub?: string; shots?: Shot[]; id?: string; bg?: string }
+const { title = 'صور حقيقية من مناسبات نفّذناها', sub, shots = MIX(10), id = 'works', bg = 'on-ink' } = Astro.props;
+---
+<section data-chrome class:list={['sec', bg]} id={id}>
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="label">أعمالنا</span>
+      <h2>{title}</h2>
+      {sub && <p>{sub}</p>}
+      <span class="hint">اسحب أو اضغط للتكبير <Icon name="arrow" /></span>
+    </div>
+    <div class="strip" data-auto>
+      {shots.map((s) => (
+        <figure class="shot fcard" data-lb={id} data-cap={s.b} data-sub={s.s}>
+          <Image src={s.img} alt={ALT(s.k)} widths={[300, 520, 1100]} sizes="(min-width:900px) 260px, 64vw" loading="lazy" style={`object-position:${s.pos}`} />
+          <span class="frame" aria-hidden="true"></span>
+          <span class="banner">{CATS[s.cat]}</span>
+          <figcaption class="cap"><b>{s.b}</b>{s.s}</figcaption>
+        </figure>
+      ))}
+    </div>
+    <div class="sec-foot rv"><a class="btn btn-glass" href={U.works}>معرض الأعمال الكامل</a></div>
+  </div>
+</section>
+<style>
+  .shot { width: 64%; max-width: 280px; aspect-ratio: 3 / 4.2; }
+  .shot .banner { font-size: var(--fs-xs); }
+  @media (min-width: 900px) { .shot { width: 262px; } }
+  .note { text-align: center; font-size: var(--fs-xs); color: var(--cream-3); margin-top: 8px; }
+</style>
