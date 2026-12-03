@@ -1,0 +1,3966 @@
+{
+  "generated_by": "scripts/media/build_photos.py",
+  "count": 81,
+  "photos": [
+    {
+      "key": "t047",
+      "file": "site/src/assets/photos/qahwaji-black-daglah-pouring-tea-reception-table-jeddah.jpg",
+      "original": "02-قهوجيين وصبابين/01-047-قهوجي-بالدقلة-السوداء-المطرزة-يصب-شاي-من-ابريق-قزاز-عند-طاولة-عصيرات-ومباخر.jpg",
+      "crop_box": [
+        0,
+        0,
+        1280,
+        854
+      ],
+      "focal": [
+        0.42,
+        0.4
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          0.0,
+          242.0
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 1280,
+      "height": 854,
+      "bytes": 308001,
+      "alt": "قهوجي بدقلة سوداء مطرزة وشماغ أبيض يصب الشاي من إبريق زجاجي عند طاولة ضيافة",
+      "title": "قهوجي بالدقلة يصب الشاي",
+      "cat": "qahwajiin",
+      "score": 4.0,
+      "hero": true,
+      "orient": "h",
+      "place": null,
+      "video": false,
+      "note": null,
+      "suggested_pages": [
+        "/services/qahwajiin",
+        "/",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t073",
+      "file": "site/src/assets/photos/sabbab-embroidered-vest-glass-tray-tea-cups-jeddah.jpg",
+      "original": "02-قهوجيين وصبابين/02-073-صباب-بالصديري-المطرز-يمسك-صينية-قزاز-فيها-بيالات-شاي-وصحون-مذهبة.jpg",
+      "crop_box": [
+        0,
+        0,
+        1280,
+        960
+      ],
+      "focal": [
+        0.5,
+        0.55
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          0.0,
+          245.0
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 1280,
+      "height": 960,
+      "bytes": 309519,
+      "alt": "صباب بثوب أبيض وصديري مطرز ذهبي يحمل صينية زجاجية مليئة ببيالات الشاي",
+      "title": "صباب بصينية الشاي",
+      "cat": "qahwajiin",
+      "score": 4.0,
+      "hero": false,
+      "orient": "h",
+      "place": null,
+      "video": false,
+      "note": null,
+      "suggested_pages": [
+        "/services/qahwajiin",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t150",
+      "file": "site/src/assets/photos/qahwajiin-black-daglah-golden-dallah-dates-tray-jeddah.jpg",
+      "original": "02-قهوجيين وصبابين/03-150-قهوجيين-بالدقلة-السوداء-المطرزة-والغترة-البيضاء-بدلة-ذهبية-وصينية-تمر-جنب-علم-السعودية.jpg",
+      "crop_box": [
+        0,
+        0,
+        720,
+        1280
+      ],
+      "focal": [
+        0.5,
+        0.38
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          1.0,
+          247.9
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 720,
+      "height": 1280,
+      "bytes": 202639,
+      "alt": "قهوجيان بدقلة سوداء مطرزة وغترة بيضاء يحملان دلة ذهبية وصينية تمر بجانب علم السعودية",
+      "title": "قهوجيان بالدلة والتمر",
+      "cat": "qahwajiin",
+      "score": 4.0,
+      "hero": false,
+      "orient": "v",
+      "place": null,
+      "video": false,
+      "note": null,
+      "suggested_pages": [
+        "/services/qahwajiin",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t167",
+      "file": "site/src/assets/photos/qahwaji-black-daglah-behind-coffee-tea-station-jeddah.jpg",
+      "original": "02-قهوجيين وصبابين/04-167-قهوجي-بالدقلة-السوداء-المطرزة-خلف-طاولة-قزاز-عليها-دلة-واباريق-شاي-وعصير.jpg",
+      "crop_box": [
+        0,
+        0,
+        1280,
+        854
+      ],
+      "focal": [
+        0.45,
+        0.42
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          0.0,
+          235.5
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 1280,
+      "height": 854,
+      "bytes": 288498,
+      "alt": "قهوجي بدقلة سوداء يقف خلف طاولة زجاجية عليها دلة ذهبية ومباخر وأباريق شاي وعصير",
+      "title": "ركن القهوة والشاي",
+      "cat": "qahwajiin",
+      "score": 4.0,
+      "hero": true,
+      "orient": "h",
+      "place": null,
+      "video": false,
+      "note": null,
+      "suggested_pages": [
+        "/services/qahwajiin",
+        "/",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t194",
+      "file": "site/src/assets/photos/qahwajiin-golden-zaboon-sadu-wall-jeddah.jpg",
+      "original": "02-قهوجيين وصبابين/05-194-قهوجيين-بالزبون-الذهبي-والحمالات-والعمامة-قدام-سدو-احمر.jpg",
+      "crop_box": [
+        0,
+        0,
+        720,
+        1280
+      ],
+      "focal": [
+        0.5,
+        0.35
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          0.0,
+          258.8
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 720,
+      "height": 1280,
+      "bytes": 440293,
+      "alt": "قهوجيان بزبون ذهبي منقوش وحمالات جلدية وغترة بيضاء أمام جدار سدو أحمر",
+      "title": "قهوجيان بالزبون الذهبي",
+      "cat": "qahwajiin",
+      "score": 4.0,
+      "hero": false,
+      "orient": "v",
+      "place": null,
+      "video": false,
+      "note": null,
+      "suggested_pages": [
+        "/services/qahwajiin",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t165",
+      "file": "site/src/assets/photos/qahwajiin-white-embroidered-uniform-juice-tea-station-jeddah.jpg",
+      "original": "02-قهوجيين وصبابين/06-165-ثلاث-قهوجيين-بالثوب-الابيض-المطرز-وكمامات-وقفازات-خلف-طاولة-عصيرات-وشاي.jpg",
+      "crop_box": [
+        0,
+        0,
+        1280,
+        720
+      ],
+      "focal": [
+        0.5,
+        0.45
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          0.0,
+          256.8
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 1280,
+      "height": 720,
+      "bytes": 264823,
+      "alt": "ثلاثة قهوجيين بزي أبيض مطرز وقفازات سوداء خلف طاولة أباريق شاي وعصير على سخانات",
+      "title": "طاقم بالزي الأبيض المطرز",
+      "cat": "qahwajiin",
+      "score": 3.8,
+      "hero": false,
+      "orient": "h",
+      "place": null,
+      "video": false,
+      "note": null,
+      "suggested_pages": [
+        "/services/qahwajiin",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t111",
+      "file": "site/src/assets/photos/hostess-silver-dress-cappuccino-tray-welcome-sign.jpg",
+      "original": "03-ضيافة نسائية وصبابات/01-111-مضيفة-بفستان-فضي-وقفاز-تقدم-صينية-كابتشينو-مع-بادج-كيف-الشيوخ.jpg",
+      "crop_box": [
+        0,
+        0,
+        1280,
+        1280
+      ],
+      "focal": [
+        0.5,
+        0.6
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          7.8,
+          254.8
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 1280,
+      "height": 1280,
+      "bytes": 565221,
+      "alt": "مضيفة بفستان فضي وقفازات تقدم صينية ذهبية عليها كاسات كابتشينو ولوحة حياكم الله",
+      "title": "تقديم الكابتشينو",
+      "cat": "qahwajiyat",
+      "score": 4.2,
+      "hero": false,
+      "orient": "s",
+      "place": null,
+      "video": false,
+      "note": "بادج ولوحة أكريليك مطبوعة فعلياً عليها اسم كيف الشيوخ — جزء من الضيافة لا علامة مائية",
+      "suggested_pages": [
+        "/services/qahwajiyat",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t112",
+      "file": "site/src/assets/photos/hostess-gloves-turkish-coffee-cappuccino-tray.jpg",
+      "original": "03-ضيافة نسائية وصبابات/02-112-مضيفة-بالقفاز-تقدم-صينية-قهوة-تركي-وكابتشينو-وحبوب-بن-بلوحة-حياكم-الله.jpg",
+      "crop_box": [
+        0,
+        0,
+        1280,
+        1280
+      ],
+      "focal": [
+        0.5,
+        0.6
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          4.9,
+          231.4
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 1280,
+      "height": 1280,
+      "bytes": 395503,
+      "alt": "يدان بقفازات تقدمان صينية ذهبية فيها فناجين قهوة تركية وكابتشينو وحبوب بن منثورة",
+      "title": "قهوة تركية وكابتشينو",
+      "cat": "qahwajiyat",
+      "score": 4.0,
+      "hero": false,
+      "orient": "s",
+      "place": null,
+      "video": false,
+      "note": "لوحة أكريليك مطبوعة فعلياً",
+      "suggested_pages": [
+        "/services/qahwajiyat",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t196",
+      "file": "site/src/assets/photos/sabbabah-golden-dallah-cup-stand-ladies-hall.jpg",
+      "original": "03-ضيافة نسائية وصبابات/03-196-صبابة-بفستان-زيتي-لامع-تمسك-دلة-ذهبية-وستاند-فناجين-دائري.jpg",
+      "crop_box": [
+        0,
+        0,
+        1280,
+        1280
+      ],
+      "focal": [
+        0.5,
+        0.5
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          4.9,
+          233.4
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 1280,
+      "height": 1280,
+      "bytes": 433399,
+      "alt": "صبابة بفستان زيتي لامع تحمل دلة ذهبية وستاند فناجين دائري في قاعة نسائية",
+      "title": "صبابة بالدلة الذهبية",
+      "cat": "qahwajiyat",
+      "score": 4.0,
+      "hero": false,
+      "orient": "s",
+      "place": null,
+      "video": false,
+      "note": null,
+      "suggested_pages": [
+        "/services/qahwajiyat",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t113",
+      "file": "site/src/assets/photos/hostess-golden-tray-red-tea-lemon-tea-glasses.jpg",
+      "original": "03-ضيافة نسائية وصبابات/06-113-مضيفة-بفستان-فضي-تقدم-صينية-شاي-احمر-وشاي-ليمون-ببيالات-مذهبة.jpg",
+      "crop_box": [
+        0,
+        0,
+        1280,
+        1280
+      ],
+      "focal": [
+        0.5,
+        0.5
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          1.0,
+          214.0
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 1280,
+      "height": 1280,
+      "bytes": 553603,
+      "alt": "مضيفة بقفازات تقدم صينية ذهبية فيها بيالات مذهبة من الشاي الأحمر وشاي الليمون",
+      "title": "صينية الشاي والليمون",
+      "cat": "qahwajiyat",
+      "score": 3.8,
+      "hero": false,
+      "orient": "s",
+      "place": null,
+      "video": false,
+      "note": null,
+      "suggested_pages": [
+        "/services/qahwajiyat",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t201",
+      "file": "site/src/assets/photos/sabbabah-pouring-coffee-hostess-chocolate-tray.jpg",
+      "original": "03-ضيافة نسائية وصبابات/04-201-صبابة-تصب-قهوة-من-دلة-ذهبية-ومضيفة-بصينية-شوكولاته-مغلفة.jpg",
+      "crop_box": [
+        0,
+        0,
+        960,
+        1280
+      ],
+      "focal": [
+        0.45,
+        0.45
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          3.0,
+          248.0
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 960,
+      "height": 1280,
+      "bytes": 362829,
+      "alt": "صبابة تصب القهوة من دلة ذهبية في ستاند فناجين ومضيفة تحمل صينية شوكولاته مغلفة",
+      "title": "صب القهوة مع الشوكولاته",
+      "cat": "qahwajiyat",
+      "score": 4.0,
+      "hero": false,
+      "orient": "v",
+      "place": null,
+      "video": false,
+      "note": null,
+      "suggested_pages": [
+        "/services/qahwajiyat",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t199",
+      "file": "site/src/assets/photos/three-hostesses-white-uniform-tea-trays-sweets.jpg",
+      "original": "03-ضيافة نسائية وصبابات/05-199-ثلاث-مضيفات-بلبس-ابيض-منقوش-وشال-اسود-يقدمن-صواني-شاي-وحلا.jpg",
+      "crop_box": [
+        0,
+        0,
+        1280,
+        960
+      ],
+      "focal": [
+        0.5,
+        0.5
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          4.9,
+          253.7
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 1280,
+      "height": 960,
+      "bytes": 373195,
+      "alt": "ثلاث مضيفات بلبس أبيض منقوش وشال أسود يقدمن صواني شاي وليمون وصينية حلا",
+      "title": "ثلاث مضيفات بصواني الشاي",
+      "cat": "qahwajiyat",
+      "score": 3.8,
+      "hero": false,
+      "orient": "h",
+      "place": null,
+      "video": false,
+      "note": null,
+      "suggested_pages": [
+        "/services/qahwajiyat",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t137",
+      "file": "site/src/assets/photos/hostess-beige-dress-silver-star-chocolate-stand.jpg",
+      "original": "03-ضيافة نسائية وصبابات/07-137-مضيفة-بفستان-بيج-تمسك-ستاند-فضي-فيه-شوكولاته-مغلفة.jpg",
+      "crop_box": [
+        0,
+        0,
+        1280,
+        960
+      ],
+      "focal": [
+        0.42,
+        0.45
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          15.7,
+          243.6
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 1280,
+      "height": 960,
+      "bytes": 290517,
+      "alt": "مضيفة بفستان بيج تحمل ستانداً فضياً على شكل نجمة فيه شوكولاته مغلفة",
+      "title": "ستاند الشوكولاته",
+      "cat": "qahwajiyat",
+      "score": 3.5,
+      "hero": false,
+      "orient": "h",
+      "place": null,
+      "video": false,
+      "note": null,
+      "suggested_pages": [
+        "/services/qahwajiyat",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t146",
+      "file": "site/src/assets/photos/ladies-hospitality-team-palace-majlis-jeddah.jpg",
+      "original": "03-ضيافة نسائية وصبابات/08-146-صبابات-بالعباية-البيضاء-والطرحة-ومضيفات-بفساتين-زيتي-في-مجلس-فخم.jpg",
+      "crop_box": [
+        0,
+        0,
+        1280,
+        658
+      ],
+      "focal": [
+        0.5,
+        0.55
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          1.0,
+          214.2
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 1280,
+      "height": 658,
+      "bytes": 307089,
+      "alt": "صبابات بعباءات بيضاء ومضيفات بفساتين زيتية يحملن الدلال والمباخر في مجلس قصر فخم",
+      "title": "طاقم الضيافة النسائية في مجلس",
+      "cat": "qahwajiyat",
+      "score": 3.5,
+      "hero": false,
+      "orient": "h",
+      "place": null,
+      "video": false,
+      "note": null,
+      "suggested_pages": [
+        "/services/qahwajiyat",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t136",
+      "file": "site/src/assets/photos/qahwajiin-paisley-zaboon-savola-office-reception-jeddah.jpg",
+      "original": "08-فعاليات رسمية وشركات ومعارض/05-136-قهوجيين-بالزبون-البني-والشماغ-الاحمر-يقدمون-قهوة-وتمر-في-مكتب-صافولا.jpg",
+      "crop_box": [
+        0,
+        0,
+        960,
+        1280
+      ],
+      "focal": [
+        0.5,
+        0.42
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          0.0,
+          257.8
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 960,
+      "height": 1280,
+      "bytes": 356247,
+      "alt": "قهوجيان بزبون بني منقوش وشماغ أحمر يحملان دلة وصينية تمر في استقبال صافولا للأغذية",
+      "title": "ضيافة في مقر صافولا",
+      "cat": "rasmi",
+      "score": 4.0,
+      "hero": false,
+      "orient": "v",
+      "place": "مقر صافولا للأغذية",
+      "video": false,
+      "note": null,
+      "suggested_pages": [
+        "/services/taqm-rasmi",
+        "/#partners",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t162",
+      "file": "site/src/assets/photos/qahwaji-red-zaboon-serving-coffee-casablanca-reception-jeddah.jpg",
+      "original": "08-فعاليات رسمية وشركات ومعارض/06-162-قهوجي-بالزبون-الاحمر-يقدم-قهوة-لموظف-في-استقبال-شركة-الدار-البيضاء.jpg",
+      "crop_box": [
+        0,
+        0,
+        960,
+        1280
+      ],
+      "focal": [
+        0.5,
+        0.45
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.023,
+          1.007,
+          0.966
+        ],
+        "levels": [
+          2.0,
+          256.9
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 960,
+      "height": 1280,
+      "bytes": 257894,
+      "alt": "قهوجي بزبون أحمر منقوش يقدم فنجال قهوة لموظف في استقبال شركة الدار البيضاء",
+      "title": "ضيافة في الدار البيضاء",
+      "cat": "rasmi",
+      "score": 4.0,
+      "hero": false,
+      "orient": "v",
+      "place": "شركة الدار البيضاء للخدمات الفندقية",
+      "video": false,
+      "note": null,
+      "suggested_pages": [
+        "/services/taqm-rasmi",
+        "/#partners",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t173",
+      "file": "site/src/assets/photos/qahwajiin-black-daglah-effat-university-jeddah.jpg",
+      "original": "08-فعاليات رسمية وشركات ومعارض/07-173-قهوجيين-بالدقلة-السوداء-قدام-بوابة-جامعة-عفت.jpg",
+      "crop_box": [
+        0,
+        0,
+        720,
+        1280
+      ],
+      "focal": [
+        0.5,
+        0.4
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          0.0,
+          243.6
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 720,
+      "height": 1280,
+      "bytes": 186557,
+      "alt": "قهوجيان بدقلة سوداء مطرزة يحملان صينية تمر ودلة ذهبية أمام خلفية جامعة عفت",
+      "title": "طاقمنا في جامعة عفت",
+      "cat": "rasmi",
+      "score": 4.0,
+      "hero": false,
+      "orient": "v",
+      "place": "جامعة عفت",
+      "video": false,
+      "note": null,
+      "suggested_pages": [
+        "/services/taqm-rasmi",
+        "/#partners",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t179",
+      "file": "site/src/assets/photos/qahwaji-red-zaboon-dallah-hajj-expo-innovation-hall-jeddah.jpg",
+      "original": "08-فعاليات رسمية وشركات ومعارض/10-179-قهوجي-بالزبون-الاحمر-يمسك-دلة-في-قاعة-المشاريع-والمبادرات-المبتكرة-بمعرض-الحج-جنب-روبوت-MBN.jpg",
+      "crop_box": [
+        0,
+        0,
+        720,
+        1280
+      ],
+      "focal": [
+        0.5,
+        0.42
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          0.0,
+          239.0
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 720,
+      "height": 1280,
+      "bytes": 159192,
+      "alt": "قهوجي بزبون أحمر منقوش يحمل دلة فضية في قاعة المشاريع والمبادرات المبتكرة بجانب روبوت",
+      "title": "في مؤتمر ومعرض الحج",
+      "cat": "rasmi",
+      "score": 3.8,
+      "hero": false,
+      "orient": "v",
+      "place": "مؤتمر ومعرض الحج",
+      "video": false,
+      "note": null,
+      "suggested_pages": [
+        "/services/taqm-rasmi",
+        "/#partners",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t180",
+      "file": "site/src/assets/photos/qahwaji-red-zaboon-rehlat-wa-manafe-booth-hajj-expo-jeddah.jpg",
+      "original": "08-فعاليات رسمية وشركات ومعارض/11-180-قهوجي-بالزبون-الاحمر-يمسك-دلة-في-جناح-شركة-رحلات-ومنافع.jpg",
+      "crop_box": [
+        0,
+        0,
+        720,
+        1280
+      ],
+      "focal": [
+        0.5,
+        0.42
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          6.0,
+          206.0
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 720,
+      "height": 1280,
+      "bytes": 127571,
+      "alt": "قهوجي بزبون أحمر منقوش يحمل ترمس قهوة ذهبي أمام جناح شركة رحلات ومنافع للسياحة",
+      "title": "جناح رحلات ومنافع",
+      "cat": "rasmi",
+      "score": 3.8,
+      "hero": false,
+      "orient": "v",
+      "place": "مؤتمر ومعرض الحج",
+      "video": false,
+      "note": null,
+      "suggested_pages": [
+        "/services/taqm-rasmi",
+        "/#partners",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t181",
+      "file": "site/src/assets/photos/qahwaji-red-zaboon-saudia-hajj-umrah-booth-jeddah.jpg",
+      "original": "08-فعاليات رسمية وشركات ومعارض/12-181-قهوجي-بالزبون-الاحمر-في-جناح-السعودية-للحج-والعمرة.jpg",
+      "crop_box": [
+        0,
+        0,
+        720,
+        1280
+      ],
+      "focal": [
+        0.5,
+        0.42
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          8.0,
+          256.8
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 720,
+      "height": 1280,
+      "bytes": 145329,
+      "alt": "قهوجي بزبون أحمر منقوش وبطاقة معرض يحمل دلة أمام طاولة جناح السعودية للحج والعمرة",
+      "title": "جناح السعودية للحج والعمرة",
+      "cat": "rasmi",
+      "score": 3.8,
+      "hero": false,
+      "orient": "v",
+      "place": "مؤتمر ومعرض الحج",
+      "video": false,
+      "note": null,
+      "suggested_pages": [
+        "/services/taqm-rasmi",
+        "/#partners",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t011",
+      "file": "site/src/assets/photos/conference-hall-crystal-chandeliers-white-armchairs-rows-jeddah.jpg",
+      "original": "08-فعاليات رسمية وشركات ومعارض/03-011-قاعة-مؤتمر-كبيرة-ثريات-كريستال-وصفوف-كنب-ابيض.jpg",
+      "crop_box": [
+        0,
+        0,
+        960,
+        1280
+      ],
+      "focal": [
+        0.5,
+        0.45
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.059,
+          1.016,
+          0.934
+        ],
+        "levels": [
+          0.0,
+          244.0
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 960,
+      "height": 1280,
+      "bytes": 420628,
+      "alt": "قاعة مؤتمر فندقية بثريات كريستال وإضاءة زرقاء وصفوف طويلة من الكنب الأبيض المرتب",
+      "title": "قاعة مؤتمر بمئات المقاعد",
+      "cat": "rasmi",
+      "score": 4.0,
+      "hero": false,
+      "orient": "v",
+      "place": null,
+      "video": false,
+      "note": null,
+      "suggested_pages": [
+        "/services/taqm-rasmi",
+        "/#partners",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t009",
+      "file": "site/src/assets/photos/conference-white-sofa-row-glass-tables-water-flowers-jeddah.jpg",
+      "original": "08-فعاليات رسمية وشركات ومعارض/02-009-صف-كنب-ابيض-وطاولات-قزاز-عليها-مويه-وورد-بقاعة-مؤتمرات.jpg",
+      "crop_box": [
+        0,
+        0,
+        720,
+        1280
+      ],
+      "focal": [
+        0.5,
+        0.5
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          10.0,
+          247.9
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 720,
+      "height": 1280,
+      "bytes": 321826,
+      "alt": "صف كنب أبيض جلدي أمامه طاولات زجاجية عليها مياه وورد أبيض في قاعة مؤتمرات",
+      "title": "صف كبار الضيوف",
+      "cat": "rasmi",
+      "score": 4.0,
+      "hero": false,
+      "orient": "v",
+      "place": null,
+      "video": false,
+      "note": null,
+      "suggested_pages": [
+        "/services/taqm-rasmi",
+        "/#partners",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t088",
+      "file": "site/src/assets/photos/outdoor-event-courtyard-red-gold-chairs-carpets-towers-jeddah.jpg",
+      "original": "08-فعاليات رسمية وشركات ومعارض/01-088-ساحة-خارجية-كراسي-حمراء-وذهبية-وسجاد-وابراج-جدة-بالخلفية.jpg",
+      "crop_box": [
+        0,
+        0,
+        1280,
+        826
+      ],
+      "focal": [
+        0.45,
+        0.55
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          3.0,
+          257.8
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 1280,
+      "height": 826,
+      "bytes": 337176,
+      "alt": "ساحة خارجية مفروشة بسجاد أحمر وصفوف كراسي حمراء وذهبية وأبراج جدة في الخلفية",
+      "title": "ساحة خارجية وأبراج جدة",
+      "cat": "makatib",
+      "score": 4.2,
+      "hero": true,
+      "orient": "h",
+      "place": "جدة",
+      "video": false,
+      "note": null,
+      "suggested_pages": [
+        "/services/makatib-mukhayamat",
+        "/",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t087",
+      "file": "site/src/assets/photos/outdoor-reception-setup-red-chairs-carpets-string-lights-jeddah.jpg",
+      "original": "08-فعاليات رسمية وشركات ومعارض/09-087-تجهيز-ساحة-خارجية-كراسي-حمراء-وذهبية-وسجاد-واضاءة-معلقة.jpg",
+      "crop_box": [
+        0,
+        0,
+        1280,
+        865
+      ],
+      "focal": [
+        0.5,
+        0.55
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          6.9,
+          255.8
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 1280,
+      "height": 865,
+      "bytes": 352321,
+      "alt": "تجهيز ساحة خارجية بسجاد أحمر وكراسي حمراء وذهبية وحاجز سدو وإضاءة معلقة",
+      "title": "تجهيز ساحة استقبال",
+      "cat": "makatib",
+      "score": 4.0,
+      "hero": true,
+      "orient": "h",
+      "place": "جدة",
+      "video": false,
+      "note": null,
+      "suggested_pages": [
+        "/services/makatib-mukhayamat",
+        "/",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t086",
+      "file": "site/src/assets/photos/royal-gold-grey-armchairs-red-carpet-outdoor-jeddah.jpg",
+      "original": "08-فعاليات رسمية وشركات ومعارض/04-086-كراسي-ملكية-ذهبية-رمادية-على-سجاد-احمر-في-ساحة-خارجية.jpg",
+      "crop_box": [
+        0,
+        661,
+        953,
+        1271
+      ],
+      "focal": [
+        0.4,
+        0.5
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "trim_bars": [
+          0,
+          9,
+          953,
+          1280
+        ],
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          9.8,
+          236.5
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 953,
+      "height": 610,
+      "bytes": 234142,
+      "alt": "صف طويل من الكراسي الملكية بإطار ذهبي وتنجيد رمادي على سجاد أحمر مزخرف",
+      "title": "كراسي ملكية في ساحة",
+      "cat": "makatib",
+      "score": 4.0,
+      "hero": false,
+      "orient": "h",
+      "place": "جدة",
+      "video": false,
+      "note": "قُص الجزء العلوي لإخراج سيارة مموهة",
+      "suggested_pages": [
+        "/services/makatib-mukhayamat",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t007",
+      "file": "site/src/assets/photos/office-boardroom-long-table-black-mesh-chairs-setup-jeddah.jpg",
+      "original": "08-فعاليات رسمية وشركات ومعارض/13-007-تجهيز-قاعة-اجتماعات-طاولة-طويلة-وكراسي-مكتب-سوداء.jpg",
+      "crop_box": [
+        0,
+        0,
+        960,
+        1280
+      ],
+      "focal": [
+        0.5,
+        0.5
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          13.2,
+          255.0
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 960,
+      "height": 1280,
+      "bytes": 210531,
+      "alt": "قاعة اجتماعات بطاولة خشبية طويلة جداً وكراسي مكتب سوداء أثناء الترتيب",
+      "title": "تجهيز قاعة اجتماعات",
+      "cat": "makatib",
+      "score": 3.2,
+      "hero": false,
+      "orient": "v",
+      "place": null,
+      "video": false,
+      "note": null,
+      "suggested_pages": [
+        "/services/makatib-mukhayamat",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t012",
+      "file": "site/src/assets/photos/vip-white-leather-armchairs-geometric-glass-tables-jeddah.jpg",
+      "original": "08-فعاليات رسمية وشركات ومعارض/14-012-كراسي-جلد-ابيض-لكبار-الضيوف-وطاولات-قزاز-وعلم-صغير.jpg",
+      "crop_box": [
+        0,
+        0,
+        768,
+        1024
+      ],
+      "focal": [
+        0.5,
+        0.5
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          9.8,
+          251.7
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 768,
+      "height": 1024,
+      "bytes": 164106,
+      "alt": "كراسي جلد أبيض لكبار الضيوف بينها طاولات زجاجية بإطار هندسي وورد أبيض صغير",
+      "title": "جلسات كبار الضيوف",
+      "cat": "makatib",
+      "score": 3.2,
+      "hero": false,
+      "orient": "v",
+      "place": null,
+      "video": false,
+      "note": null,
+      "suggested_pages": [
+        "/services/makatib-mukhayamat",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t014",
+      "file": "site/src/assets/photos/kosha-white-arches-purple-flowers-velvet-sofas-wedding-hall.jpg",
+      "original": "07-كوش وتنسيق قاعات الأفراح/01-014-كوشة-اقواس-بيضاء-وورد-بنفسجي-وجلسات-كنب-بقاعة-فرح.jpg",
+      "crop_box": [
+        0,
+        0,
+        1280,
+        960
+      ],
+      "focal": [
+        0.5,
+        0.5
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          0.0,
+          255.0
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 1280,
+      "height": 960,
+      "bytes": 381513,
+      "alt": "كوشة بأقواس بيضاء وورد بنفسجي وجلسات كنب بيج مخملية تحت ثريا كريستال",
+      "title": "كوشة الأقواس البيضاء",
+      "cat": "kosha",
+      "score": 4.0,
+      "hero": true,
+      "orient": "h",
+      "place": null,
+      "video": false,
+      "note": null,
+      "suggested_pages": [
+        "/services/kosha-qaat",
+        "/",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t013",
+      "file": "site/src/assets/photos/wedding-hall-crystal-chandelier-black-runway-white-sofas.jpg",
+      "original": "07-كوش وتنسيق قاعات الأفراح/02-013-قاعة-فرح-ثريا-كريستال-معلقة-وممر-اسود-لامع-وكنب-ابيض.jpg",
+      "crop_box": [
+        0,
+        0,
+        960,
+        1280
+      ],
+      "focal": [
+        0.5,
+        0.55
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          0.0,
+          255.0
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 960,
+      "height": 1280,
+      "bytes": 452939,
+      "alt": "قاعة أفراح زجاجية بثريا كريستال متدلية وممر أسود لامع وجلسات كنب أبيض على الجانبين",
+      "title": "ممر أسود وثريا كريستال",
+      "cat": "kosha",
+      "score": 4.0,
+      "hero": false,
+      "orient": "v",
+      "place": null,
+      "video": false,
+      "note": null,
+      "suggested_pages": [
+        "/services/kosha-qaat",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t015",
+      "file": "site/src/assets/photos/glass-wedding-hall-crystal-chandelier-runway-setup.jpg",
+      "original": "07-كوش وتنسيق قاعات الأفراح/03-015-قاعة-فرح-زجاجية-ممر-اسود-وثريا-كريستال-والطاقم-يجهز.jpg",
+      "crop_box": [
+        0,
+        0,
+        1280,
+        960
+      ],
+      "focal": [
+        0.5,
+        0.55
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.021,
+          0.995,
+          0.979
+        ],
+        "levels": [
+          0.0,
+          253.8
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 1280,
+      "height": 960,
+      "bytes": 446159,
+      "alt": "قاعة أفراح زجاجية بثريا كريستال ضخمة وممر أسود لامع وجلسات بيضاء مع ضوء النهار",
+      "title": "قاعة زجاجية أثناء التجهيز",
+      "cat": "kosha",
+      "score": 4.0,
+      "hero": true,
+      "orient": "h",
+      "place": null,
+      "video": false,
+      "note": null,
+      "suggested_pages": [
+        "/services/kosha-qaat",
+        "/",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t028",
+      "file": "site/src/assets/photos/wedding-hall-burgundy-draped-ceiling-crystal-red-roses.jpg",
+      "original": "07-كوش وتنسيق قاعات الأفراح/04-028-قاعة-فرح-قماش-عنابي-مكشكش-وكريستال-معلق-وطاولات-ورد-احمر.jpg",
+      "crop_box": [
+        0,
+        0,
+        720,
+        1280
+      ],
+      "focal": [
+        0.5,
+        0.5
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          0.0,
+          253.7
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 720,
+      "height": 1280,
+      "bytes": 302518,
+      "alt": "قاعة فرح بسقف قماش عنابي متدلٍ وخيوط كريستال وطاولات بيضاء عليها ورد أحمر",
+      "title": "سقف عنابي وورد أحمر",
+      "cat": "kosha",
+      "score": 4.0,
+      "hero": false,
+      "orient": "v",
+      "place": null,
+      "video": false,
+      "note": null,
+      "suggested_pages": [
+        "/services/kosha-qaat",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t023",
+      "file": "site/src/assets/photos/wedding-hall-pink-beige-theme-hanging-flowers-glowing-tables.jpg",
+      "original": "07-كوش وتنسيق قاعات الأفراح/05-023-قاعة-فرح-وردي-وبيج-ورد-وردي-على-طاولات-مضيئة-وثريا-ورد-معلق.jpg",
+      "crop_box": [
+        0,
+        0,
+        1280,
+        960
+      ],
+      "focal": [
+        0.5,
+        0.55
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          11.2,
+          251.7
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 1280,
+      "height": 960,
+      "bytes": 319949,
+      "alt": "قاعة أفراح بثيم وردي وبيج وطاولات مضيئة عليها ورد وردي وسقف معلق بالورد والكريستال",
+      "title": "قاعة بالوردي والبيج",
+      "cat": "kosha",
+      "score": 4.0,
+      "hero": false,
+      "orient": "h",
+      "place": null,
+      "video": false,
+      "note": null,
+      "suggested_pages": [
+        "/services/kosha-qaat",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t022",
+      "file": "site/src/assets/photos/ladies-hall-white-curved-sofas-pink-green-cushions.jpg",
+      "original": "07-كوش وتنسيق قاعات الأفراح/06-022-قاعة-نسائية-كنب-ابيض-مخدات-وردي-وتركوازي-وستاير-رمادية.jpg",
+      "crop_box": [
+        0,
+        0,
+        960,
+        1280
+      ],
+      "focal": [
+        0.5,
+        0.55
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.01,
+          0.97
+        ],
+        "levels": [
+          1.0,
+          245.4
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 960,
+      "height": 1280,
+      "bytes": 286108,
+      "alt": "صفوف كنب أبيض منحني بمخدات وردية وخضراء وطاولات زجاجية وستائر رمادية في قاعة نسائية",
+      "title": "جلسات بيضاء منحنية",
+      "cat": "kosha",
+      "score": 3.8,
+      "hero": false,
+      "orient": "v",
+      "place": null,
+      "video": false,
+      "note": null,
+      "suggested_pages": [
+        "/services/kosha-qaat",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t031",
+      "file": "site/src/assets/photos/wedding-hall-black-columns-white-draping-chandeliers-arch-entrance.jpg",
+      "original": "07-كوش وتنسيق قاعات الأفراح/09-031-قاعة-فرح-اعمدة-سوداء-وقماش-ابيض-مكشكش-وثريات-ومدخل-درج.jpg",
+      "crop_box": [
+        0,
+        0,
+        1280,
+        960
+      ],
+      "focal": [
+        0.5,
+        0.45
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          5.1,
+          250.7
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 1280,
+      "height": 960,
+      "bytes": 253759,
+      "alt": "قاعة فرح بأعمدة سوداء وقماش أبيض مكشكش بين الثريات الذهبية ومدخل قوس بدرج",
+      "title": "أعمدة سوداء وقماش أبيض",
+      "cat": "kosha",
+      "score": 3.2,
+      "hero": false,
+      "orient": "h",
+      "place": null,
+      "video": false,
+      "note": null,
+      "suggested_pages": [
+        "/services/kosha-qaat",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t051",
+      "file": "site/src/assets/photos/heritage-hospitality-corner-red-sadu-palm-baskets-palace.jpg",
+      "original": "06-الركن الشعبي وبيوت الشعر/01-051-ركن-ضيافة-شعبي-كامل-سدو-احمر-واطباق-خوص-لقطة-بعيدة.jpg",
+      "crop_box": [
+        0,
+        0,
+        1280,
+        854
+      ],
+      "focal": [
+        0.5,
+        0.5
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          0.0,
+          252.7
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 1280,
+      "height": 854,
+      "bytes": 482672,
+      "alt": "ركن ضيافة شعبي كامل بجدار سدو أحمر وأطباق خوص وطاولة طويلة عليها عدة الضيافة",
+      "title": "ركن الضيافة الشعبي",
+      "cat": "shaabi",
+      "score": 4.2,
+      "hero": true,
+      "orient": "h",
+      "place": null,
+      "video": false,
+      "note": null,
+      "suggested_pages": [
+        "/services/rukn-shaabi",
+        "/",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t048",
+      "file": "site/src/assets/photos/heritage-buffet-table-sadu-golden-horses-lanterns.jpg",
+      "original": "06-الركن الشعبي وبيوت الشعر/04-048-طاولة-ضيافة-شعبية-طويلة-سدو-وخيل-ذهبي-وسخانات-واطباق-خوص.jpg",
+      "crop_box": [
+        0,
+        0,
+        1280,
+        854
+      ],
+      "focal": [
+        0.5,
+        0.5
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          0.0,
+          245.6
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 1280,
+      "height": 854,
+      "bytes": 536000,
+      "alt": "طاولة طويلة بمفرش سدو أحمر عليها خيول ذهبية وفوانيس وسخانات وحلويات شعبية",
+      "title": "طاولة ضيافة شعبية",
+      "cat": "shaabi",
+      "score": 4.0,
+      "hero": true,
+      "orient": "h",
+      "place": null,
+      "video": false,
+      "note": null,
+      "suggested_pages": [
+        "/services/rukn-shaabi",
+        "/",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t020",
+      "file": "site/src/assets/photos/bedouin-tent-red-majlis-brass-dallahs-lantern.jpg",
+      "original": "06-الركن الشعبي وبيوت الشعر/03-020-جلسة-شعبية-حمراء-وفانوس-ودلال-نحاس-تحت-بيت-شعر.jpg",
+      "crop_box": [
+        0,
+        0,
+        1280,
+        960
+      ],
+      "focal": [
+        0.5,
+        0.55
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          0.0,
+          258.8
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 1280,
+      "height": 960,
+      "bytes": 407631,
+      "alt": "جلسة شعبية حمراء تحت بيت شعر مخطط مع فانوس كبير ودلال ومباخر نحاسية",
+      "title": "جلسة تحت بيت الشعر",
+      "cat": "shaabi",
+      "score": 4.0,
+      "hero": false,
+      "orient": "h",
+      "place": null,
+      "video": false,
+      "note": null,
+      "suggested_pages": [
+        "/services/rukn-shaabi",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t017",
+      "file": "site/src/assets/photos/heritage-majlis-corner-office-sadu-wall-brass-dallah-jeddah.jpg",
+      "original": "06-الركن الشعبي وبيوت الشعر/02-017-ركن-شعبي-داخل-مكتب-سدو-ودلة-ومجمرة-وفروة-بشعار-قهوة-كيف-الشيوخ.jpg",
+      "crop_box": [
+        0,
+        128,
+        958,
+        1280
+      ],
+      "focal": [
+        0.5,
+        0.55
+      ],
+      "watermark": "removed",
+      "adjustments": {
+        "watermark_rect": [
+          0.37,
+          0.415,
+          0.595,
+          0.487
+        ],
+        "watermark_pixels": 12420,
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          0.0,
+          254.8
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 958,
+      "height": 1152,
+      "bytes": 447395,
+      "alt": "ركن شعبي داخل مكتب بخلفية سدو أبيض وأسود وجلسة أرضية وفروة ودلة نحاسية",
+      "title": "ركن شعبي داخل مكتب",
+      "cat": "shaabi",
+      "score": 4.0,
+      "hero": false,
+      "orient": "v",
+      "place": null,
+      "video": false,
+      "note": "الكتابة فوق سدو مخطط أفقياً — أزيلت باستيفاء أفقي لكل صف، فحصت بالعين نظيفة",
+      "suggested_pages": [
+        "/services/rukn-shaabi",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t108",
+      "file": "site/src/assets/photos/black-bedouin-tent-mall-red-floor-majlis-jeddah.jpg",
+      "original": "06-الركن الشعبي وبيوت الشعر/08-108-بيت-شعر-اسود-داخل-مول-جلسة-حمراء-وسجاد-بشعار-كيف-الشيوخ.jpg",
+      "crop_box": [
+        0,
+        0,
+        1280,
+        787
+      ],
+      "focal": [
+        0.5,
+        0.5
+      ],
+      "watermark": "removed",
+      "adjustments": {
+        "watermark_rect": [
+          0.25,
+          0.29,
+          0.44,
+          0.4
+        ],
+        "watermark_pixels": 13737,
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          1.0,
+          258.8
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 1280,
+      "height": 787,
+      "bytes": 206313,
+      "alt": "بيت شعر أسود مخطط داخل مبنى تجاري بجلسة أرضية حمراء ومخدات برتقالية وسجاد",
+      "title": "بيت شعر داخل مول",
+      "cat": "shaabi",
+      "score": 3.5,
+      "hero": false,
+      "orient": "h",
+      "place": null,
+      "video": false,
+      "note": "الكتابة فوق قماش بيت الشعر المخطط — أزيلت باستيفاء أفقي، فحصت بالعين نظيفة",
+      "suggested_pages": [
+        "/services/rukn-shaabi",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t109",
+      "file": "site/src/assets/photos/large-heritage-tent-red-carpets-wooden-markaz-palm-mat.jpg",
+      "original": "06-الركن الشعبي وبيوت الشعر/05-109-خيمة-تراثية-كبيرة-سجاد-احمر-ومراكيز-وسفرة-خوص-بشعار-كيف-الشيوخ.jpg",
+      "crop_box": [
+        0,
+        0,
+        1280,
+        960
+      ],
+      "focal": [
+        0.5,
+        0.45
+      ],
+      "watermark": "kept",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          0.0,
+          258.8
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 1280,
+      "height": 960,
+      "bytes": 580415,
+      "alt": "خيمة تراثية كبيرة مفروشة بسجاد أحمر مزخرف ومراكيز خشبية وجلسات سدو وسفرة خوص",
+      "title": "خيمة تراثية كبيرة",
+      "cat": "shaabi",
+      "score": 4.0,
+      "hero": false,
+      "orient": "h",
+      "place": null,
+      "video": false,
+      "note": "الكتابة فوق السجاد المزخرف — الإزالة تشوه النقش فبقيت (اسم العميل ورقمه)",
+      "suggested_pages": [
+        "/services/rukn-shaabi",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t110",
+      "file": "site/src/assets/photos/heritage-corner-red-sadu-sheepskin-dallahs-event.jpg",
+      "original": "06-الركن الشعبي وبيوت الشعر/06-110-ركن-تراثي-سدو-احمر-وفروة-ودلال-في-فعالية-جهة-بشعار-كيف-الشيوخ.jpg",
+      "crop_box": [
+        0,
+        0,
+        975,
+        1280
+      ],
+      "focal": [
+        0.45,
+        0.5
+      ],
+      "watermark": "kept",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          0.0,
+          254.8
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 975,
+      "height": 1280,
+      "bytes": 354629,
+      "alt": "ركن تراثي بجدار سدو أحمر وفروة وسلال خوص وفانوس ورف دلال نحاسية في فعالية",
+      "title": "ركن تراثي في فعالية",
+      "cat": "shaabi",
+      "score": 4.0,
+      "hero": false,
+      "orient": "v",
+      "place": null,
+      "video": false,
+      "note": "الكتابة فوق سجاد مزخرف — بقيت",
+      "suggested_pages": [
+        "/services/rukn-shaabi",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t046",
+      "file": "site/src/assets/photos/heritage-coffee-corner-sadu-lanterns-golden-chafing-dishes.jpg",
+      "original": "06-الركن الشعبي وبيوت الشعر/07-046-ركن-ضيافة-شعبي-سدو-احمر-وفوانيس-وسخانات-وحلويات-بقاعة.jpg",
+      "crop_box": [
+        0,
+        0,
+        1280,
+        854
+      ],
+      "focal": [
+        0.5,
+        0.5
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          0.0,
+          245.6
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 1280,
+      "height": 854,
+      "bytes": 394330,
+      "alt": "ركن ضيافة شعبي بخلفية سدو وأطباق خوص وفوانيس ذهبية ودلة كبيرة وحلويات شعبية",
+      "title": "ركن القهوة الشعبي",
+      "cat": "shaabi",
+      "score": 3.5,
+      "hero": false,
+      "orient": "h",
+      "place": null,
+      "video": false,
+      "note": null,
+      "suggested_pages": [
+        "/services/rukn-shaabi",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t049",
+      "file": "site/src/assets/photos/saudi-wheat-bread-black-seed-ghee-palm-dates.jpg",
+      "original": "05-بوفيهات وتقديمات وتمور وحلا/01-049-تقديمة-شعبية-خبز-بر-بالحبة-السوداء-ونخلة-ولوز-وسخانات.jpg",
+      "crop_box": [
+        0,
+        0,
+        1280,
+        854
+      ],
+      "focal": [
+        0.5,
+        0.5
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          0.0,
+          246.6
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 1280,
+      "height": 854,
+      "bytes": 396362,
+      "alt": "قرص خبز بر بالحبة السوداء مقطع حول صحن سمن مع لوز ونخلة تمر صغيرة",
+      "title": "قرص البر والسمن",
+      "cat": "shaabi",
+      "score": 4.0,
+      "hero": false,
+      "orient": "h",
+      "place": null,
+      "video": false,
+      "note": null,
+      "suggested_pages": [
+        "/services/rukn-shaabi",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t050",
+      "file": "site/src/assets/photos/saudi-qursan-bread-squares-local-ghee-palm-tray.jpg",
+      "original": "05-بوفيهات وتقديمات وتمور وحلا/07-050-قرص-خبز-بر-بالحبة-السوداء-مقطع-حول-صحن-سمن.jpg",
+      "crop_box": [
+        0,
+        0,
+        1280,
+        854
+      ],
+      "focal": [
+        0.5,
+        0.5
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          0.0,
+          234.2
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 1280,
+      "height": 854,
+      "bytes": 345931,
+      "alt": "قرص بر مقطع مربعات بالحبة السوداء والسمسم حول صحن سمن بلدي على طبق خوص",
+      "title": "أكلة شعبية بالسمن البلدي",
+      "cat": "shaabi",
+      "score": 3.8,
+      "hero": false,
+      "orient": "h",
+      "place": null,
+      "video": false,
+      "note": null,
+      "suggested_pages": [
+        "/services/rukn-shaabi",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t127",
+      "file": "site/src/assets/photos/dates-buffet-golden-chafing-dishes-golden-horse-palace-wall.jpg",
+      "original": "05-بوفيهات وتقديمات وتمور وحلا/03-127-بوفيه-تمور-وسخانات-ذهبية-وخيل-ذهبي-بجدار-منقوش-بدون-شعار.jpg",
+      "crop_box": [
+        0,
+        0,
+        1280,
+        854
+      ],
+      "focal": [
+        0.5,
+        0.5
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          0.0,
+          258.8
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 1280,
+      "height": 854,
+      "bytes": 326151,
+      "alt": "بوفيه تمور في سخانات ذهبية مع تمثال خيل ذهبي أمام جدار جبس منقوش",
+      "title": "بوفيه التمور الذهبي",
+      "cat": "buffet",
+      "score": 4.0,
+      "hero": true,
+      "orient": "h",
+      "place": null,
+      "video": false,
+      "note": null,
+      "suggested_pages": [
+        "/services/buffet-muqabbilat",
+        "/",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t045",
+      "file": "site/src/assets/photos/palace-buffet-golden-chafing-dishes-dates-maamoul.jpg",
+      "original": "05-بوفيهات وتقديمات وتمور وحلا/04-045-بوفيه-تمور-ومعمول-في-سخانات-ذهبية-بقصر-جدار-منقوش.jpg",
+      "crop_box": [
+        0,
+        0,
+        1280,
+        854
+      ],
+      "focal": [
+        0.5,
+        0.5
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          0.0,
+          258.8
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 1280,
+      "height": 854,
+      "bytes": 316296,
+      "alt": "بوفيه فاخر في قاعة قصر بسخانات ذهبية فيها تمور ومعمول وحلا وتماثيل خيل ذهبية",
+      "title": "بوفيه قصر فاخر",
+      "cat": "buffet",
+      "score": 3.8,
+      "hero": true,
+      "orient": "h",
+      "place": null,
+      "video": false,
+      "note": null,
+      "suggested_pages": [
+        "/services/buffet-muqabbilat",
+        "/",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t053",
+      "file": "site/src/assets/photos/traditional-sweets-table-maamoul-basbousa-golden-horse.jpg",
+      "original": "05-بوفيهات وتقديمات وتمور وحلا/02-053-طاولة-حلويات-شعبية-ومعمول-وبسبوسة-وقدر-حنيني-مع-خيل-ذهبي.jpg",
+      "crop_box": [
+        0,
+        0,
+        1280,
+        854
+      ],
+      "focal": [
+        0.5,
+        0.5
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          0.0,
+          245.6
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 1280,
+      "height": 854,
+      "bytes": 431224,
+      "alt": "طاولة حلويات شعبية فيها معمول ملون وبسبوسة وتمور وقدور سوداء وخيل ذهبي",
+      "title": "طاولة الحلويات الشعبية",
+      "cat": "buffet",
+      "score": 4.0,
+      "hero": false,
+      "orient": "h",
+      "place": null,
+      "video": false,
+      "note": null,
+      "suggested_pages": [
+        "/services/buffet-muqabbilat",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t054",
+      "file": "site/src/assets/photos/traditional-sweets-black-pots-chafing-dishes-closeup.jpg",
+      "original": "05-بوفيهات وتقديمات وتمور وحلا/05-054-طاولة-حلويات-شعبية-وقدور-سوداء-وسخانات-نسخة-قريبة.jpg",
+      "crop_box": [
+        0,
+        0,
+        1280,
+        854
+      ],
+      "focal": [
+        0.5,
+        0.5
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          0.0,
+          246.6
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 1280,
+      "height": 854,
+      "bytes": 391527,
+      "alt": "لقطة قريبة لطاولة حلويات شعبية بقدور سوداء وسخانات ذهبية ومعمول وتمور",
+      "title": "قدور الحنيني والعصيدة",
+      "cat": "buffet",
+      "score": 4.0,
+      "hero": false,
+      "orient": "h",
+      "place": null,
+      "video": false,
+      "note": null,
+      "suggested_pages": [
+        "/services/buffet-muqabbilat",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t152",
+      "file": "site/src/assets/photos/stuffed-dates-pistachio-chocolate-golden-tray-ribbon.jpg",
+      "original": "05-بوفيهات وتقديمات وتمور وحلا/06-152-صينية-تمور-محشية-بالفستق-والشوكولاته-بفيونكة-ذهبية.jpg",
+      "crop_box": [
+        0,
+        0,
+        1275,
+        1280
+      ],
+      "focal": [
+        0.5,
+        0.5
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          0.0,
+          253.0
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 1275,
+      "height": 1280,
+      "bytes": 477087,
+      "alt": "صينية ذهبية بيضاوية فيها تمور محشية مغطسة بالشوكولاته والفستق ومغلفة بفيونكة ذهبية",
+      "title": "تمور محشية بالفستق",
+      "cat": "tumur",
+      "score": 4.0,
+      "hero": false,
+      "orient": "s",
+      "place": null,
+      "video": false,
+      "note": null,
+      "suggested_pages": [
+        "/services/tumur-shokolata",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t072",
+      "file": "site/src/assets/photos/stuffed-dates-kleicha-maamoul-tray-closeup.jpg",
+      "original": "05-بوفيهات وتقديمات وتمور وحلا/08-072-صينية-تمور-محشية-ومعمول-وكليجا-لقطة-قريبة-بشريطة-خضراء.jpg",
+      "crop_box": [
+        0,
+        0,
+        1280,
+        960
+      ],
+      "focal": [
+        0.5,
+        0.5
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          0.0,
+          248.0
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 1280,
+      "height": 960,
+      "bytes": 409470,
+      "alt": "لقطة قريبة لصينية تمور محشية وكليجا وغريبة وشوكولاته مغلفة بشريطة",
+      "title": "تمور وكليجا ومعمول",
+      "cat": "tumur",
+      "score": 3.8,
+      "hero": false,
+      "orient": "h",
+      "place": null,
+      "video": false,
+      "note": "اسم المحل على الشريطة صغير وغير مقروء بالمقاس المعروض",
+      "suggested_pages": [
+        "/services/tumur-shokolata",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t183",
+      "file": "site/src/assets/photos/luxury-chocolate-silver-gold-tray-beige-ribbon.jpg",
+      "original": "05-بوفيهات وتقديمات وتمور وحلا/09-183-صينية-شوكولاته-فاخرة-مغلفة-بفيونكة-بيج-على-صينية-فضية-مذهبة.jpg",
+      "crop_box": [
+        0,
+        0,
+        960,
+        1280
+      ],
+      "focal": [
+        0.5,
+        0.5
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          0.0,
+          253.0
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 960,
+      "height": 1280,
+      "bytes": 351918,
+      "alt": "صينية فضية بإطار ذهبي مزخرف فيها شوكولاته منوعة مغلفة بفيونكة بيج",
+      "title": "صينية الشوكولاته الفاخرة",
+      "cat": "tumur",
+      "score": 3.8,
+      "hero": false,
+      "orient": "v",
+      "place": null,
+      "video": false,
+      "note": null,
+      "suggested_pages": [
+        "/services/tumur-shokolata",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t077",
+      "file": "site/src/assets/photos/tall-golden-stands-wrapped-dates-gifts-red-majlis.jpg",
+      "original": "05-بوفيهات وتقديمات وتمور وحلا/11-077-ستاندات-ذهبية-عالية-عليها-تمور-ومجسمات-مغلفة-بمجلس-سجاد-احمر.jpg",
+      "crop_box": [
+        0,
+        0,
+        720,
+        1280
+      ],
+      "focal": [
+        0.5,
+        0.45
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          0.0,
+          252.7
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 720,
+      "height": 1280,
+      "bytes": 410513,
+      "alt": "ستاندات ذهبية عالية عليها تمور وهدايا مغلفة في مجلس بسجاد أحمر وجدار سدو",
+      "title": "ستاندات التمور الذهبية",
+      "cat": "tumur",
+      "score": 3.5,
+      "hero": false,
+      "orient": "v",
+      "place": null,
+      "video": false,
+      "note": null,
+      "suggested_pages": [
+        "/services/tumur-shokolata",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t001",
+      "file": "site/src/assets/photos/white-lilies-roses-glass-vase-chocolate-jar.jpg",
+      "original": "09-ورد وهدايا/01-001-تنسيق-ورد-ابيض-ليليوم-وجوري-بفازة-قزاز-مع-برطمان-شوكولاته.jpg",
+      "crop_box": [
+        0,
+        0,
+        995,
+        1280
+      ],
+      "focal": [
+        0.5,
+        0.45
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          0.0,
+          247.7
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 995,
+      "height": 1280,
+      "bytes": 357517,
+      "alt": "تنسيق ورد أبيض من الليليوم والجوري في فازة زجاجية طويلة بجانب برطمان شوكولاته",
+      "title": "ورد أبيض وشوكولاته",
+      "cat": "tumur",
+      "score": 4.0,
+      "hero": false,
+      "orient": "v",
+      "place": null,
+      "video": false,
+      "note": null,
+      "suggested_pages": [
+        "/services/tumur-shokolata",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t002",
+      "file": "site/src/assets/photos/red-roses-bouquet-gift-box-red-bag.jpg",
+      "original": "09-ورد وهدايا/02-002-بوكيه-جوري-احمر-كبير-مع-علبة-هدية-وشنطة-حمراء.jpg",
+      "crop_box": [
+        0,
+        0,
+        960,
+        1280
+      ],
+      "focal": [
+        0.5,
+        0.4
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          0.0,
+          258.8
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 960,
+      "height": 1280,
+      "bytes": 374067,
+      "alt": "بوكيه جوري أحمر ضخم مع جبسوفيلا فوق فازة عالية وعلبة هدية بيضاء بشريطة حمراء",
+      "title": "بوكيه جوري أحمر وهدية",
+      "cat": "tumur",
+      "score": 4.0,
+      "hero": false,
+      "orient": "v",
+      "place": null,
+      "video": false,
+      "note": null,
+      "suggested_pages": [
+        "/services/tumur-shokolata",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t004",
+      "file": "site/src/assets/photos/blue-hydrangea-white-roses-lilies-glass-vase.jpg",
+      "original": "09-ورد وهدايا/03-004-تنسيق-ورد-ازرق-هيدرانجيا-وجوري-ابيض-بمحل-مكان-الورد.jpg",
+      "crop_box": [
+        0,
+        154,
+        960,
+        1280
+      ],
+      "focal": [
+        0.5,
+        0.4
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          0.0,
+          244.6
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 960,
+      "height": 1126,
+      "bytes": 447225,
+      "alt": "تنسيق هيدرانجيا زرقاء فاتحة وجوري أبيض وليليوم في فازة زجاجية فيها حصى أبيض",
+      "title": "هيدرانجيا زرقاء وجوري",
+      "cat": "tumur",
+      "score": 4.0,
+      "hero": false,
+      "orient": "v",
+      "place": null,
+      "video": false,
+      "note": "قُص شعار محل الورد من الأعلى",
+      "suggested_pages": [
+        "/services/tumur-shokolata",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t157",
+      "file": "site/src/assets/photos/pink-white-hydrangea-orchids-lilies-arrangement.jpg",
+      "original": "09-ورد وهدايا/04-157-تنسيق-ورد-هيدرانجيا-وردي-وابيض-واوركيد-في-محل-مكان-الورد.jpg",
+      "crop_box": [
+        0,
+        128,
+        983,
+        1280
+      ],
+      "focal": [
+        0.5,
+        0.4
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          0.0,
+          252.7
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 983,
+      "height": 1152,
+      "bytes": 386796,
+      "alt": "تنسيق كبير من الهيدرانجيا الوردية والبيضاء والأوركيد والليليوم في فازة زجاجية",
+      "title": "تنسيق وردي وأبيض",
+      "cat": "tumur",
+      "score": 4.0,
+      "hero": false,
+      "orient": "v",
+      "place": null,
+      "video": false,
+      "note": "قُص شعار محل الورد من الأعلى",
+      "suggested_pages": [
+        "/services/tumur-shokolata",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t159",
+      "file": "site/src/assets/photos/cherry-blossom-delphinium-hydrangea-round-vase.jpg",
+      "original": "09-ورد وهدايا/05-159-تنسيق-ورد-كرز-وردي-ودلفينيوم-ازرق-وهيدرانجيا-بيضاء-بفازة-كروية.jpg",
+      "crop_box": [
+        0,
+        0,
+        720,
+        1280
+      ],
+      "focal": [
+        0.5,
+        0.45
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          0.0,
+          239.1
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 720,
+      "height": 1280,
+      "bytes": 306892,
+      "alt": "تنسيق عالٍ من أغصان الكرز الوردية والدلفينيوم الأزرق والهيدرانجيا البيضاء في فازة كروية",
+      "title": "تنسيق الكرز والدلفينيوم",
+      "cat": "tumur",
+      "score": 4.0,
+      "hero": false,
+      "orient": "v",
+      "place": null,
+      "video": false,
+      "note": null,
+      "suggested_pages": [
+        "/services/tumur-shokolata",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t003",
+      "file": "site/src/assets/photos/yellow-white-roses-lilies-wooden-chair-sadu-rug.jpg",
+      "original": "09-ورد وهدايا/06-003-تنسيق-ورد-اصفر-وابيض-ليليوم-على-كرسي-خشب-وسجادة-سدو.jpg",
+      "crop_box": [
+        0,
+        0,
+        720,
+        1280
+      ],
+      "focal": [
+        0.5,
+        0.45
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          0.0,
+          236.5
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 720,
+      "height": 1280,
+      "bytes": 334733,
+      "alt": "تنسيق جوري أصفر وليليوم أبيض في فازة زجاجية على كرسي خشب فوق سجادة سدو",
+      "title": "ورد أصفر على كرسي خشب",
+      "cat": "tumur",
+      "score": 3.8,
+      "hero": false,
+      "orient": "v",
+      "place": null,
+      "video": false,
+      "note": null,
+      "suggested_pages": [
+        "/services/tumur-shokolata",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t126",
+      "file": "site/src/assets/photos/silver-najdi-dallahs-golden-lids-row.jpg",
+      "original": "04-الدلال والعدة والفناجيل/01-126-دلال-نجدية-فضية-مطروقة-باغطية-ذهبية-مرصوصة-تصوير-احترافي.jpg",
+      "crop_box": [
+        0,
+        0,
+        1280,
+        854
+      ],
+      "focal": [
+        0.5,
+        0.5
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          0.0,
+          258.8
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 1280,
+      "height": 854,
+      "bytes": 213755,
+      "alt": "صف دلال نجدية فضية مطروقة بأغطية ذهبية وسلاسل وحزام أحمر بعمق ميدان ضحل",
+      "title": "دلال نجدية فضية",
+      "cat": "idda",
+      "score": 4.0,
+      "hero": true,
+      "orient": "h",
+      "place": null,
+      "video": false,
+      "note": null,
+      "suggested_pages": [
+        "/services/idda-dalal",
+        "/",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t038",
+      "file": "site/src/assets/photos/golden-dallahs-cups-trays-ready-before-event.jpg",
+      "original": "04-الدلال والعدة والفناجيل/02-038-دلال-ذهبية-وصواني-فناجين-وبيالات-مرصوصة-قبل-المناسبة.jpg",
+      "crop_box": [
+        0,
+        0,
+        901,
+        768
+      ],
+      "focal": [
+        0.5,
+        0.45
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          0.0,
+          248.9
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 901,
+      "height": 768,
+      "bytes": 266357,
+      "alt": "صف دلال ذهبية كبيرة ومباخر وصواني فناجين قهوة وبيالات شاي مرصوصة قبل المناسبة",
+      "title": "العدة قبل المناسبة",
+      "cat": "idda",
+      "score": 4.0,
+      "hero": false,
+      "orient": "h",
+      "place": null,
+      "video": false,
+      "note": "قُص طرف رأس شخص من اليمين",
+      "suggested_pages": [
+        "/services/idda-dalal",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t064",
+      "file": "site/src/assets/photos/silver-serving-trolley-three-tier-golden-trays-cups.jpg",
+      "original": "04-الدلال والعدة والفناجيل/03-064-عربية-تقديم-فضية-ثلاث-ادوار-فيها-صواني-ذهبية-وبيالات-وفناجين.jpg",
+      "crop_box": [
+        0,
+        0,
+        960,
+        1280
+      ],
+      "focal": [
+        0.5,
+        0.5
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          0.0,
+          252.7
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 960,
+      "height": 1280,
+      "bytes": 371625,
+      "alt": "عربية تقديم فضية بثلاثة أدوار فيها صواني ذهبية وبيالات شاي مخططة وفناجين",
+      "title": "عربية تقديم بثلاثة أدوار",
+      "cat": "idda",
+      "score": 4.0,
+      "hero": false,
+      "orient": "v",
+      "place": null,
+      "video": false,
+      "note": null,
+      "suggested_pages": [
+        "/services/idda-dalal",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t075",
+      "file": "site/src/assets/photos/silver-trolley-four-silver-dallahs-tea-glasses.jpg",
+      "original": "04-الدلال والعدة والفناجيل/04-075-عربية-فضية-عليها-اربع-دلال-فضية-وصواني-بيالات.jpg",
+      "crop_box": [
+        0,
+        0,
+        1280,
+        960
+      ],
+      "focal": [
+        0.5,
+        0.5
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          0.0,
+          251.0
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 1280,
+      "height": 960,
+      "bytes": 341483,
+      "alt": "عربية تقديم فضية بدورين عليها أربع دلال فضية وصواني بيالات شاي مخططة",
+      "title": "عربية الدلال الفضية",
+      "cat": "idda",
+      "score": 4.0,
+      "hero": false,
+      "orient": "h",
+      "place": null,
+      "video": false,
+      "note": null,
+      "suggested_pages": [
+        "/services/idda-dalal",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t076",
+      "file": "site/src/assets/photos/silver-tray-striped-tea-glasses-dried-roses-lemon-tea.jpg",
+      "original": "04-الدلال والعدة والفناجيل/05-076-صينية-فضية-فيها-بيالات-مخططة-وورد-مجفف-وشاي-ليمون.jpg",
+      "crop_box": [
+        0,
+        0,
+        1280,
+        960
+      ],
+      "focal": [
+        0.5,
+        0.5
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.025,
+          1.001,
+          0.97
+        ],
+        "levels": [
+          0.0,
+          244.4
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 1280,
+      "height": 960,
+      "bytes": 326238,
+      "alt": "صينية فضية على مفرش دانتيل فيها بيالات زجاجية مخططة ووعاء ورد مجفف أحمر",
+      "title": "بيالات مخططة وورد مجفف",
+      "cat": "idda",
+      "score": 4.0,
+      "hero": false,
+      "orient": "h",
+      "place": null,
+      "video": false,
+      "note": null,
+      "suggested_pages": [
+        "/services/idda-dalal",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t041",
+      "file": "site/src/assets/photos/golden-handled-trays-tea-glasses-lace-doilies.jpg",
+      "original": "04-الدلال والعدة والفناجيل/06-041-صواني-ذهبية-بمقابض-فيها-بيالات-وملاعق-وابريق-قبل-التقديم.jpg",
+      "crop_box": [
+        92,
+        0,
+        768,
+        1024
+      ],
+      "focal": [
+        0.5,
+        0.5
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          0.0,
+          242.6
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 676,
+      "height": 1024,
+      "bytes": 318728,
+      "alt": "صواني ذهبية بمقابض فيها بيالات شاي زجاجية وملاعق على مفارش دانتيل قبل التقديم",
+      "title": "صواني الشاي الذهبية",
+      "cat": "idda",
+      "score": 3.8,
+      "hero": false,
+      "orient": "v",
+      "place": null,
+      "video": false,
+      "note": "قُص شخص من الطرف الأيسر",
+      "suggested_pages": [
+        "/services/idda-dalal",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t089",
+      "file": "site/src/assets/photos/silver-trays-glass-cups-silver-dallahs-crystal-incense-burners.jpg",
+      "original": "04-الدلال والعدة والفناجيل/07-089-صواني-فضية-فيها-فناجين-قزاز-ودلال-فضية-ومباخر-كريستال-مرصوصة.jpg",
+      "crop_box": [
+        0,
+        72,
+        1280,
+        720
+      ],
+      "focal": [
+        0.5,
+        0.45
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          22.3,
+          227.4
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 1280,
+      "height": 648,
+      "bytes": 218007,
+      "alt": "صواني فضية فيها فناجين زجاجية ودلال فضية ومباخر كريستال شفافة مرصوصة على رخامة",
+      "title": "فضيات وكريستال",
+      "cat": "idda",
+      "score": 3.8,
+      "hero": false,
+      "orient": "h",
+      "place": null,
+      "video": false,
+      "note": "قُصت أفياش الجدار من الأعلى",
+      "suggested_pages": [
+        "/services/idda-dalal",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t091",
+      "file": "site/src/assets/photos/ornate-silver-tray-engraved-glass-cups-top-view.jpg",
+      "original": "04-الدلال والعدة والفناجيل/09-091-صينية-فضية-مليانة-فناجين-قزاز-منقوشة-مرصوصة.jpg",
+      "crop_box": [
+        0,
+        0,
+        960,
+        1280
+      ],
+      "focal": [
+        0.5,
+        0.5
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          3.9,
+          241.0
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 960,
+      "height": 1280,
+      "bytes": 401573,
+      "alt": "صينية فضية مزخرفة بمقابض مليئة بفناجين زجاجية منقوشة مرصوصة على مفرش دانتيل",
+      "title": "فناجين زجاج منقوشة",
+      "cat": "idda",
+      "score": 3.8,
+      "hero": false,
+      "orient": "v",
+      "place": null,
+      "video": false,
+      "note": null,
+      "suggested_pages": [
+        "/services/idda-dalal",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t120",
+      "file": "site/src/assets/photos/round-golden-tray-gilded-tea-glasses-top-view.jpg",
+      "original": "04-الدلال والعدة والفناجيل/10-120-صينية-ذهبية-دائرية-فيها-بيالات-مذهبة-على-صحون-منقوشة.jpg",
+      "crop_box": [
+        0,
+        0,
+        960,
+        1280
+      ],
+      "focal": [
+        0.5,
+        0.5
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          0.0,
+          253.7
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 960,
+      "height": 1280,
+      "bytes": 464576,
+      "alt": "صينية ذهبية دائرية فيها بيالات شاي زجاجية بخط ذهبي على صحون منقوشة",
+      "title": "بيالات مذهبة",
+      "cat": "idda",
+      "score": 3.8,
+      "hero": false,
+      "orient": "v",
+      "place": null,
+      "video": false,
+      "note": null,
+      "suggested_pages": [
+        "/services/idda-dalal",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t067",
+      "file": "site/src/assets/photos/coffee-tea-set-golden-trays-dallahs-incense-burners.jpg",
+      "original": "04-الدلال والعدة والفناجيل/11-067-صواني-ذهبية-فيها-فناجين-وبيالات-ودلتين-ومبخرتين-مغطاة-قصدير.jpg",
+      "crop_box": [
+        0,
+        0,
+        720,
+        1280
+      ],
+      "focal": [
+        0.5,
+        0.5
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          1.0,
+          234.0
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 720,
+      "height": 1280,
+      "bytes": 332499,
+      "alt": "صواني ذهبية فيها فناجين وبيالات ودلتان ذهبيتان ومبخرتان وتمر مغلف على رخامة",
+      "title": "تجهيز عدة القهوة",
+      "cat": "idda",
+      "score": 3.5,
+      "hero": false,
+      "orient": "v",
+      "place": null,
+      "video": false,
+      "note": null,
+      "suggested_pages": [
+        "/services/idda-dalal",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t122",
+      "file": "site/src/assets/photos/clay-water-jar-golden-incense-burners-gilded-tea-glasses.jpg",
+      "original": "04-الدلال والعدة والفناجيل/17-122-جرة-مويه-فخار-ومبخرتين-وصينية-بيالات-مذهبة.jpg",
+      "crop_box": [
+        0,
+        0,
+        960,
+        1267
+      ],
+      "focal": [
+        0.5,
+        0.5
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "trim_bars": [
+          0,
+          0,
+          960,
+          1267
+        ],
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          0.0,
+          250.7
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 960,
+      "height": 1267,
+      "bytes": 423338,
+      "alt": "جرة ماء فخارية منقوشة ومبخرتان ذهبيتان وصينية بيالات شاي مذهبة",
+      "title": "جرة الماء والمباخر",
+      "cat": "idda",
+      "score": 3.5,
+      "hero": false,
+      "orient": "v",
+      "place": null,
+      "video": false,
+      "note": null,
+      "suggested_pages": [
+        "/services/idda-dalal",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t119",
+      "file": "site/src/assets/photos/silver-dallah-thermos-golden-handle.jpg",
+      "original": "04-الدلال والعدة والفناجيل/27-119-ترمس-دلة-فضي-بمقبض-ذهبي-في-مطبخ-التجهيز.jpg",
+      "crop_box": [
+        0,
+        0,
+        960,
+        1280
+      ],
+      "focal": [
+        0.5,
+        0.5
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          6.9,
+          232.0
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 960,
+      "height": 1280,
+      "bytes": 213452,
+      "alt": "ترمس فضي لامع على شكل دلة بمقبض وحزام ذهبي على رخامة رمادية في مطبخ التجهيز",
+      "title": "ترمس على شكل دلة",
+      "cat": "idda",
+      "score": 3.2,
+      "hero": false,
+      "orient": "v",
+      "place": null,
+      "video": false,
+      "note": null,
+      "suggested_pages": [
+        "/services/idda-dalal",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t166",
+      "file": "site/src/assets/photos/hospitality-team-red-zaboon-group-photo-hotel-hall-jeddah.jpg",
+      "original": "10-صور الطاقم الجماعية/01-166-سبع-قهوجيين-بالزبون-الاحمر-والحمالات-مع-رجل-بالثوب-الابيض-بالنص-في-قاعة-ثريات.jpg",
+      "crop_box": [
+        0,
+        0,
+        1201,
+        847
+      ],
+      "focal": [
+        0.5,
+        0.45
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          20.0,
+          257.8
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 1201,
+      "height": 847,
+      "bytes": 368360,
+      "alt": "صورة جماعية لستة قهوجيين بزبون أحمر منقوش وحمالات سوداء مع رجل بثوب أبيض في قاعة ثريات",
+      "title": "فريق كيف الشيوخ",
+      "cat": "taqm",
+      "score": 4.0,
+      "hero": true,
+      "orient": "h",
+      "place": null,
+      "video": false,
+      "note": null,
+      "suggested_pages": [
+        "/about",
+        "/",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t169",
+      "file": "site/src/assets/photos/team-selfie-black-vest-red-shemagh-jeddah.jpg",
+      "original": "10-صور الطاقم الجماعية/02-169-سيلفي-ثلاث-قهوجيين-بالصديري-الاسود-والشماغ-الاحمر.jpg",
+      "crop_box": [
+        0,
+        0,
+        1280,
+        960
+      ],
+      "focal": [
+        0.5,
+        0.45
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          0.0,
+          258.8
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 1280,
+      "height": 960,
+      "bytes": 274061,
+      "alt": "ثلاثة شباب من الطاقم بثوب أبيض وصديري أسود وشماغ أحمر يلتقطون صورة سيلفي",
+      "title": "سيلفي الطاقم",
+      "cat": "taqm",
+      "score": 3.8,
+      "hero": false,
+      "orient": "h",
+      "place": null,
+      "video": false,
+      "note": null,
+      "suggested_pages": [
+        "/about",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "t176",
+      "file": "site/src/assets/photos/team-red-shemagh-golden-dallahs-incense-prep-room-jeddah.jpg",
+      "original": "10-صور الطاقم الجماعية/03-176-خمس-رجال-بالثوب-والشماغ-الاحمر-يمسكون-دلال-ومباخر-ذهبية-في-مطبخ.jpg",
+      "crop_box": [
+        0,
+        0,
+        1280,
+        960
+      ],
+      "focal": [
+        0.5,
+        0.4
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          0.0,
+          258.8
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 1280,
+      "height": 960,
+      "bytes": 241058,
+      "alt": "خمسة رجال بثوب أبيض وشماغ أحمر وقفازات يحملون دلالاً ومباخر ذهبية في غرفة التجهيز",
+      "title": "الطاقم قبل المناسبة",
+      "cat": "taqm",
+      "score": 3.8,
+      "hero": false,
+      "orient": "h",
+      "place": null,
+      "video": false,
+      "note": null,
+      "suggested_pages": [
+        "/about",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "v096a",
+      "file": "site/src/assets/photos/royal-golden-chafing-dishes-buffet-white-hall.jpg",
+      "original": "12-فيديوهات/02-096-فيديو-بوفيه-مقبلات-وسلطات-وكاسات-حلا-مع-سخانات-ذهبية-ملكية.mp4#frame=810",
+      "crop_box": [
+        0,
+        0,
+        464,
+        832
+      ],
+      "focal": [
+        0.5,
+        0.5
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          0.0,
+          258.8
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 464,
+      "height": 832,
+      "bytes": 140437,
+      "alt": "سخانات طعام ذهبية مزخرفة بتاج على طاولة زجاجية في بوفيه بقاعة بيضاء",
+      "title": "سخانات ذهبية ملكية",
+      "cat": "buffet",
+      "score": 4.0,
+      "hero": false,
+      "orient": "v",
+      "place": null,
+      "video": true,
+      "note": null,
+      "suggested_pages": [
+        "/services/buffet-muqabbilat",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "v098",
+      "file": "site/src/assets/photos/long-buffet-golden-chafing-dishes-carved-fruits.jpg",
+      "original": "12-فيديوهات/04-098-فيديو-بوفيه-طويل-سخانات-ذهبية-ملكية-وفواكه-ومقبلات.mp4#frame=90",
+      "crop_box": [
+        0,
+        0,
+        480,
+        848
+      ],
+      "focal": [
+        0.5,
+        0.5
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          1.0,
+          232.4
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 480,
+      "height": 848,
+      "bytes": 123145,
+      "alt": "بوفيه طويل بسخانات ذهبية ملكية وفواكه منحوتة وخضار ومقبلات وعصيرات",
+      "title": "بوفيه طويل فاخر",
+      "cat": "buffet",
+      "score": 4.0,
+      "hero": false,
+      "orient": "v",
+      "place": null,
+      "video": true,
+      "note": null,
+      "suggested_pages": [
+        "/services/buffet-muqabbilat",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "v203",
+      "file": "site/src/assets/photos/jareesh-golden-engraved-pot-heritage-buffet.jpg",
+      "original": "12-فيديوهات/18-203-فيديو-بوفيه-شعبي-فاخر-جريش-وسخانات-ذهبية-منقوشة-وخيل-ذهبي-في-قصر.mp4#frame=0",
+      "crop_box": [
+        0,
+        0,
+        480,
+        848
+      ],
+      "focal": [
+        0.5,
+        0.5
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          0.0,
+          238.5
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 480,
+      "height": 848,
+      "bytes": 162010,
+      "alt": "قدر ذهبي منقوش فيه جريش على سخان فوق مفرش سدو في بوفيه شعبي",
+      "title": "جريش في قدر ذهبي",
+      "cat": "buffet",
+      "score": 4.0,
+      "hero": false,
+      "orient": "v",
+      "place": null,
+      "video": true,
+      "note": null,
+      "suggested_pages": [
+        "/services/buffet-muqabbilat",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "v139",
+      "file": "site/src/assets/photos/silver-stands-chocolates-sweets-event-table.jpg",
+      "original": "12-فيديوهات/32-139-فيديو-مضيفة-تصب-قهوة-وطاولة-حلويات-وتمور-على-ستاندات-فضية.mp4#frame=150",
+      "crop_box": [
+        0,
+        0,
+        1280,
+        720
+      ],
+      "focal": [
+        0.5,
+        0.5
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          0.0,
+          219.2
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 1280,
+      "height": 720,
+      "bytes": 243236,
+      "alt": "صف ستاندات فضية فيها تمور وشوكولاته وحلويات على جلسة رمادية وأطباق معجنات",
+      "title": "ستاندات الحلا والشوكولاته",
+      "cat": "buffet",
+      "score": 3.0,
+      "hero": false,
+      "orient": "h",
+      "place": null,
+      "video": true,
+      "note": null,
+      "suggested_pages": [
+        "/services/buffet-muqabbilat",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "v114",
+      "file": "site/src/assets/photos/hostess-golden-tray-tea-lemon-glasses-ladies-event.jpg",
+      "original": "12-فيديوهات/07-114-فيديو-مضيفات-بفساتين-فضية-يقدمن-شاي-بصواني-ذهبية-في-مناسبة-نسائية.mp4#frame=0",
+      "crop_box": [
+        0,
+        0,
+        1280,
+        720
+      ],
+      "focal": [
+        0.5,
+        0.5
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          0.0,
+          239.5
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 1280,
+      "height": 720,
+      "bytes": 255038,
+      "alt": "مضيفة بفستان زيتي لامع تقدم صينية ذهبية فيها بيالات شاي وليمون",
+      "title": "تقديم الشاي في مناسبة نسائية",
+      "cat": "qahwajiyat",
+      "score": 4.0,
+      "hero": false,
+      "orient": "h",
+      "place": null,
+      "video": true,
+      "note": null,
+      "suggested_pages": [
+        "/services/qahwajiyat",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "v197",
+      "file": "site/src/assets/photos/hostess-olive-dress-golden-tray-tea-lemon.jpg",
+      "original": "12-فيديوهات/14-197-فيديو-مضيفة-بفستان-زيتي-تقدم-صينية-ذهبية-فيها-شاي-وليمون.mp4#frame=300",
+      "crop_box": [
+        0,
+        0,
+        1280,
+        720
+      ],
+      "focal": [
+        0.5,
+        0.5
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          0.0,
+          207.1
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 1280,
+      "height": 720,
+      "bytes": 255271,
+      "alt": "يدا مضيفة بقفازات بيج تقدمان صينية ذهبية فيها بيالات مذهبة من الشاي والليمون",
+      "title": "صينية الشاي المذهبة",
+      "cat": "qahwajiyat",
+      "score": 4.0,
+      "hero": false,
+      "orient": "h",
+      "place": null,
+      "video": true,
+      "note": null,
+      "suggested_pages": [
+        "/services/qahwajiyat",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "v142",
+      "file": "site/src/assets/photos/sabbabah-pouring-coffee-crystal-chocolate-bowl.jpg",
+      "original": "12-فيديوهات/33-142-فيديو-صبابتين-بفستان-بيج-دلة-ذهبية-وصحن-شوكولاته-كريستال.mp4#frame=30",
+      "crop_box": [
+        0,
+        0,
+        1280,
+        720
+      ],
+      "focal": [
+        0.5,
+        0.5
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          2.0,
+          211.1
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 1280,
+      "height": 720,
+      "bytes": 247948,
+      "alt": "صبابة تصب القهوة من دلة ذهبية ومضيفة تحمل صحن شوكولاته كريستال في مجلس بيج",
+      "title": "قهوة وشوكولاته في مجلس",
+      "cat": "qahwajiyat",
+      "score": 3.0,
+      "hero": false,
+      "orient": "h",
+      "place": null,
+      "video": true,
+      "note": null,
+      "suggested_pages": [
+        "/services/qahwajiyat",
+        "/gallery"
+      ]
+    },
+    {
+      "key": "v105",
+      "file": "site/src/assets/photos/wedding-hall-hanging-purple-orchids-crystal-ceiling.jpg",
+      "original": "12-فيديوهات/06-105-فيديو-سقف-قاعة-فرح-ورد-اوركيد-بنفسجي-معلق-وكريستال-وكوشة-بيضاء.mp4#frame=0",
+      "crop_box": [
+        0,
+        0,
+        480,
+        846
+      ],
+      "focal": [
+        0.5,
+        0.4
+      ],
+      "watermark": "none",
+      "adjustments": {
+        "trim_bars": [
+          0,
+          1,
+          480,
+          847
+        ],
+        "wb_gains": [
+          1.015,
+          1.0,
+          0.98
+        ],
+        "levels": [
+          11.8,
+          249.9
+        ],
+        "contrast_mix": 0.5,
+        "denoise": "nlmeans h=3",
+        "unsharp": "r1.2 p55 t3"
+      },
+      "width": 480,
+      "height": 846,
+      "bytes": 183260,
+      "alt": "سقف قاعة أفراح مليء بأوركيد بنفسجي وأبيض معلق وكرات كريستال فوق جلسات بيضاء",
+      "title": "سقف الأوركيد البنفسجي",
+      "cat": "kosha",
+      "score": 4.0,
+      "hero": false,
+      "orient": "v",
+      "place": null,
+      "video": true,
+      "note": null,
+      "suggested_pages": [
+        "/services/kosha-qaat",
+        "/gallery"
+      ]
+    }
+  ],
+  "partners": [
+    {
+      "slug": "savola",
+      "file": "savola.svg",
+      "source": "صافولا للأغذية - رسمي.svg",
+      "width": 1168,
+      "height": 522,
+      "variant": "official",
+      "bytes": 74446
+    },
+    {
+      "slug": "savola",
+      "file": "savola-light.svg",
+      "source": "صافولا للأغذية - رسمي.svg",
+      "width": 1168,
+      "height": 522,
+      "variant": "monochrome #EDE3D3 (fill recolor)",
+      "bytes": 74461
+    },
+    {
+      "slug": "roshn",
+      "file": "roshn.svg",
+      "source": "مجموعة روشن - رسمي.svg",
+      "width": 208,
+      "height": 182,
+      "variant": "official",
+      "bytes": 41592
+    },
+    {
+      "slug": "roshn",
+      "file": "roshn-light.svg",
+      "source": "مجموعة روشن - رسمي.svg",
+      "width": 208,
+      "height": 182,
+      "variant": "monochrome #EDE3D3 (fill recolor)",
+      "bytes": 41594
+    },
+    {
+      "slug": "effat-university",
+      "file": "effat-university.svg",
+      "source": "جامعة عفت - رسمي.svg",
+      "width": 358,
+      "height": 486,
+      "variant": "official",
+      "bytes": 5025
+    },
+    {
+      "slug": "effat-university",
+      "file": "effat-university-light.svg",
+      "source": "جامعة عفت - رسمي.svg",
+      "width": 358,
+      "height": 486,
+      "variant": "monochrome #EDE3D3 (fill recolor)",
+      "bytes": 5040
+    },
+    {
+      "slug": "casablanca",
+      "file": "casablanca.webp",
+      "source": "الدار البيضاء للخدمات الفندقية - رسمي.webp",
+      "width": 954,
+      "height": 154,
+      "variant": "official",
+      "bytes": 73898
+    },
+    {
+      "slug": "casablanca",
+      "file": "casablanca-light.webp",
+      "source": "الدار البيضاء للخدمات الفندقية - رسمي.webp",
+      "width": 954,
+      "height": 154,
+      "variant": "monochrome #EDE3D3 (alpha mask)",
+      "bytes": 14532
+    },
+    {
+      "slug": "ashraqat",
+      "file": "ashraqat.webp",
+      "source": "أشرقت - رسمي.webp",
+      "width": 2400,
+      "height": 2629,
+      "variant": "official",
+      "bytes": 512146
+    },
+    {
+      "slug": "ashraqat",
+      "file": "ashraqat-light.webp",
+      "source": "أشرقت - رسمي.webp",
+      "width": 2400,
+      "height": 2629,
+      "variant": "monochrome #EDE3D3 (alpha mask)",
+      "bytes": 151894
+    },
+    {
+      "slug": "ministry-hajj-umrah",
+      "file": "ministry-hajj-umrah.svg",
+      "source": "وزارة الحج والعمرة - رسمي.svg",
+      "width": 382,
+      "height": 117,
+      "variant": "official",
+      "bytes": 39474
+    },
+    {
+      "slug": "ministry-hajj-umrah",
+      "file": "ministry-hajj-umrah-light.svg",
+      "source": "وزارة الحج والعمرة - رسمي.svg",
+      "width": 382,
+      "height": 117,
+      "variant": "monochrome #EDE3D3 (fill recolor)",
+      "bytes": 39489
+    },
+    {
+      "slug": "saudia-hajj-umrah",
+      "file": "saudia-hajj-umrah.svg",
+      "source": "السعودية للحج والعمرة - شعار السعودية الأم - رسمي.svg",
+      "width": 289,
+      "height": 346,
+      "variant": "official",
+      "bytes": 5877
+    },
+    {
+      "slug": "saudia-hajj-umrah",
+      "file": "saudia-hajj-umrah-light.svg",
+      "source": "السعودية للحج والعمرة - شعار السعودية الأم - رسمي.svg",
+      "width": 289,
+      "height": 346,
+      "variant": "monochrome #EDE3D3 (fill recolor)",
+      "bytes": 5892
+    },
+    {
+      "slug": "rehlat-wa-manafe",
+      "file": "rehlat-wa-manafe.svg",
+      "source": "رحلات ومنافع للسياحة - رسمي.svg",
+      "width": 69,
+      "height": 42,
+      "variant": "official",
+      "bytes": 39133
+    },
+    {
+      "slug": "rehlat-wa-manafe",
+      "file": "rehlat-wa-manafe-light.svg",
+      "source": "رحلات ومنافع للسياحة - رسمي.svg",
+      "width": 69,
+      "height": 42,
+      "variant": "monochrome #EDE3D3 (fill recolor)",
+      "bytes": 39133
+    },
+    {
+      "slug": "gadreen",
+      "file": "gadreen.svg",
+      "source": "قادرين Gadreen - رسمي.svg",
+      "width": 4821,
+      "height": 2773,
+      "variant": "official",
+      "bytes": 20315
+    },
+    {
+      "slug": "gadreen",
+      "file": "gadreen-light.svg",
+      "source": "قادرين Gadreen - رسمي.svg",
+      "width": 4821,
+      "height": 2773,
+      "variant": "monochrome #EDE3D3 (fill recolor)",
+      "bytes": 20330
+    },
+    {
+      "slug": "perfection",
+      "file": "perfection.webp",
+      "source": "بيرفكشن PERFECTION - رسمي.webp",
+      "width": 866,
+      "height": 351,
+      "variant": "official",
+      "bytes": 14080
+    },
+    {
+      "slug": "perfection",
+      "file": "perfection-light.webp",
+      "source": "بيرفكشن PERFECTION - نسخة بيضاء - رسمي.webp",
+      "width": 2337,
+      "height": 948,
+      "variant": "official white (for dark bg)",
+      "bytes": 72016
+    }
+  ]
+}

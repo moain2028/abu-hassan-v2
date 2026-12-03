@@ -1,0 +1,182 @@
+[
+  {
+    "slug": "savola",
+    "file": "savola.svg",
+    "source": "صافولا للأغذية - رسمي.svg",
+    "width": 1168,
+    "height": 522,
+    "variant": "official",
+    "bytes": 74446
+  },
+  {
+    "slug": "savola",
+    "file": "savola-light.svg",
+    "source": "صافولا للأغذية - رسمي.svg",
+    "width": 1168,
+    "height": 522,
+    "variant": "monochrome #EDE3D3 (fill recolor)",
+    "bytes": 74461
+  },
+  {
+    "slug": "roshn",
+    "file": "roshn.svg",
+    "source": "مجموعة روشن - رسمي.svg",
+    "width": 208,
+    "height": 182,
+    "variant": "official",
+    "bytes": 41592
+  },
+  {
+    "slug": "roshn",
+    "file": "roshn-light.svg",
+    "source": "مجموعة روشن - رسمي.svg",
+    "width": 208,
+    "height": 182,
+    "variant": "monochrome #EDE3D3 (fill recolor)",
+    "bytes": 41594
+  },
+  {
+    "slug": "effat-university",
+    "file": "effat-university.svg",
+    "source": "جامعة عفت - رسمي.svg",
+    "width": 358,
+    "height": 486,
+    "variant": "official",
+    "bytes": 5025
+  },
+  {
+    "slug": "effat-university",
+    "file": "effat-university-light.svg",
+    "source": "جامعة عفت - رسمي.svg",
+    "width": 358,
+    "height": 486,
+    "variant": "monochrome #EDE3D3 (fill recolor)",
+    "bytes": 5040
+  },
+  {
+    "slug": "casablanca",
+    "file": "casablanca.webp",
+    "source": "الدار البيضاء للخدمات الفندقية - رسمي.webp",
+    "width": 954,
+    "height": 154,
+    "variant": "official",
+    "bytes": 73898
+  },
+  {
+    "slug": "casablanca",
+    "file": "casablanca-light.webp",
+    "source": "الدار البيضاء للخدمات الفندقية - رسمي.webp",
+    "width": 954,
+    "height": 154,
+    "variant": "monochrome #EDE3D3 (alpha mask)",
+    "bytes": 14532
+  },
+  {
+    "slug": "ashraqat",
+    "file": "ashraqat.webp",
+    "source": "أشرقت - رسمي.webp",
+    "width": 2400,
+    "height": 2629,
+    "variant": "official",
+    "bytes": 512146
+  },
+  {
+    "slug": "ashraqat",
+    "file": "ashraqat-light.webp",
+    "source": "أشرقت - رسمي.webp",
+    "width": 2400,
+    "height": 2629,
+    "variant": "monochrome #EDE3D3 (alpha mask)",
+    "bytes": 151894
+  },
+  {
+    "slug": "ministry-hajj-umrah",
+    "file": "ministry-hajj-umrah.svg",
+    "source": "وزارة الحج والعمرة - رسمي.svg",
+    "width": 382,
+    "height": 117,
+    "variant": "official",
+    "bytes": 39474
+  },
+  {
+    "slug": "ministry-hajj-umrah",
+    "file": "ministry-hajj-umrah-light.svg",
+    "source": "وزارة الحج والعمرة - رسمي.svg",
+    "width": 382,
+    "height": 117,
+    "variant": "monochrome #EDE3D3 (fill recolor)",
+    "bytes": 39489
+  },
+  {
+    "slug": "saudia-hajj-umrah",
+    "file": "saudia-hajj-umrah.svg",
+    "source": "السعودية للحج والعمرة - شعار السعودية الأم - رسمي.svg",
+    "width": 289,
+    "height": 346,
+    "variant": "official",
+    "bytes": 5877
+  },
+  {
+    "slug": "saudia-hajj-umrah",
+    "file": "saudia-hajj-umrah-light.svg",
+    "source": "السعودية للحج والعمرة - شعار السعودية الأم - رسمي.svg",
+    "width": 289,
+    "height": 346,
+    "variant": "monochrome #EDE3D3 (fill recolor)",
+    "bytes": 5892
+  },
+  {
+    "slug": "rehlat-wa-manafe",
+    "file": "rehlat-wa-manafe.svg",
+    "source": "رحلات ومنافع للسياحة - رسمي.svg",
+    "width": 69,
+    "height": 42,
+    "variant": "official",
+    "bytes": 39133
+  },
+  {
+    "slug": "rehlat-wa-manafe",
+    "file": "rehlat-wa-manafe-light.svg",
+    "source": "رحلات ومنافع للسياحة - رسمي.svg",
+    "width": 69,
+    "height": 42,
+    "variant": "monochrome #EDE3D3 (fill recolor)",
+    "bytes": 39133
+  },
+  {
+    "slug": "gadreen",
+    "file": "gadreen.svg",
+    "source": "قادرين Gadreen - رسمي.svg",
+    "width": 4821,
+    "height": 2773,
+    "variant": "official",
+    "bytes": 20315
+  },
+  {
+    "slug": "gadreen",
+    "file": "gadreen-light.svg",
+    "source": "قادرين Gadreen - رسمي.svg",
+    "width": 4821,
+    "height": 2773,
+    "variant": "monochrome #EDE3D3 (fill recolor)",
+    "bytes": 20330
+  },
+  {
+    "slug": "perfection",
+    "file": "perfection.webp",
+    "source": "بيرفكشن PERFECTION - رسمي.webp",
+    "width": 866,
+    "height": 351,
+    "variant": "official",
+    "bytes": 14080
+  },
+  {
+    "slug": "perfection",
+    "file": "perfection-light.webp",
+    "source": "بيرفكشن PERFECTION - نسخة بيضاء - رسمي.webp",
+    "width": 2337,
+    "height": 948,
+    "variant": "official white (for dark bg)",
+    "bytes": 72016
+  }
+]
