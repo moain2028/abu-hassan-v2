@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Photo from '../components/Photo.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { PORTFOLIO } from '../data/home';
+import { PHOTOS } from '../data/photos';
+import { crumbsLd, abs } from '../lib/seo';
+const path = '/portfolio';
+const crumbs = [{ name: 'الرئيسية', path: '/' }, { name: 'أعمالنا', path }];
+const cats: { id: string; label: string }[] = [
+  { id: 'all', label: 'الكل' }, { id: 'qahwajiin', label: 'قهوجيين' }, { id: 'qahwajiyat', label: 'ضيافة نسائية' }, { id: 'rasmi', label: 'جهات وشركات' },
+  { id: 'kosha', label: 'كوش وقاعات' }, { id: 'makatib', label: 'مكاتب وساحات' }, { id: 'shaabi', label: 'ركن شعبي' }, { id: 'tumur', label: 'تمور وورد' },
+  { id: 'buffet', label: 'بوفيهات' }, { id: 'idda', label: 'العُدّة' }, { id: 'taqm', label: 'طاقمنا' },
+];
+const items = Object.entries(PHOTOS).sort((a, b) => b[1].score - a[1].score);
+const counts = Object.fromEntries(cats.map((c) => [c.id, c.id === 'all' ? items.length : items.filter(([, p]) => p.cat === c.id).length]));
+const ld = [crumbsLd(crumbs), { '@type': 'ImageGallery', name: 'أعمال كيف الشيوخ', url: abs(path), numberOfItems: items.length }];
+---
+<Base title={PORTFOLIO.seo.title} description={PORTFOLIO.seo.desc} path={path} og={PHOTOS.t051.src} ld={ld} pageType="CollectionPage">
+  <PageHero k="t051" crumbs={crumbs} label={`${items.length} صورة حقيقية`} h1={PORTFOLIO.seo.h1} lede={PORTFOLIO.lede} compact />
+  <section class="bg-ink pb-11 md:pb-[5.5rem]">
+    <div class="wrap">
+      <div class="sticky top-[5.25rem] z-20 -mx-5 bg-ink/90 px-5 py-3 backdrop-blur md:top-[6.25rem] md:mx-0 md:rounded-2xl md:px-3">
+        <div role="toolbar" aria-label="تصفية الأعمال" class="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]" id="filters">
+          {cats.map((c, i) => (
+            <button type="button" data-f={c.id} aria-pressed={i === 0 ? 'true' : 'false'} class="shrink-0 rounded-full border border-gold-400/30 px-4 py-2 text-[0.9rem] text-cream-100 transition aria-pressed:border-gold-300 aria-pressed:bg-gold-400 aria-pressed:text-ink">
+              {c.label} <span class="text-[0.75rem] opacity-70">{counts[c.id]}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+      <ul id="grid" class="mt-5 columns-2 gap-2.5 md:columns-3 md:gap-4 lg:columns-4">
+        {items.map(([k, p]) => (
+          <li data-cat={p.cat} class="mb-2.5 break-inside-avoid md:mb-4">
+            <div class="group relative overflow-hidden rounded-[0.9rem] ring-1 ring-gold-400/15">
+              <Photo k={k} lb widths={[300, 480, 720]} sizes="(min-width:1024px) 25vw, (min-width:768px) 33vw, 50vw" class={`w-full object-cover transition-transform duration-[1.2s] group-hover:scale-[1.04] ${p.orient === 'v' ? 'aspect-[3/4]' : p.orient === 's' ? 'aspect-square' : 'aspect-[4/3]'}`} />
+              <span class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/85 to-transparent p-2.5 pt-8 text-[0.8rem] leading-snug text-cream-50 md:text-[0.88rem]">{p.title}{'place' in p && p.place ? <span class="block text-[0.72rem] text-gold-300">{p.place}</span> : null}</span>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-6 text-center text-[0.85rem] text-cream-200/60">كل الصور من مناسبات نفذها فريق كيف الشيوخ. اضغط على أي صورة لتكبيرها.</p>
+    </div>
+  </section>
+  <CtaBand title="أعجبك ما رأيت؟" sub="أرسل لنا صورة الترتيب الذي يعجبك مع تفاصيل مناسبتك." />
+</Base>
+<script>
+  const btns = document.querySelectorAll<HTMLButtonElement>('#filters button');
+  const items = document.querySelectorAll<HTMLElement>('#grid > li');
+  btns.forEach((b) => b.addEventListener('click', () => {
+    btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const f = b.dataset.f;
+    items.forEach((li) => { li.hidden = f !== 'all' && li.dataset.cat !== f; });
+  }));
+</script>

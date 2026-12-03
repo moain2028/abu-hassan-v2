@@ -1,18 +1,32 @@
 ---
+// الغلاف المشترك لكل صفحة: <head> (العنوان والوصف وcanonical وhreflang وOG/Twitter وJSON-LD @graph) + الهيدر + الفوتر + الشريط السفلي.
+// صورة المشاركة (OG) = صورة هيرو الصفحة نفسها مقصوصة 1200×630 — حتى يظهر الرابط في واتساب بصورته الصحيحة.
 import '../styles/global.css';
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
 import { site } from '../data/site';
+import { baseGraph, webPageLd, abs } from '../lib/seo';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import MobileBar from '../components/MobileBar.astro';
 
 interface Props {
   title: string;
   description: string;
-  path?: string;
-  ogImage?: string;
-  schema?: Record<string, unknown>[];
-  preloadImages?: { srcset: string; sizes: string; type: string; media: string }[];
+  path: string;
+  og?: ImageMetadata;
+  ogAlt?: string;
+  ld?: Record<string, unknown>[];
+  pageType?: string;
+  noindex?: boolean;
+  preloadImages?: { srcset: string; sizes: string; type: string; media?: string }[];
+  bare?: boolean;
 }
-const { title, description, path = '/', ogImage = '/og/og-home.jpg', schema = [], preloadImages = [] } = Astro.props;
-const canonical = new URL(path, site.url).toString();
-const og = new URL(ogImage, site.url).toString();
+const { title, description, path, og, ogAlt, ld = [], pageType, noindex = false, preloadImages = [], bare = false } = Astro.props;
+const canonical = abs(path);
+const ogSrc = og ? (await getImage({ src: og, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 76 })).src : '/og/og-default.jpg';
+const ogUrl = abs(ogSrc);
+const graph = { '@context': 'https://schema.org', '@graph': [...baseGraph(), webPageLd({ path, title, desc: description, image: ogSrc, type: pageType }), ...ld] };
 ---
 <!doctype html>
 <html lang="ar" dir="rtl">
@@ -22,12 +36,15 @@ const og = new URL(ogImage, site.url).toString();
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="alternate" hreflang="ar-SA" href={canonical} />
+    <link rel="alternate" hreflang="x-default" href={canonical} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
     <meta name="theme-color" content="#120F0D" />
+    <meta name="color-scheme" content="dark" />
     <meta name="format-detection" content="telephone=no" />
 
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
@@ -43,21 +60,28 @@ const og = new URL(ogImage, site.url).toString();
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={og} />
+    <meta property="og:image" content={ogUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="كيف الشيوخ — ضيافة سعودية للمناسبات" />
+    <meta property="og:image:alt" content={ogAlt ?? `${site.fullName} — ضيافة سعودية للمناسبات`} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content={site.handle} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={og} />
+    <meta name="twitter:image" content={ogUrl} />
 
-    {schema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+    <script type="application/ld+json" set:html={JSON.stringify(graph)} />
     <script is:inline>document.documentElement.classList.add('js')</script>
   </head>
   <body>
-    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-[100] focus:rounded-full focus:bg-copper-400 focus:px-5 focus:py-3 focus:text-ink">تخطَّ إلى المحتوى</a>
-    <slot />
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-[100] focus:rounded-full focus:bg-gold-400 focus:px-5 focus:py-3 focus:text-ink">تخطَّ إلى المحتوى</a>
+    {!bare && <Header />}
+    <main id="main"><slot /></main>
+    {!bare && <Footer />}
+    {!bare && <MobileBar />}
+    <script>
+      import '../scripts/reveal';
+      import '../scripts/lightbox';
+    </script>
   </body>
 </html>

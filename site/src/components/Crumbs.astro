@@ -1,0 +1,14 @@
+---
+interface Props { items: { name: string; path: string }[] }
+const { items } = Astro.props;
+---
+<nav aria-label="مسار التنقل" class="crumbs">
+  <ol class="flex flex-wrap items-center gap-x-2 gap-y-1">
+    {items.map((c, i) => (
+      <li class="flex items-center gap-2">
+        {i < items.length - 1 ? <a href={c.path} class="transition">{c.name}</a> : <span aria-current="page" class="text-gold-200">{c.name}</span>}
+        {i < items.length - 1 && <span aria-hidden="true" class="text-gold-500">›</span>}
+      </li>
+    ))}
+  </ol>
+</nav>

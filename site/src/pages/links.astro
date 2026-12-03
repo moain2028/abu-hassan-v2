@@ -1,0 +1,43 @@
+---
+// صفحة روابط مختصرة لرمز QR المطبوع (بطاقات، رول أب، منشورات). الرمز: /qr-links.svg
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { LINKS } from '../data/home';
+import { SERVICES } from '../data/services';
+import { site, waBase, tel } from '../data/site';
+const links = [
+  { href: waBase('مناسبة'), label: 'احجز على واتساب', icon: 'whatsapp', ext: true, main: true },
+  { href: tel, label: `اتصل ${site.phoneDisplay}`, icon: 'phone' },
+  { href: '/services', label: 'خدماتنا التسع', icon: 'layers' },
+  { href: '/hafl-kamil', label: 'باقات الحفل الكامل', icon: 'star' },
+  { href: '/portfolio', label: 'صور أعمالنا', icon: 'doc' },
+  { href: '/contact', label: 'اطلب عرض سعر', icon: 'quote' },
+] as const;
+---
+<Base title={LINKS.seo.title} description={LINKS.seo.desc} path="/links" bare>
+  <div class="relative min-h-svh overflow-hidden bg-[radial-gradient(120%_70%_at_50%_0%,#2A2018_0%,#120F0D_60%)] px-5 pb-12 pt-10">
+    <div class="mx-auto max-w-md text-center">
+      <img src="/brand/ks-full-gold-on-dark.svg" alt="شعار كيف الشيوخ" width="1185" height="1454" class="mx-auto h-44 w-auto" />
+      <h1 class="h-display mt-4 text-[1.5rem] text-cream-50">{LINKS.seo.h1}</h1>
+      <p class="mt-1 text-[0.95rem] text-cream-200/75">قهوجيين وقهوجيات · كوش · بوفيهات · حفل كامل — منذ {site.founded}</p>
+      <ul class="mt-7 space-y-3">
+        {links.map((l) => (
+          <li><a href={l.href} target={'ext' in l ? '_blank' : undefined} rel={'ext' in l ? 'noopener' : undefined} class={`btn w-full !min-h-14 !justify-between !px-6 ${'main' in l ? 'btn-metal' : 'btn-velvet'}`}>
+            <span class="flex items-center gap-3"><Icon name={l.icon} class="size-5" />{l.label}</span><Icon name="arrow" class="size-4 opacity-70" />
+          </a></li>
+        ))}
+      </ul>
+      <details class="mt-5 rounded-2xl border border-gold-400/25 p-4 text-start">
+        <summary class="cursor-pointer list-none text-center font-semibold text-gold-200">الخدمات بالتفصيل</summary>
+        <ul class="mt-3 grid grid-cols-2 gap-2">{SERVICES.map((s) => <li><a href={`/services/${s.slug}`} class="block rounded-xl bg-char-800 px-3 py-2.5 text-[0.88rem] text-cream-100">{s.name}</a></li>)}</ul>
+      </details>
+      <figure class="mx-auto mt-6 w-40 rounded-2xl bg-cream-50 p-3">
+        <img src="/qr-links.svg" alt="رمز QR لصفحة روابط كيف الشيوخ" width="140" height="140" loading="lazy" class="w-full" />
+        <figcaption class="mt-1 text-[0.72rem] text-char-700">امسح للوصول لهذه الصفحة</figcaption>
+      </figure>
+      <p class="mt-5 text-[0.9rem] text-cream-200/70" dir="ltr">{site.handle}</p>
+      <a href="/" class="mt-2 inline-block text-[0.9rem] text-gold-300 underline underline-offset-8">الموقع الكامل</a>
+      <p class="mt-6 text-[0.75rem] text-cream-200/55">إحدى علامات {site.parent} · س.ت {site.cr}</p>
+    </div>
+  </div>
+</Base>

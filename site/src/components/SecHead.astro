@@ -1,0 +1,11 @@
+---
+// رأس قسم موحد: وسم بنجمتين + عنوان Amiri + خط ذهبي متوهج + سطر اختياري.
+interface Props { label: string; title: string; id?: string; sub?: string; center?: boolean; light?: boolean; as?: 'h1' | 'h2' }
+const { label, title, id, sub, center = true, light = false, as: H = 'h2' } = Astro.props;
+---
+<div class:list={['reveal', center ? 'text-center' : '']}>
+  <p class:list={['sec-label', light && '!text-burg-800']}>{label}</p>
+  <H id={id} class:list={['h-section mt-2 text-balance', light ? 'text-char-900' : 'text-cream-50']}>{title}</H>
+  <span class:list={['rule mt-3', center && 'mx-auto', light && '!bg-[linear-gradient(90deg,transparent,#9C7440,transparent)] !shadow-none']}></span>
+  {sub && <p class:list={['mt-3 max-w-2xl text-[0.98rem] leading-8', center && 'mx-auto', light ? 'text-char-700/80' : 'text-cream-200/75']}>{sub}</p>}
+</div>

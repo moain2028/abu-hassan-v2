@@ -1,0 +1,23 @@
+---
+import { PARTNERS, SHOW_PARTNERS } from '../data/partners';
+import { PARTNERS_NOTE } from '../data/home';
+import SecHead from './SecHead.astro';
+interface Props { more?: boolean }
+const { more = true } = Astro.props;
+---
+{SHOW_PARTNERS && (
+<section id="partners" class="bg-char-900 py-11 md:py-[4.5rem]" aria-labelledby="partners-title">
+  <div class="wrap">
+    <SecHead label="شركاء النجاح" title="جهات قدّمنا الضيافة في مقراتها وفعالياتها" id="partners-title" sub={PARTNERS_NOTE.split('\n')[0]} />
+    <ul class="mt-7 grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:mt-10 md:grid-cols-5 md:gap-3">
+      {PARTNERS.map((p) => (
+        <li class="reveal rim flex h-24 items-center justify-center rounded-2xl bg-[linear-gradient(180deg,#24201C,#1A1714)] px-5 md:h-28">
+          <img src={p.light} alt={p.name} width={p.w} height={p.h} loading="lazy" decoding="async" class="max-h-12 w-auto max-w-[80%] object-contain opacity-90 md:max-h-14" />
+        </li>
+      ))}
+    </ul>
+    <p class="mt-5 text-center text-[0.82rem] text-cream-200/60">{PARTNERS_NOTE.split('\n')[1]}</p>
+    {more && <p class="mt-3 text-center"><a href="/partners" class="text-gold-300 underline decoration-gold-400/40 underline-offset-8">تفاصيل أعمالنا معهم</a></p>}
+  </div>
+</section>
+)}

@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Photo from '../components/Photo.astro';
+import SecHead from '../components/SecHead.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Partners from '../components/Partners.astro';
+import { ABOUT } from '../data/home';
+import { PHOTOS } from '../data/photos';
+import { site } from '../data/site';
+import { crumbsLd } from '../lib/seo';
+const path = '/about';
+const crumbs = [{ name: 'الرئيسية', path: '/' }, { name: 'قصتنا', path }];
+---
+<Base title={ABOUT.seo.title} description={ABOUT.seo.desc} path={path} og={PHOTOS.t166.src} ld={[crumbsLd(crumbs)]} pageType="AboutPage">
+  <PageHero k="t166" crumbs={crumbs} label={`منذ ${site.founded}`} h1={ABOUT.seo.h1} lede={ABOUT.lede} />
+  <section class="bg-ink pb-11 md:pb-[5.5rem]">
+    <div class="wrap grid gap-10 md:grid-cols-[1fr_1fr] md:gap-14">
+      <ol class="relative space-y-7 border-s border-gold-400/30 ps-6">
+        {ABOUT.story.map((s) => (
+          <li class="reveal relative">
+            <span class="absolute -start-[1.95rem] top-1.5 size-3 rounded-full bg-gold-400 ring-4 ring-ink"></span>
+            <p class="h-display gold-text text-[1.35rem]">{s.year}</p>
+            <h2 class="mt-0.5 text-lg font-semibold text-cream-50">{s.title}</h2>
+            <p class="mt-1.5 text-[0.97rem] leading-8 text-cream-200/80">{s.text}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="space-y-4">
+        <figure class="reveal pcard p-2"><div class="ph"><Photo k="t166" lb widths={[480, 720, 1000]} sizes="(min-width:768px) 45vw, 100vw" class="aspect-[4/3] w-full object-cover" /></div></figure>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="reveal pcard p-1.5"><div class="ph"><Photo k="t176" lb widths={[300, 480]} sizes="(min-width:768px) 22vw, 50vw" class="aspect-square w-full object-cover" /></div></div>
+          <div class="reveal pcard p-1.5"><div class="ph"><Photo k="t194" lb widths={[300, 480]} sizes="(min-width:768px) 22vw, 50vw" class="aspect-square w-full object-cover" /></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="bg-cream-100 py-11 text-char-900 md:py-[5.5rem]" aria-labelledby="val-title">
+    <div class="wrap">
+      <SecHead light label="كيف نعمل" title="أربعة مبادئ لا نتنازل عنها" id="val-title" />
+      <ul class="mt-7 grid gap-3 sm:grid-cols-2 md:mt-10 lg:grid-cols-4">{ABOUT.values.map((v, i) => <li class="reveal tile p-5"><span class="h-display text-[1.6rem] text-burg-800">{['١', '٢', '٣', '٤'][i]}</span><h3 class="mt-1 font-semibold">{v.t}</h3><p class="mt-1 text-[0.95rem] leading-7 text-char-700/85">{v.d}</p></li>)}</ul>
+      <div class="prose-ar reveal mx-auto mt-10 max-w-3xl text-char-700/90">{ABOUT.body.map((p) => <p>{p}</p>)}</div>
+    </div>
+  </section>
+  <section class="bg-char-900 py-11 md:py-14">
+    <div class="wrap">
+      <div class="reveal plaque rim mx-auto grid max-w-4xl items-center gap-6 p-6 md:grid-cols-[auto_1fr] md:p-8">
+        <img src="/brand/ks-icon-gold-on-dark.svg" alt="" width="1109" height="1110" loading="lazy" class="mx-auto size-28" />
+        <div>
+          <h2 class="h-display text-[1.5rem] text-cream-50">إحدى علامات {site.parent}</h2>
+          <dl class="mt-3 grid gap-x-8 gap-y-1 text-[0.95rem] text-cream-200/85 sm:grid-cols-2">
+            <div class="flex gap-2"><dt class="text-cream-200/65">السجل التجاري:</dt><dd class="tabular-nums">{site.cr}</dd></div>
+            <div class="flex gap-2"><dt class="text-cream-200/65">الرقم الضريبي:</dt><dd class="tabular-nums">{site.vat}</dd></div>
+            <div class="flex gap-2 sm:col-span-2"><dt class="text-cream-200/65">العنوان:</dt><dd>{site.address.street}، {site.address.district}، {site.address.city} {site.address.postal}</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+  <Partners />
+  <CtaBand />
+</Base>

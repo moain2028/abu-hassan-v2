@@ -1,45 +1,55 @@
 ---
 import Icon from './Icon.astro';
-import { site, waBase } from '../data/site';
-import { services } from '../data/content';
-const year = new Date().getFullYear();
+import { site, waBase, tel } from '../data/site';
+import { SERVICES } from '../data/services';
+import { CITIES } from '../data/cities';
+const year = 2026;
+const more = [
+  { href: '/hafl-kamil', label: 'حفل كامل والباقات' }, { href: '/portfolio', label: 'أعمالنا' }, { href: '/partners', label: 'شركاء النجاح' },
+  { href: '/about', label: 'قصتنا' }, { href: '/faq', label: 'الأسئلة الشائعة' }, { href: '/contact', label: 'تواصل وعرض سعر' }, { href: '/links', label: 'روابطنا' },
+];
 ---
 <footer class="relative overflow-hidden bg-ink pb-24 pt-12 text-cream-100/75 lg:pb-10 lg:pt-16">
-  <div class="plaque-band absolute inset-x-0 top-0"></div>
-  <div class="wrap grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-[1.3fr_1fr_1fr_1fr] lg:gap-12">
+  <div class="sadu-band absolute inset-x-0 top-0"></div>
+  <div class="wrap grid grid-cols-2 gap-x-6 gap-y-9 lg:grid-cols-[1.35fr_1fr_0.8fr_0.9fr_1fr] lg:gap-10">
     <div class="col-span-2 lg:col-span-1">
-      <img src="/brand/ks-logo-copper.svg" alt="كيف الشيوخ" width="182" height="66" loading="lazy" class="h-14 w-auto" />
-      <p class="mt-6 max-w-sm text-[0.95rem] leading-8">كيف الشيوخ — إحدى علامات {site.parent}. ضيافة سعودية للمناسبات منذ {site.founded}.</p>
-      <dl class="mt-6 space-y-1.5 text-sm">
+      <img src="/brand/ks-full-gold-on-dark.svg" alt="كيف الشيوخ" width="1185" height="1454" loading="lazy" class="h-36 w-auto md:h-40" />
+      <p class="mt-5 max-w-sm text-[0.95rem] leading-8">كيف الشيوخ للضيافة والمناسبات — إحدى علامات {site.parent}. ضيافة سعودية للمناسبات منذ {site.founded}.</p>
+      <dl class="mt-4 space-y-1 text-sm">
         <div class="flex gap-2"><dt class="text-cream-100/70">السجل التجاري:</dt><dd class="font-medium tabular-nums text-cream-100/90">{site.cr}</dd></div>
         <div class="flex gap-2"><dt class="text-cream-100/70">الرقم الضريبي:</dt><dd class="font-medium tabular-nums text-cream-100/90">{site.vat}</dd></div>
       </dl>
     </div>
     <nav aria-label="روابط الخدمات">
-      <h2 class="font-kufi text-base text-copper-300">الخدمات</h2>
+      <h2 class="text-base font-semibold text-gold-300">الخدمات</h2>
       <ul class="mt-4 space-y-2 text-[0.92rem]">
-        {services.map((s) => <li><a class="transition hover:text-copper-200" href={`/services/${s.slug}`}>{s.title}</a></li>)}
+        {SERVICES.map((s) => <li><a class="transition hover:text-gold-200" href={`/services/${s.slug}`}>{s.name}</a></li>)}
       </ul>
     </nav>
     <nav aria-label="المدن">
-      <h2 class="font-kufi text-base text-copper-300">نخدم في</h2>
+      <h2 class="text-base font-semibold text-gold-300">نخدم في</h2>
       <ul class="mt-4 space-y-2 text-[0.92rem]">
-        {site.cities.map((c) => <li>{c.name}</li>)}
+        {CITIES.map((c) => <li><a class="transition hover:text-gold-200" href={`/cities/${c.slug}`}>{c.name}</a></li>)}
       </ul>
-      <h2 class="mt-10 font-kufi text-base text-copper-300">تابعنا</h2>
-      <p class="mt-4 text-[0.95rem]" dir="ltr">{site.handle}</p>
+    </nav>
+    <nav aria-label="روابط الموقع">
+      <h2 class="text-base font-semibold text-gold-300">الموقع</h2>
+      <ul class="mt-4 space-y-2 text-[0.92rem]">
+        {more.map((m) => <li><a class="transition hover:text-gold-200" href={m.href}>{m.label}</a></li>)}
+      </ul>
     </nav>
     <div class="col-span-2 lg:col-span-1">
-      <h2 class="font-kufi text-base text-copper-300">تواصل</h2>
-      <address class="mt-5 space-y-4 not-italic text-[0.95rem]">
-        <a href={`tel:${site.phoneIntl}`} class="flex items-center gap-3 transition hover:text-copper-200"><Icon name="phone" class="size-4 text-copper-400" /><span dir="ltr">{site.phoneDisplay}</span></a>
-        <a href={waBase('مناسبة')} target="_blank" rel="noopener" class="flex items-center gap-3 transition hover:text-copper-200"><Icon name="whatsapp" class="size-4 text-copper-400" />واتساب</a>
-        <p class="flex items-start gap-3"><Icon name="pin" class="mt-1.5 size-4 shrink-0 text-copper-400" /><span>{site.address.district}، {site.address.city}<br /><span class="text-sm text-cream-100/70">{site.address.street}، {site.address.postal}</span></span></p>
+      <h2 class="text-base font-semibold text-gold-300">تواصل</h2>
+      <address class="mt-4 space-y-3.5 not-italic text-[0.95rem]">
+        <a href={tel} class="flex items-center gap-3 transition hover:text-gold-200"><Icon name="phone" class="size-4 text-gold-400" /><span dir="ltr">{site.phoneDisplay}</span></a>
+        <a href={waBase('مناسبة')} target="_blank" rel="noopener" class="flex items-center gap-3 transition hover:text-gold-200"><Icon name="whatsapp" class="size-4 text-gold-400" />واتساب</a>
+        <p class="flex items-start gap-3"><Icon name="pin" class="mt-1.5 size-4 shrink-0 text-gold-400" /><span>{site.address.district}، {site.address.city}<br /><span class="text-sm text-cream-100/70">{site.address.street}، {site.address.postal}</span></span></p>
+        <p class="text-sm" dir="ltr">{site.handle}</p>
       </address>
     </div>
   </div>
   <div class="wrap mt-10 flex flex-col gap-3 border-t border-cream-100/10 pt-6 text-sm text-cream-100/70 sm:flex-row sm:items-center sm:justify-between">
     <p>© {year} {site.parent}. جميع الحقوق محفوظة.</p>
-    <a href="#main" class="transition hover:text-copper-200">العودة للأعلى ↑</a>
+    <p class="flex gap-5"><a href="/privacy" class="hover:text-gold-200">الخصوصية</a><a href="/terms" class="hover:text-gold-200">الشروط</a></p>
   </div>
 </footer>

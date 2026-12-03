@@ -1,0 +1,11 @@
+---
+import Icon from './Icon.astro';
+import { waBase, tel } from '../data/site';
+---
+<nav aria-label="تواصل سريع" class="fixed inset-x-0 bottom-0 z-40 border-t border-gold-400/25 bg-ink/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-lg lg:hidden">
+  <ul class="grid grid-cols-3">
+    <li><a href={waBase('مناسبة')} target="_blank" rel="noopener" class="flex h-16 flex-col items-center justify-center gap-1 text-[0.8rem] font-medium text-gold-200"><Icon name="whatsapp" class="size-5" />واتساب</a></li>
+    <li><a href={tel} class="flex h-16 flex-col items-center justify-center gap-1 border-x border-gold-400/20 text-[0.8rem] text-cream-100"><Icon name="phone" class="size-5" />اتصال</a></li>
+    <li><a href="/contact" class="flex h-16 flex-col items-center justify-center gap-1 text-[0.8rem] text-cream-100"><Icon name="doc" class="size-5" />عرض سعر</a></li>
+  </ul>
+</nav>

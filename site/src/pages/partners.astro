@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Photo from '../components/Photo.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { PARTNERS } from '../data/partners';
+import { PARTNERS_PAGE, PARTNERS_NOTE } from '../data/home';
+import { PHOTOS } from '../data/photos';
+import { crumbsLd } from '../lib/seo';
+const path = '/partners';
+const crumbs = [{ name: 'الرئيسية', path: '/' }, { name: 'شركاء النجاح', path }];
+const proofs = ['t136', 't162', 't173', 't181', 't180', 't179'];
+---
+<Base title={PARTNERS_PAGE.seo.title} description={PARTNERS_PAGE.seo.desc} path={path} og={PHOTOS.t136.src} ld={[crumbsLd(crumbs)]}>
+  <PageHero k="t179" crumbs={crumbs} label="جهات وشركات" h1={PARTNERS_PAGE.seo.h1} lede={PARTNERS_PAGE.lede} compact />
+  <section class="bg-ink pb-11 md:pb-[5.5rem]">
+    <div class="wrap">
+      <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        {PARTNERS.map((p) => (
+          <li class="reveal rim flex flex-col items-center justify-between gap-3 rounded-2xl bg-[linear-gradient(180deg,#24201C,#1A1714)] p-4 text-center">
+            <div class="flex h-20 items-center"><img src={p.light} alt={p.name} width={p.w} height={p.h} loading="lazy" class="max-h-16 w-auto max-w-[85%] object-contain" /></div>
+            <div><h2 class="text-[0.92rem] font-semibold text-cream-50">{p.name}</h2><p class="mt-0.5 text-[0.78rem] text-cream-200/65">{p.where}</p></div>
+          </li>
+        ))}
+      </ul>
+      <div class="prose-ar reveal mx-auto mt-10 max-w-3xl text-cream-100/85">{PARTNERS_PAGE.body.map((p) => <p>{p}</p>)}</div>
+      <h2 class="h-section mt-12 text-center text-cream-50">من الميدان</h2>
+      <ul class="mt-6 grid grid-cols-2 gap-2.5 md:grid-cols-6 md:gap-3">
+        {proofs.map((k) => <li class="reveal overflow-hidden rounded-[0.9rem] ring-1 ring-gold-400/15"><Photo k={k} lb widths={[240, 400, 600]} sizes="(min-width:768px) 16vw, 50vw" class="aspect-[3/4] w-full object-cover" /></li>)}
+      </ul>
+      <p class="mt-6 text-center text-[0.82rem] text-cream-200/60">{PARTNERS_NOTE.split('\n')[1]}</p>
+    </div>
+  </section>
+  <CtaBand subject="ضيافة جهة أو شركة" title="ضيافة لجهتك أو شركتك" sub="طاقم سعودي بزي رسمي، وفاتورة ضريبية باسم الجهة." />
+</Base>

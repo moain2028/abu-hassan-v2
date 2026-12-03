@@ -1,0 +1,19 @@
+---
+import Icon from './Icon.astro';
+import { site, waBase, tel } from '../data/site';
+interface Props { subject?: string; title?: string; sub?: string }
+const { subject = 'مناسبة', title = 'جاهزون لمناسبتك؟', sub = 'أرسل التاريخ والمدينة وعدد الضيوف، ويصلك عرض سعر مكتوب.' } = Astro.props;
+---
+<section class="relative overflow-hidden bg-ink py-11 md:py-16" aria-label="احجز الآن">
+  <div class="wrap">
+    <div class="rim reveal relative overflow-hidden rounded-[1.6rem] bg-[radial-gradient(120%_120%_at_50%_0%,#3A1A1E_0%,#1E0C0F_55%,#140A0B_100%)] px-6 py-9 text-center md:px-12 md:py-12">
+      <img src="/brand/ks-icon-gold-on-dark.svg" alt="" width="1109" height="1110" loading="lazy" class="pointer-events-none absolute -bottom-10 -start-10 size-56 opacity-[0.07] md:size-72" />
+      <h2 class="h-section text-cream-50">{title}</h2>
+      <p class="mx-auto mt-2 max-w-xl text-cream-200/80">{sub}</p>
+      <div class="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+        <a href={waBase(subject)} target="_blank" rel="noopener" class="btn btn-metal"><Icon name="whatsapp" class="size-5" /> اطلب عرض سعر على واتساب</a>
+        <a href={tel} class="btn btn-velvet"><Icon name="phone" class="size-5" /> اتصل <span dir="ltr">{site.phoneDisplay}</span></a>
+      </div>
+    </div>
+  </div>
+</section>

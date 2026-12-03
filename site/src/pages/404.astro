@@ -1,20 +1,21 @@
 ---
 import Base from '../layouts/Base.astro';
-import Header from '../components/Header.astro';
 import Icon from '../components/Icon.astro';
+import { SERVICES } from '../data/services';
 import { waBase } from '../data/site';
 ---
-<Base title="الصفحة قيد التجهيز | كيف الشيوخ" description="هذه الصفحة قيد التجهيز. تواصل معنا على واتساب لطلب عرض سعر." path="/404">
-  <Header />
-  <main id="main" class="grid min-h-[100svh] place-items-center bg-ink px-6 text-center">
-    <div>
-      <img src="/brand/ks-icon-copper.svg" alt="" width="96" height="96" class="mx-auto size-24" />
-      <h1 class="h-display mt-8 text-4xl md:text-5xl"><span class="copper-text">نجهّز هذه الصفحة</span></h1>
-      <p class="mx-auto mt-4 max-w-md text-cream-100/75">الصفحة التي طلبتها قيد التجهيز. يسعدنا الرد عليك مباشرة على واتساب.</p>
-      <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-        <a href={waBase('استفسار')} target="_blank" rel="noopener" class="btn btn-copper"><Icon name="whatsapp" /> تواصل على واتساب</a>
-        <a href="/" class="btn btn-line">العودة للرئيسية</a>
+<Base title="الصفحة غير موجودة | كيف الشيوخ" description="الصفحة التي تبحث عنها غير موجودة. تصفح خدمات كيف الشيوخ للضيافة والمناسبات أو تواصل معنا على واتساب." path="/404" noindex>
+  <section class="bg-ink pb-16 pt-32 text-center md:pt-40">
+    <div class="wrap max-w-2xl">
+      <img src="/brand/ks-icon-gold-on-dark.svg" alt="" width="1109" height="1110" class="mx-auto size-36" />
+      <p class="latin mt-4 text-sm text-gold-400">404</p>
+      <h1 class="h-display mt-2 text-[2rem] text-cream-50">الصفحة غير موجودة</h1>
+      <p class="mt-3 text-cream-200/80">ربما تغيّر الرابط. هذه خدماتنا، أو اسألنا مباشرة.</p>
+      <div class="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+        <a href="/" class="btn btn-metal">الرئيسية</a>
+        <a href={waBase('استفسار')} target="_blank" rel="noopener" class="btn btn-velvet"><Icon name="whatsapp" class="size-5" /> واتساب</a>
       </div>
+      <ul class="mt-8 flex flex-wrap justify-center gap-2">{SERVICES.map((s) => <li><a href={`/services/${s.slug}`} class="inline-block rounded-full border border-gold-400/30 px-4 py-2 text-[0.88rem] text-cream-100 hover:border-gold-300">{s.name}</a></li>)}</ul>
     </div>
-  </main>
+  </section>
 </Base>

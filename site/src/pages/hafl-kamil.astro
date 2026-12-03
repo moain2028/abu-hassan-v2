@@ -1,0 +1,89 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Photo from '../components/Photo.astro';
+import Icon from '../components/Icon.astro';
+import SecHead from '../components/SecHead.astro';
+import FaqList from '../components/FaqList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { HAFL, PACKAGES } from '../data/home';
+import { serviceBySlug } from '../data/services';
+import { PHOTOS } from '../data/photos';
+import { wa } from '../data/site';
+import { crumbsLd, faqLd, serviceLd, abs } from '../lib/seo';
+const path = '/hafl-kamil';
+const crumbs = [{ name: 'الرئيسية', path: '/' }, { name: 'حفل كامل', path }];
+const ld = [
+  { ...serviceLd({ name: 'حفل كامل — ضيافة وكوش وبوفيه وتجهيز', desc: HAFL.seo.desc, path }),
+    hasOfferCatalog: { '@type': 'OfferCatalog', name: 'باقات الحفل الكامل', itemListElement: PACKAGES.map((p) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: p.name, description: p.fit }, url: abs(path) })) } },
+  crumbsLd(crumbs), faqLd(HAFL.faqs),
+];
+---
+<Base title={HAFL.seo.title} description={HAFL.seo.desc} path={path} og={PHOTOS.t013.src} ld={ld}>
+  <PageHero k="t013" crumbs={crumbs} label="الباقات" h1={HAFL.seo.h1} lede={HAFL.lede} subject="حفل كامل" />
+
+  <section class="bg-ink pb-11 md:pb-[5.5rem]">
+    <div class="wrap">
+      <ul class="grid gap-4 md:grid-cols-3 md:gap-5">
+        {PACKAGES.map((p, i) => (
+          <li class={`reveal plaque rim flex flex-col overflow-hidden ${p.featured ? 'md:-translate-y-3' : ''}`} id={p.id}>
+            <div class="relative">
+              <Photo k={p.image} lb widths={[420, 640, 900]} sizes="(min-width:768px) 33vw, 100vw" class="aspect-[16/10] w-full object-cover" />
+              {p.featured && <span class="absolute start-4 top-4 rounded-full bg-burg-800 px-3 py-1 text-xs font-semibold text-cream-50 ring-1 ring-gold-400/50">الأكثر طلباً</span>}
+            </div>
+            <div class="flex flex-1 flex-col p-5 md:p-6">
+              <p class="latin text-[0.68rem] text-gold-400">Package 0{i + 1}</p>
+              <h2 class="h-display mt-1 text-[1.75rem] text-cream-50">{p.name}</h2>
+              <p class="mt-1 text-[0.93rem] text-cream-200/70">{p.fit}</p>
+              <div class="hairline my-4"></div>
+              <ul class="flex-1 space-y-2.5">{p.items.map((it) => <li class="flex items-start gap-2 text-[0.93rem] leading-7 text-cream-100/90"><Icon name="check" class="mt-1.5 size-3.5 shrink-0 text-gold-400" />{it}</li>)}</ul>
+              <p class="mt-4 text-[0.82rem] text-cream-200/60">الخدمات: {p.services.map((s, j) => <><a href={`/services/${s}`} class="text-gold-300 hover:underline">{serviceBySlug(s).name}</a>{j < p.services.length - 1 ? '، ' : ''}</>)}</p>
+              <a href={wa(`السلام عليكم، أرغب في باقة «${p.name}» من كيف الشيوخ\nالتاريخ: \nالمدينة: \nعدد الضيوف: `)} target="_blank" rel="noopener" class={`btn mt-5 w-full !min-h-12 ${p.featured ? 'btn-metal' : 'btn-line'}`}><Icon name="whatsapp" /> اطلب هذه الباقة</a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="bg-cream-100 py-11 text-char-900 md:py-[5.5rem]" aria-labelledby="idea-title">
+    <div class="wrap grid items-center gap-8 md:grid-cols-[1.1fr_0.9fr] md:gap-12">
+      <div>
+        <SecHead light center={false} label="الفكرة" title="منسق واحد، وعرض واحد، وفاتورة واحدة" id="idea-title" />
+        <div class="prose-ar reveal mt-5 text-char-700/90">{HAFL.intro.map((p) => <p>{p}</p>)}</div>
+      </div>
+      <div class="reveal grid grid-cols-2 gap-3">
+        <div class="tile p-1.5"><Photo k="t014" widths={[300, 480]} sizes="(min-width:768px) 20vw, 50vw" class="aspect-[3/4] w-full rounded-[0.7rem] object-cover" /></div>
+        <div class="tile mt-8 p-1.5"><Photo k="t045" widths={[300, 480]} sizes="(min-width:768px) 20vw, 50vw" class="aspect-[3/4] w-full rounded-[0.7rem] object-cover" /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-char-900 py-11 md:py-[5.5rem]" aria-labelledby="steps-title">
+    <div class="wrap">
+      <SecHead label="من أول رسالة حتى الختام" title="هكذا يسير حفلك معنا" id="steps-title" />
+      <ol class="mt-7 grid gap-3 md:mt-10 md:grid-cols-5">
+        {HAFL.steps.map((s, i) => (
+          <li class="reveal plaque rim p-5"><span class="h-display gold-text text-[2rem]">{['١', '٢', '٣', '٤', '٥'][i]}</span><h3 class="mt-1 font-semibold text-cream-50">{s.t}</h3><p class="mt-1 text-[0.92rem] leading-7 text-cream-200/80">{s.d}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="bg-ink py-11 md:py-[5.5rem]" aria-labelledby="add-title">
+    <div class="wrap">
+      <SecHead label="إضافات" title="أضف لحفلك ما يميزه" id="add-title" />
+      <ul class="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2 md:mt-10 lg:grid-cols-3">
+        {HAFL.addons.map((a) => <li class="reveal flex gap-4 rounded-2xl border border-gold-400/20 p-5"><Icon name="plus" class="mt-1 size-5 shrink-0 text-gold-400" /><div><h3 class="font-semibold text-cream-50">{a.t}</h3><p class="mt-1 text-[0.93rem] leading-7 text-cream-200/80">{a.d}</p></div></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="bg-char-900 py-11 md:py-[5.5rem]" aria-labelledby="hfaq-title">
+    <div class="wrap grid gap-6 lg:grid-cols-[0.75fr_1.25fr] lg:gap-14">
+      <SecHead center={false} label="أسئلة شائعة" title="أسئلة عن الحفل الكامل" id="hfaq-title" />
+      <FaqList faqs={HAFL.faqs} />
+    </div>
+  </section>
+  <CtaBand subject="حفل كامل" />
+</Base>

@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import Photo from '../components/Photo.astro';
+import { CONTACT } from '../data/home';
+import { site, waBase, tel } from '../data/site';
+import { crumbsLd } from '../lib/seo';
+const path = '/contact';
+const crumbs = [{ name: 'الرئيسية', path: '/' }, { name: 'تواصل', path }];
+const map = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${site.address.street} ${site.address.district} ${site.address.city}`)}`;
+---
+<Base title={CONTACT.seo.title} description={CONTACT.seo.desc} path={path} ld={[crumbsLd(crumbs)]} pageType="ContactPage">
+  <PageHero crumbs={crumbs} label="عرض سعر" h1={CONTACT.seo.h1} lede={CONTACT.lede} compact />
+  <section class="bg-ink pb-11 md:pb-[5.5rem]">
+    <div class="wrap grid gap-6 lg:grid-cols-[1fr_1.1fr] lg:gap-10">
+      <div class="space-y-3">
+        <a href={waBase('مناسبة')} target="_blank" rel="noopener" class="reveal rim flex items-center gap-4 rounded-2xl bg-[linear-gradient(180deg,#2A2420,#1D1916)] p-5 transition hover:brightness-110">
+          <span class="grid size-12 shrink-0 place-items-center rounded-full bg-gold-400 text-ink"><Icon name="whatsapp" class="size-6" /></span>
+          <span><span class="block text-lg font-semibold text-cream-50">واتساب</span><span class="block text-[0.92rem] text-cream-200/75">الأسرع: رسالة جاهزة بتفاصيل المناسبة</span></span>
+        </a>
+        <a href={tel} class="reveal rim flex items-center gap-4 rounded-2xl bg-[linear-gradient(180deg,#2A2420,#1D1916)] p-5 transition hover:brightness-110">
+          <span class="grid size-12 shrink-0 place-items-center rounded-full border border-gold-400/60 text-gold-300"><Icon name="phone" class="size-6" /></span>
+          <span><span class="block text-lg font-semibold text-cream-50" dir="ltr">{site.phoneDisplay}</span><span class="block text-[0.92rem] text-cream-200/75">{CONTACT.hoursNote}</span></span>
+        </a>
+        <a href={map} target="_blank" rel="noopener" class="reveal rim flex items-center gap-4 rounded-2xl bg-[linear-gradient(180deg,#2A2420,#1D1916)] p-5 transition hover:brightness-110">
+          <span class="grid size-12 shrink-0 place-items-center rounded-full border border-gold-400/60 text-gold-300"><Icon name="pin" class="size-6" /></span>
+          <span><span class="block text-lg font-semibold text-cream-50">{site.address.district}، {site.address.city}</span><span class="block text-[0.92rem] text-cream-200/75">{site.address.street}، {site.address.postal} — على خرائط جوجل</span></span>
+        </a>
+        <div class="reveal rounded-2xl border border-gold-400/20 p-5 text-[0.92rem] leading-7 text-cream-200/80">
+          <p>كيف الشيوخ إحدى علامات <strong class="text-cream-50">{site.parent}</strong>.</p>
+          <p>السجل التجاري <span class="tabular-nums">{site.cr}</span> · الرقم الضريبي <span class="tabular-nums">{site.vat}</span></p>
+        </div>
+        <div class="reveal hidden overflow-hidden rounded-2xl lg:block"><Photo k="t167" widths={[480, 720]} sizes="40vw" class="aspect-[16/9] w-full object-cover" /></div>
+      </div>
+      <div class="reveal rounded-[1.25rem] bg-cream-100 p-5 text-char-900 md:p-8">
+        <h2 class="h-display text-[1.6rem]">اطلب عرض سعر</h2>
+        <p class="mb-5 mt-1 text-[0.95rem] text-char-700/80">أكمل الخانات، ويفتح واتساب والرسالة جاهزة.</p>
+        <QuoteForm />
+      </div>
+    </div>
+  </section>
+</Base>

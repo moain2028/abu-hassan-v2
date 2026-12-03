@@ -12,9 +12,11 @@ const hasForbidden = (text) => [...text.matchAll(/(?:\+?966|0)?\s?(5\d{8})/g)]
   .some((m) => createHash('sha256').update(m[1]).digest('hex') === FORBIDDEN_SHA);
 // روابط مخطط لها في docs/requirements/04-plan-sitemap-ux.md §3 ولم تُبنَ بعد (تحذير لا خطأ).
 // احذف المسار من هنا عند بناء صفحته.
-const PLANNED = [/^\/services(\/[a-z-]+)?\/?$/, /^\/cities\/[a-z]+\/?$/, /^\/portfolio\/?$/];
+const PLANNED = []; // كل صفحات الخريطة مبنية (2026-12-03)
 
 const errors = [];
+const titles = [];
+const descs = [];
 const warnings = new Set();
 if (!existsSync(join(DIST, 'index.html'))) {
   console.error('✘ site/dist/index.html غير موجود — شغّل npm run build أولاً');
@@ -42,6 +44,20 @@ for (const file of pages) {
   const h1 = (html.match(/<h1[\s>]/g) || []).length;
   if (h1 !== 1) errors.push(`${rel}: عدد H1 = ${h1} (المطلوب 1)`);
   if (hasForbidden(html)) errors.push(`${rel}: يحتوي الرقم الثاني الممنوع نشره`);
+  const t = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || '';
+  const d = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '';
+  if (t.length > 65) errors.push(`${rel}: العنوان أطول من 65 حرفاً (${t.length})`);
+  if (!rel.startsWith('404') && (d.length < 70 || d.length > 170)) errors.push(`${rel}: الوصف ${d.length} حرفاً (المطلوب 70–170)`);
+  if (!rel.startsWith('404')) { titles.push([rel, t]); descs.push([rel, d]); }
+  if (!rel.startsWith('404') && !/hreflang="ar-SA"/.test(html)) errors.push(`${rel}: hreflang ar-SA مفقود`);
+  if (!/<meta property="og:image" content="https:\/\//.test(html)) errors.push(`${rel}: og:image مفقود`);
+  for (const im of html.replace(/<script[\s\S]*?<\/script>/g, "").matchAll(/<img\b[^>]*>/g)) {
+    if (!/\salt="/.test(im[0])) errors.push(`${rel}: صورة بلا alt`);
+    if (!/\swidth="/.test(im[0]) || !/\sheight="/.test(im[0])) errors.push(`${rel}: صورة بلا أبعاد ${im[0].slice(0, 80)}`);
+  }
+  for (const m of html.matchAll(/(?:src|srcset|href)="(\/(?:_astro|brand|partners|og|fonts)\/[^" ,]+)/g)) {
+    if (!existsSync(join(DIST, decodeURI(m[1])))) errors.push(`${rel}: ملف مفقود ${m[1]}`);
+  }
   for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     try { JSON.parse(m[1]); } catch { errors.push(`${rel}: JSON-LD غير صالح`); }
   }
@@ -58,6 +74,10 @@ if (!home.includes(`wa.me/${PHONE}`)) errors.push('index.html: رابط واتس
 if (!home.includes(`tel:+${PHONE}`)) errors.push('index.html: رابط الاتصال على رقم الحجز مفقود');
 for (const f of ['robots.txt', 'sitemap-index.xml', 'favicon.svg']) {
   if (!existsSync(join(DIST, f))) errors.push(`${f} مفقود`);
+}
+for (const [arr, name] of [[titles, 'العنوان'], [descs, 'الوصف']]) {
+  const seen = new Map();
+  for (const [r, v] of arr) { if (seen.has(v)) errors.push(`${name} مكرر: ${r} و ${seen.get(v)}`); else seen.set(v, r); }
 }
 const big = files.filter((f) => statSync(f).size > 25 * 1024 * 1024);
 for (const f of big) errors.push(`${relative(DIST, f)} أكبر من 25MB (حد Cloudflare Pages للملف)`);
