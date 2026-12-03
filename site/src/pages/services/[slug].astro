@@ -40,23 +40,17 @@ const ld = [
 const facts = [{ pre: 'منذ ', b: String(SITE.since) }, { t: group.t }, { b: '5', t: ' مدن من جدة' }];
 ---
 <Inner title={s.seo.title} desc={s.seo.desc} ld={ld} og={img}>
-  <PageHero crumbs={crumbs} kicker={`الخدمة ${s.no} · ${group.t}`} h1={s.seo.h1} lede={s.lede.replace('\n', ' ')} img={img} pos={POS(s.image)} facts={facts} wa={waMsg(s.name)} />
+  <PageHero crumbs={crumbs} kicker={`${group.t}`} h1={s.seo.h1} lede={s.short} img={img} pos={POS(s.image)} facts={facts} wa={waMsg(s.name)} />
 
-  <section class="blk on-ink" aria-labelledby="intro-h">
+  <!-- round 1 (#6): no text wall at the top — what's included as cards first, then real photos, options, FAQ; the long text sits folded at the bottom -->
+  <section class="blk on-ink inc-blk" aria-labelledby="inc-h">
     <div class="wrap">
-      <h2 class="blk-h" id="intro-h">{s.name}</h2>
-      <div class="split blk-body">
-        <div class="prose rv">{s.intro.map((p) => <p>{p}</p>)}</div>
-        <aside class="rv">
-          <div class="lead pcard" data-lb="lead" data-cap={s.name} data-sub={ALT(s.image)}>
-            <span class="pimg"><Image src={img} alt={ALT(s.image)} widths={[420, 640, 900]} sizes="(min-width:900px) 420px, 92vw" loading="lazy" style={`object-position:${POS(s.image)}`} /></span>
-          </div>
-          <div class="panel">
-            <h3>ماذا تشمل الخدمة؟</h3>
-            <ul class="inc2">{s.includes.map((i) => <li><b>{i.title}</b><span>{i.desc}</span></li>)}</ul>
-          </div>
-        </aside>
-      </div>
+      <h2 class="blk-h" id="inc-h">ماذا تشمل الخدمة؟</h2>
+      <ul class="incs blk-body">
+        {s.includes.map((x, i) => (
+          <li class="inc-c rv" style={`transition-delay:${i * 50}ms`}><span class="inc-n latin">0{i + 1}</span><b>{x.title}</b><span>{x.desc}</span></li>
+        ))}
+      </ul>
     </div>
   </section>
 
@@ -65,7 +59,6 @@ const facts = [{ pre: 'منذ ', b: String(SITE.since) }, { t: group.t }, { b: '
   <section class="blk on-ink" aria-labelledby="opt-h">
     <div class="wrap">
       <h2 class="blk-h" id="opt-h">اختر ما يناسب مناسبتك</h2>
-      <p class="blk-sub">خيارات شائعة نعدّلها معك بحسب المكان وعدد الضيوف — لكل خيار رسالة جاهزة.</p>
       <ol class="opts blk-body">
         {s.options.map((o, i) => (
           <li class="opt rim rv" style={`transition-delay:${i * 70}ms`}>
@@ -80,19 +73,17 @@ const facts = [{ pre: 'منذ ', b: String(SITE.since) }, { t: group.t }, { b: '
     </div>
   </section>
 
-  <section class="blk on-deep" aria-labelledby="price-h">
+  <section class="blk on-deep" aria-labelledby="where-h">
     <div class="wrap">
-      <div class="split">
-        <div>
-          <h2 class="blk-h start" id="price-h">كيف نحسب العدد والسعر؟</h2>
-          <div class="prose blk-body rv">{s.pricing.map((p) => <p>{p}</p>)}</div>
-        </div>
-        <aside class="panel rv">
-          <h3>مناسبات تناسبها</h3>
+      <div class="where">
+        <div class="panel rv">
+          <h2 class="ph3" id="where-h">مناسبات تناسبها</h2>
           <ul class="tags">{s.occasions.map((o) => <li>{o}</li>)}</ul>
-          <h3 class="mt">نقدّمها في</h3>
-          <ul class="tags">{CITIES.map((c) => <li><a href={U.city(c.slug)}>{c.name}{c.slug === SITE.hq && ' (المقر)'}</a></li>)}</ul>
-        </aside>
+        </div>
+        <div class="panel rv">
+          <h2 class="ph3">نقدّمها في</h2>
+          <ul class="tags">{CITIES.map((c) => <li><a href={U.city(c.slug)}>{c.slug === 'sharqiya' ? 'المنطقة الشرقية' : c.name}{c.slug === SITE.hq && ' (المقر)'}</a></li>)}</ul>
+        </div>
       </div>
     </div>
   </section>
@@ -118,18 +109,37 @@ const facts = [{ pre: 'منذ ', b: String(SITE.since) }, { t: group.t }, { b: '
     </div>
   </section>
 
+  <section class="blk on-deep" aria-label="تفاصيل الخدمة">
+    <div class="wrap">
+      <details class="readmore">
+        <summary>{s.name}: التفاصيل الكاملة</summary>
+        <div class="prose">
+          {s.lede.split('\n').map((p) => <p>{p}</p>)}
+          {s.intro.map((p) => <p>{p}</p>)}
+          <h3>كيف نحسب العدد والسعر؟</h3>
+          {s.pricing.map((p) => <p>{p}</p>)}
+        </div>
+      </details>
+    </div>
+  </section>
+
   <CtaBand title={`اطلب ${s.name}`} wa={waMsg(s.name)} />
 </Inner>
 
 <style>
-  .lead { position: relative; padding: 7px; margin: 0 0 12px; cursor: zoom-in; }
-  @media (max-width: 899px) { .split > aside { order: -1; } }
-  .lead .pimg { aspect-ratio: 4 / 3; }
-  .inc2 { display: grid; gap: 10px; }
-  .inc2 li { display: grid; gap: 2px; padding-inline-start: 22px; position: relative; }
-  .inc2 li::before { content: ""; position: absolute; inset-inline-start: 2px; top: .7em; width: 11px; height: 6px; border-inline-start: 1.6px solid var(--rg); border-bottom: 1.6px solid var(--rg); transform: rotate(-45deg) scaleX(-1); }
-  .inc2 b { font-size: var(--fs-sm); color: var(--rg-hi); }
-  .inc2 span { font-size: var(--fs-xs); color: var(--cream-2); line-height: 1.8; }
+  .inc-blk { padding-top: 34px; }
+  .incs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .inc-c { position: relative; display: grid; align-content: start; gap: 4px; padding: 16px 14px 14px; border-radius: 18px;
+    background: var(--brush), radial-gradient(90% 80% at 100% 0%, rgba(226,194,122,.1), transparent 60%), linear-gradient(180deg, rgba(22,30,46,.85), rgba(11,15,24,.9));
+    box-shadow: inset 0 1px 0 rgba(255,242,214,.1), 0 0 0 1px rgba(201,162,74,.3); }
+  .inc-c::after { content: ""; position: absolute; inset: 5px; border-radius: 14px; border: 1px solid rgba(232,205,140,.14); pointer-events: none; }
+  .inc-n { font-size: .7rem; color: var(--rg); }
+  .inc-c b { font-family: var(--f-head); font-size: 1.08rem; color: var(--rg-hi); line-height: 1.45; }
+  .inc-c span:last-child { font-size: var(--fs-xs); line-height: 1.75; color: var(--cream-2); }
+  @media (min-width: 900px) { .incs { grid-template-columns: repeat(3, 1fr); gap: 16px; } .inc-c { padding: 22px 20px; } }
+  .where { display: grid; gap: 12px; }
+  @media (min-width: 900px) { .where { grid-template-columns: 1fr 1fr; gap: 18px; } }
+  .ph3 { font-family: var(--f-head); font-size: var(--fs-h3); color: var(--rg-hi); margin-bottom: 10px; }
   .opts { display: grid; gap: 12px; }
   .opt { display: flex; flex-direction: column; gap: 6px; padding: 18px 16px; border-radius: 20px; --rim-w: 1.2px; background: var(--brush), linear-gradient(180deg, rgba(24,31,44,.85), rgba(12,16,22,.9)); }
   .opt .on { font-size: .66rem; color: var(--rg); }

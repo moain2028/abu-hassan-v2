@@ -30,7 +30,7 @@ const A = SITE.address;
     <div class="wrap">
       <h2 class="blk-h" id="vals-h">ما نلتزم به في كل مناسبة</h2>
       <ol class="steps cols blk-body">{ABOUT.values.map((v) => <li class="rv"><b>{v.t}</b><p>{v.d}</p></li>)}</ol>
-      <div class="prose blk-body rv">{ABOUT.body.map((p) => <p>{p}</p>)}</div>
+      <details class="readmore blk-body"><summary>قصة كيف الشيوخ كاملة</summary><div class="prose">{ABOUT.body.map((p) => <p>{p}</p>)}</div></details>
     </div>
   </section>
 

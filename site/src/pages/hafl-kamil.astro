@@ -20,11 +20,11 @@ const ld = [
 ---
 <Inner title={HAFL.seo.title} desc={HAFL.seo.desc} ld={ld} og={IMG.t013}>
   <PageHero crumbs={crumbs} kicker="الباقات" h1={HAFL.seo.h1} lede={HAFL.lede} img={IMG.t013} pos="50% 40%" facts={[{ t: 'منسق واحد' }, { t: 'عرض مكتوب واحد' }, { t: 'فاتورة ضريبية واحدة' }]} wa={waMsg('حفل كامل')} />
-  <section class="blk on-ink"><div class="wrap"><h2 class="blk-h">لماذا حفل كامل من جهة واحدة؟</h2><div class="prose blk-body rv">{HAFL.intro.map((p) => <p>{p}</p>)}</div></div></section>
-  <Packages bg="on-deep" more={false} full />
+    <Packages bg="on-deep" more={false} full />
   <section class="blk on-ink"><div class="wrap"><h2 class="blk-h">كيف نرتّب حفلك خطوة بخطوة</h2><ol class="steps cols blk-body">{HAFL.steps.map((s) => <li class="rv"><b>{s.t}</b><p>{s.d}</p></li>)}</ol></div></section>
   <section class="blk on-deep"><div class="wrap"><h2 class="blk-h">إضافات تختارها</h2><ol class="steps cols3 blk-body">{HAFL.addons.map((s) => <li class="rv"><b>{s.t}</b><p>{s.d}</p></li>)}</ol></div></section>
   <Works title="من حفلات جهّزناها كاملة" shots={MIX(10, ['kosha', 'buffet', 'qahwajiyat', 'tumur', 'shaabi'])} />
   <Faq faqs={HAFL.faqs} title="أسئلة عن الحفل الكامل" />
+  <section class="blk on-deep"><div class="wrap"><details class="readmore"><summary>لماذا حفل كامل من جهة واحدة؟</summary><div class="prose">{HAFL.intro.map((p) => <p>{p}</p>)}</div></details></div></section>
   <CtaBand title="أخبرنا عن حفلك ونرسل لك الباقة المناسبة" wa={waMsg('حفل كامل')} />
 </Inner>

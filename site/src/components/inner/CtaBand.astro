@@ -1,18 +1,24 @@
 ---
+// Closing call to action — round 1 (#7): WhatsApp | call side by side at every width; optional third link (e.g. packages).
 import Icon from '../Icon.astro';
 import { waLink, telLink, SITE } from '../../lib/site';
-interface Props { title: string; text?: string; wa: string }
-const { title, text = 'اكتبوا نوع المناسبة وتاريخها والمدينة أو الحي وعدد الضيوف، ونرد عليكم بالترتيب المناسب.', wa } = Astro.props;
+interface Props { title: string; text?: string; wa: string; link?: { href: string; t: string } }
+const { title, text = 'اكتبوا نوع المناسبة وتاريخها والمدينة أو الحي وعدد الضيوف، ونرد عليكم بالترتيب المناسب.', wa, link } = Astro.props;
 ---
 <section class="blk on-ink" data-chrome>
   <div class="wrap">
     <div class="cta-band rim rv">
       <h2>{title}</h2>
       <p>{text}</p>
-      <div class="ph-cta">
-        <a href={waLink(wa)} class="btn btn-rg" target="_blank" rel="noopener"><Icon name="wa" /> أرسل التفاصيل على واتساب</a>
+      <div class="duo fit cb-duo">
+        <a href={waLink(wa)} class="btn btn-rg" target="_blank" rel="noopener"><Icon name="wa" /> واتساب</a>
         <a href={telLink} class="btn btn-wine"><Icon name="phone" /> <span dir="ltr">{SITE.phone}</span></a>
       </div>
+      {link && <a class="cb-link" href={link.href}>{link.t} ‹</a>}
     </div>
   </div>
 </section>
+<style>
+  .cb-duo { margin-top: 16px; max-width: 460px; }
+  .cb-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; color: var(--rg-hi); border-bottom: 1px dashed rgba(226,194,122,.5); }
+</style>

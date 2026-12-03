@@ -1,48 +1,75 @@
 ---
-// /links — one screen for the QR code on staff cards and social bios (client approved, R-21). Not in the sitemap.
+// /links — round 1 (#17), Keif's link-in-bio pattern: one screen for the QR on staff cards and social bios.
+// Logo + every channel as a card (WhatsApp, call, the four accounts — all @keifshuyukh — the website, the HQ map)
+// and the four core sections. No header/footer/FAB. WhatsApp | call side by side. noindex (contact hub, not a search page).
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { SITE, waLink, telLink } from '../lib/site';
 import { U } from '../lib/routes';
 import { LINKS } from '../data/home';
 const wa = waLink('السلام عليكم، وصلتكم من صفحة الروابط. أبي عرض سعر من كيف الشيوخ.\nنوع المناسبة: \nالمدينة: \nالتاريخ: ');
-const links = [
-  { href: U.services, t: 'خدماتنا', s: 'تسع خدمات من جهة واحدة' },
-  { href: U.hafl, t: 'حفل كامل', s: 'باقات ضيافة وكوش وبوفيه' },
-  { href: U.works, t: 'أعمالنا', s: 'صور حقيقية من مناسباتنا' },
-  { href: U.cities, t: 'المدن', s: 'جدة ومكة والرياض والطائف والشرقية' },
-  { href: '/', t: 'الموقع', s: 'keifshuyukh.com' },
+const A = SITE.address;
+const map = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${A.street} ${A.district} ${A.city}`)}`;
+const sub: Record<string, string> = { insta: 'صور وفيديو من مناسباتنا', x: 'أخبارنا وأعمالنا', snap: 'يومياتنا في المناسبات', tiktok: 'مقاطع قصيرة من الصب والتجهيز' };
+const sections = [
+  { href: U.services, t: 'خدماتنا' }, { href: U.works, t: 'أعمالنا' }, { href: U.hafl, t: 'حفل كامل' }, { href: U.uniforms, t: 'الأزياء' },
 ];
 ---
 <Base title={LINKS.seo.title} desc={LINKS.seo.desc} noindex>
   <main id="main" class="lk">
     <div class="lk-card rim">
-      <picture><source srcset="/brand/emblem-192.avif" type="image/avif" /><img src="/brand/emblem-192.webp" width="96" height="96" alt="شعار كيف الشيوخ" /></picture>
+      <picture><source srcset="/brand/emblem-192.avif" type="image/avif" /><img src="/brand/emblem-192.webp" width="104" height="104" alt="شعار كيف الشيوخ" /></picture>
       <h1>كيف الشيوخ</h1>
-      <p class="latin">KEIF ALSHUYUKH · SINCE {SITE.since}</p>
-      <p class="sub">للضيافة والمناسبات — إحدى علامات {SITE.parent}</p>
-      <a href={wa} class="btn btn-rg big" target="_blank" rel="noopener"><Icon name="wa" /> واتساب</a>
-      <a href={telLink} class="btn btn-wine big"><Icon name="phone" /> اتصال <span dir="ltr">{SITE.phone}</span></a>
-      <ul class="lk-list">{links.map((l) => <li><a href={l.href}><b>{l.t}</b><small>{l.s}</small></a></li>)}</ul>
-      <figure class="qr"><img src="/brand/links-qr.svg" width="150" height="150" alt="رمز QR لصفحة الروابط" loading="lazy" /><figcaption>صوّر الرمز وشارك الصفحة</figcaption></figure>
+      <p class="sub">للضيافة والمناسبات — منذ <span class="num">{SITE.since}</span></p>
+      <p class="hd latin">@keifshuyukh</p>
+
+      <div class="duo big">
+        <a href={wa} class="btn btn-rg" target="_blank" rel="noopener" data-ev="wa_links"><Icon name="wa" /> واتساب</a>
+        <a href={telLink} class="btn btn-wine" data-ev="call_links"><Icon name="phone" /> اتصال</a>
+      </div>
+
+      <ul class="ch-list">
+        {SITE.socials.map((x) => (
+          <li><a href={x.url} target="_blank" rel="noopener me" data-ev={`social_${x.id}_links`}>
+            <span class="ci"><Icon name={x.id as 'insta'} /></span><span class="ct"><b>{x.name}</b><small>{sub[x.id]}</small></span><span class="go" aria-hidden="true">‹</span>
+          </a></li>
+        ))}
+        <li><a href="/"><span class="ci"><Icon name="plus" /></span><span class="ct"><b>الموقع</b><small class="latin">keifshuyukh.com</small></span><span class="go" aria-hidden="true">‹</span></a></li>
+        <li><a href={map} target="_blank" rel="noopener"><span class="ci"><Icon name="pin" /></span><span class="ct"><b>موقعنا على الخريطة</b><small>{A.district}، {A.city}</small></span><span class="go" aria-hidden="true">‹</span></a></li>
+      </ul>
+
+      <nav class="secs" aria-label="أقسام الموقع">{sections.map((s) => <a href={s.href}>{s.t}</a>)}</nav>
+
+      <figure class="qr"><img src="/brand/links-qr.svg" width="132" height="132" alt="رمز QR لصفحة الروابط" loading="lazy" /><figcaption>صوّر الرمز وشارك الصفحة</figcaption></figure>
+      <p class="foot">{SITE.fullName} — إحدى علامات {SITE.parent}</p>
     </div>
   </main>
 </Base>
 <style>
-  .lk { min-height: 100svh; display: grid; place-items: center; padding: max(24px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
-    background: radial-gradient(80% 60% at 50% 0%, rgba(22,48,92,.55), transparent 70%), var(--ink); }
-  .lk-card { width: 100%; max-width: 420px; display: grid; gap: 10px; justify-items: center; text-align: center; padding: 26px 18px 22px; border-radius: 26px; --rim-w: 1.5px;
-    background: var(--brush), linear-gradient(180deg, rgba(24,31,44,.85), rgba(12,16,22,.9)); box-shadow: 0 30px 60px -30px #000; }
-  .lk-card img { filter: drop-shadow(0 0 16px rgba(226,194,122,.25)); }
-  h1 { font-family: var(--f-head); font-size: 1.7rem; line-height: 1.4; background: var(--grad-rg-v); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-  .latin { font-size: .7rem; letter-spacing: .28em; color: var(--rg); margin-top: -6px; }
-  .sub { font-size: var(--fs-sm); color: var(--cream-2); margin-bottom: 6px; }
-  .big { width: 100%; height: 52px; font-size: 1.02rem; }
-  .lk-list { width: 100%; display: grid; gap: 8px; margin-top: 6px; }
-  .lk-list a { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 52px; padding: 0 16px; border-radius: 14px; background: rgba(10,12,17,.6); box-shadow: 0 0 0 1px rgba(201,162,74,.3); }
-  .lk-list b { font-family: var(--f-head); font-size: 1.05rem; color: var(--rg-hi); }
-  .lk-list small { font-size: var(--fs-xs); color: var(--cream-3); }
-  .qr { margin-top: 10px; display: grid; justify-items: center; gap: 6px; }
-  .qr img { border-radius: 12px; box-shadow: 0 0 0 1px rgba(201,162,74,.4); filter: none; }
-  .qr figcaption { font-size: var(--fs-xs); color: var(--cream-3); }
+  .lk { min-height: 100svh; display: grid; place-items: center; padding: max(20px, env(safe-area-inset-top)) 14px max(20px, env(safe-area-inset-bottom));
+    background: radial-gradient(80% 50% at 50% 0%, rgba(226,194,122,.14), transparent 70%), radial-gradient(70% 60% at 50% 100%, rgba(22,48,92,.45), transparent 70%), var(--ink); }
+  .lk-card { width: 100%; max-width: 440px; display: grid; gap: 10px; justify-items: center; text-align: center; padding: 26px 16px 18px; border-radius: 220px 220px 26px 26px / 70px 70px 26px 26px; --rim-w: 1.5px;
+    background: var(--brush), linear-gradient(180deg, rgba(24,31,44,.88), rgba(10,13,19,.94)); box-shadow: 0 30px 60px -30px #000; }
+  .lk-card > picture img { filter: drop-shadow(0 0 18px rgba(226,194,122,.3)); }
+  h1 { font-family: var(--f-head); font-size: 1.9rem; line-height: 1.3; background: var(--grad-rg-v); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .num { font-family: var(--f-num); }
+  .sub { font-size: var(--fs-sm); color: var(--cream-2); margin-top: -6px; }
+  .hd { font-size: .7rem; color: var(--rg); letter-spacing: .22em; text-transform: none; }
+  .big { margin-top: 4px; }
+  .big .btn { height: 52px; font-size: 1.02rem; }
+  .ch-list { width: 100%; display: grid; gap: 8px; margin-top: 4px; }
+  .ch-list a { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 12px; border-radius: 16px; text-align: start;
+    background: rgba(10,12,17,.6); box-shadow: inset 0 1px 0 rgba(255,242,214,.06), 0 0 0 1px rgba(201,162,74,.3); transition: background .25s, transform .25s; }
+  .ch-list a:hover { background: rgba(201,162,74,.1); transform: translateY(-1px); }
+  .ci { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: #0e1421; background: var(--brush), var(--metal-btn); }
+  .ct { flex: 1; display: grid; line-height: 1.4; }
+  .ct b { font-family: var(--f-head); font-size: 1.05rem; color: var(--rg-hi); }
+  .ct small { font-size: var(--fs-xs); color: var(--cream-3); }
+  .ct small.latin { letter-spacing: .1em; text-transform: none; font-size: .72rem; }
+  .go { color: var(--rg); font-size: 1.3rem; }
+  .secs { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 4px; }
+  .secs a { display: grid; place-items: center; min-height: 44px; border-radius: 12px; font-family: var(--f-head); color: var(--rg-hi); box-shadow: 0 0 0 1px rgba(201,162,74,.25); }
+  .qr { margin-top: 6px; display: grid; justify-items: center; gap: 4px; }
+  .qr img { border-radius: 12px; box-shadow: 0 0 0 1px rgba(201,162,74,.4); }
+  .qr figcaption, .foot { font-size: var(--fs-xs); color: var(--cream-3); }
 </style>
