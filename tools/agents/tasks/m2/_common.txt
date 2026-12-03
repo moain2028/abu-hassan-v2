@@ -1,0 +1,6 @@
+## Shared context (read first)
+- Project: «طيف الضيافة» TAYF AL-DIAFA, tayfaldiafa.com — luxury Arabic RTL marketing site for a Saudi hospitality provider in the Eastern Province (coffee servers قهوجيين/صبابين/مباشرين + female staff قهوجيات/صبابات + event equipment rental). WhatsApp 0535412040. No prices anywhere. 95% of visitors are on phones.
+- New site will be built with Astro 6 (static, minimal JS), Tailwind 4, CSS-first animation, GSAP only for signature moments.
+- Owner's own previous repos are cloned read-only under /tmp/repos/. Do NOT modify them. Do NOT run npm install inside them. You may read any file, grep, and run small node/python scripts.
+- Output language: Arabic for prose, keep code/paths/identifiers in English. Be concrete: cite file paths and line ranges. No fluff.
+- Write ONLY the output file named in your task. Nothing else.

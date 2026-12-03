@@ -17,9 +17,11 @@ site/.astro/
 # الوسائط الخام الكبيرة (content/media/README.md): الأصول الخام والفيديو الأصلي خارج git
 content/media/_raw/
 *.mp4
+!docs/client/originals/**/*.mp4
 *.mov
 *.MOV
 *.zip
+!docs/client/originals/**/*.zip
 
 # أدوات وأنظمة
 .DS_Store
@@ -29,3 +31,8 @@ Thumbs.db
 *.log
 npm-debug.log*
 .lighthouseci/
+
+# طيف: مخرجات الوكلاء والأدوات
+tools/agents/runs/
+tools/out/
+.dev.vars

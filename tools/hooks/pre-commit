@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# يمنع رفع الأسرار. فعّله مرة لكل نسخة: git config core.hooksPath tools/hooks
+# تجاوز طارئ (لا يُنصح): git commit --no-verify
+set -uo pipefail
+fail=0
+
+# 1) ملفات أسرار لا تُرفع أبداً
+bad_files=$(git diff --cached --name-only --diff-filter=ACMR | grep -E '(^|/)(\.env(\..+)?|\.dev\.vars|\.genspark_llm\.yaml|.*\.pem|id_rsa.*)$' | grep -v '\.env\.example$' || true)
+if [ -n "$bad_files" ]; then echo "✘ ملف أسرار في الـ commit:"; echo "$bad_files" | sed 's/^/   /'; fail=1; fi
+
+# 2) أنماط مفاتيح/توكنات في الأسطر المضافة
+patterns='gsk-[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|sk-[A-Za-z0-9_-]{32,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{35}|xox[baprs]-[A-Za-z0-9-]{10,}|-----BEGIN [A-Z ]*PRIVATE KEY-----'
+hits=$(git diff --cached -U0 --no-color -- . ':(exclude)tools/hooks/pre-commit' | grep -E '^\+[^+]' | grep -nEo "$patterns" || true)
+if [ -n "$hits" ]; then echo "✘ يبدو أن هناك مفتاحاً/توكناً في الأسطر المضافة:"; echo "$hits" | sed -E 's/(.{12}).*/   \1…/'; fail=1; fi
+
+[ $fail -eq 1 ] && { echo "تم إيقاف الـ commit. أزل السر (ضعه في متغير بيئة) ثم أعد المحاولة."; exit 1; }
+exit 0
