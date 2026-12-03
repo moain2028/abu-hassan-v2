@@ -1,6 +1,12 @@
 # Changelog
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 ## [Unreleased]
+### Added
+- `content/media/telegram-ahlam/`: صور محادثة احلام سبعان مدققة: 148 صورة فريدة بأسماء `ترتيب-رقم-وصف` مرتبة بالجودة، ولقطات 51 فيديو، والفهرس مع التقييم البصري والصلاحية وقسم الموقع، وتحليل كلام احلام، وتقرير التدقيق.
+- `content/media/partners/`: 10 شعارات شركاء رسمية من مواقع الجهات (SVG/PNG/WebP)، واللوحة، وجدول المصادر.
+- `content/media/_index.csv`: سطر لكل ملف فريد.
+### Changed
+- قاعدة الشركاء: الشعار من الموقع الرسمي فقط، لا قص من الصور.
 ## [0.4.0] - 2026-12-03
 ### Added
 - المستودع abu-hassan بهيكلية موحدة: `site/` (بتاريخه الكامل عبر git subtree)، `docs/` (متطلبات، تصميم، ADR، runbooks، postmortems)، `brand/`، `refs/`، `content/media/`.
