@@ -1,0 +1,32 @@
+---
+// /uniforms/ — round 1 (#5): a real catalogue page (was a button that opened a service page unexpectedly).
+// Hero (glass over photo) → sticky filters + 2-col grid (photo = viewer, link = the service it comes with) → FAQ → folded long text → CTA.
+import Inner from '../layouts/Inner.astro';
+import PageHero from '../components/inner/PageHero.astro';
+import Catalog from '../components/inner/Catalog.astro';
+import Faq from '../components/inner/Faq.astro';
+import CtaBand from '../components/inner/CtaBand.astro';
+import { UNIFORMS_PAGE as P } from '../data/home';
+import { IMG, ALT } from '../lib/images';
+import { SITE } from '../lib/site';
+import { U, HOME_CRUMB, crumbsLd, faqLd, abs, waMsg } from '../lib/routes';
+const crumbs = [HOME_CRUMB, { name: 'الأزياء', href: U.uniforms }];
+const ld = [crumbsLd(crumbs), faqLd(P.faqs), { '@type': 'CollectionPage', name: P.seo.h1, about: { '@id': `${SITE.url}/#business` },
+  hasPart: P.items.map((i) => ({ '@type': 'ImageObject', name: i.t, description: ALT(i.k), contentUrl: abs((IMG as Record<string, ImageMetadata>)[i.k].src) })) }].filter(Boolean) as Record<string, unknown>[];
+---
+<Inner title={P.seo.title} desc={P.seo.desc} ld={ld} og={IMG.t166}>
+  <PageHero crumbs={crumbs} kicker="الأزياء" h1={P.seo.h1} lede={P.lede} img={IMG.t166} pos="50% 35%" wa={waMsg(P.seo.h1)} compact facts={[{ b: String(P.items.length), t: ' صورة حقيقية' }, { t: 'من أعمالنا' }]} />
+  <section class="blk on-ink cat-blk">
+    <div class="wrap">
+      <Catalog items={P.items} cats={P.cats} group="uniforms" label="تصنيفات الأزياء" frame="arch" />
+    </div>
+  </section>
+  <Faq faqs={P.faqs} title="أسئلة عن الأزياء" />
+  <section class="blk on-ink">
+    <div class="wrap">
+      <details class="readmore"><summary>{P.seo.h1}: التفاصيل</summary><div class="prose">{P.more.map((p) => <p>{p}</p>)}</div></details>
+    </div>
+  </section>
+  <CtaBand title="اختر الزي ونجهز الطاقم" wa={waMsg(P.seo.h1)} />
+</Inner>
+<style>.cat-blk { padding-top: 6px; }</style>

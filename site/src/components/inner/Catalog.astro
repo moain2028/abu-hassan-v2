@@ -1,0 +1,81 @@
+---
+// Catalogue grid with sticky category filters — round 1 (super.moain #1 #3 #4 #12), used by /uniforms/, /offerings/
+// and /portfolio/. One pattern everywhere so the visitor learns it once:
+//   • filter chips stick under the header while scrolling (.stick) and deep-link with ?c=<cat>
+//   • 2 columns on phones (never one huge photo per screen), 3 on tablets, 4 on desktop; the first card is featured
+//   • tapping a PHOTO opens the viewer (it is a gallery); the text link under it opens the service page (structure §6)
+import { Image } from 'astro:assets';
+import { IMG, ALT, POS, type ImgKey } from '../../lib/images';
+export type CatItem = { k: string; t: string; s?: string; cat: string; href?: string; hrefT?: string };
+interface Props { items: CatItem[]; cats: { id: string; t: string }[]; group: string; label: string; feature?: boolean; frame?: 'arch' | 'fcard' }
+const { items, cats, group, label, feature = true, frame = 'fcard' } = Astro.props;
+const count = (c: string) => items.filter((i) => i.cat === c).length;
+---
+<div class="stick" data-cat-bar>
+  <div class="chips" role="toolbar" aria-label={label}>
+    <button type="button" aria-pressed="true" data-f="all">الكل <span>{items.length}</span></button>
+    {cats.filter((c) => count(c.id)).map((c) => <button type="button" aria-pressed="false" data-f={c.id}>{c.t} <span>{count(c.id)}</span></button>)}
+  </div>
+</div>
+<ul class="cgrid" data-cat-grid>
+  {items.map((it, i) => (
+    <li class:list={['ci', { big: feature && i === 0 }]} data-cat={it.cat}>
+      <figure class:list={[frame, 'ci-img']} data-lb={group} data-cap={it.t} data-sub={it.s ?? ''}>
+        <Image src={IMG[it.k as ImgKey]} alt={ALT(it.k)} widths={[320, 520, 900, 1200]} sizes={feature && i === 0 ? '(min-width:900px) 580px, 92vw' : '(min-width:900px) 280px, 46vw'} loading={i < 4 ? 'eager' : 'lazy'} style={`object-position:${POS(it.k)}`} />
+        {frame === 'fcard' && <span class="frame" aria-hidden="true" />}
+        <figcaption class="cap"><b>{it.t}</b>{it.s && <span class="cs">{it.s}</span>}</figcaption>
+      </figure>
+      {it.href && <a class="ci-go" href={it.href}>{it.hrefT ?? 'تفاصيل الخدمة'} ‹</a>}
+    </li>
+  ))}
+</ul>
+<p class="cnone" hidden data-cat-none>لا توجد عناصر في هذا التصنيف.</p>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-cat-bar]').forEach((bar) => {
+    const grid = bar.nextElementSibling as HTMLElement;
+    const btns = [...bar.querySelectorAll<HTMLButtonElement>('[data-f]')];
+    const cards = [...grid.querySelectorAll<HTMLElement>('[data-cat]')];
+    const set = (f: string, push = false) => {
+      if (!btns.some((b) => b.dataset.f === f)) f = 'all';
+      btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.f === f)));
+      cards.forEach((c) => { const on = f === 'all' || c.dataset.cat === f; c.hidden = !on; const fig = c.querySelector<HTMLElement>('[data-lb]'); if (fig) { fig.dataset.lbOn ??= fig.dataset.lb; fig.dataset.lb = on ? fig.dataset.lbOn! : 'off'; } });
+      grid.classList.toggle('filtered', f !== 'all');
+      if (push) { const u = new URL(location.href); f === 'all' ? u.searchParams.delete('c') : u.searchParams.set('c', f); history.replaceState(null, '', u); }
+    };
+    btns.forEach((b) => b.addEventListener('click', () => {
+      set(b.dataset.f!, true);
+      b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+      const top = grid.getBoundingClientRect().top + scrollY - bar.offsetHeight - (parseFloat(getComputedStyle(bar).top) || 0);
+      if (scrollY > top) scrollTo({ top, behavior: 'smooth' });
+    }));
+    const q = new URLSearchParams(location.search).get('c');
+    if (q) set(q);
+  });
+</script>
+
+<style>
+  .cgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+  .ci { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .ci-img { aspect-ratio: 3 / 4; margin: 0; }
+  .ci.big { grid-column: 1 / -1; }
+  .ci.big .ci-img { aspect-ratio: 4 / 3; }
+  .cgrid.filtered .ci.big { grid-column: auto; }
+  .cgrid.filtered .ci.big .ci-img { aspect-ratio: 3 / 4; }
+  .ci .cap { padding: 40px 10px 12px; }
+  .ci .cap b { font-size: .98rem; line-height: 1.45; }
+  .ci.big .cap b { font-size: clamp(1.3rem, 1.1rem + 1vw, 1.8rem); }
+  .ci:not(.big) .cs { display: none; }
+  .ci .cs { display: block; font-size: .76rem; color: var(--cream-3); line-height: 1.5; }
+  .ci-go { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding-inline: 6px; text-align: center; line-height: 1.3; border-radius: 12px; font-size: var(--fs-xs); color: var(--rg);
+    box-shadow: 0 0 0 1px rgba(201,162,74,.25); background: rgba(14,18,27,.6); transition: background .25s, color .25s; }
+  .ci-go:hover { color: #0e1421; background: var(--metal-btn); }
+  .cnone { text-align: center; color: var(--cream-3); padding: 30px 0; }
+  @media (min-width: 600px) { .cgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 900px) {
+    .ci:not(.big) .cs { display: block; }
+    .cgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 20px; }
+    .ci.big { grid-column: span 2; grid-row: span 2; }
+    .ci.big .ci-img { aspect-ratio: auto; flex: 1; }
+  }
+</style>
