@@ -8,7 +8,8 @@ export default defineConfig({
   trailingSlash: 'ignore',
   build: { inlineStylesheets: 'always', format: 'directory' },
   compressHTML: true,
-  integrations: [sitemap({ filter: (u) => !/\/(links|404)\/?$/.test(u) })],
+  // draft service×city pages (noindex) stay out of the sitemap until approved — keep in sync with CITY_SERVICES.draft
+  integrations: [sitemap({ filter: (u) => !/\/(links|404)\/?$/.test(u) && !/\/cities\/makkah\/qahwajiyat\/?$/.test(u) })],
   image: { responsiveStyles: false },
   vite: {
     plugins: [tailwindcss()],

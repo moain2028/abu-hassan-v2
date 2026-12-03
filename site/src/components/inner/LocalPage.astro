@@ -1,0 +1,37 @@
+---
+// Local landing page — round 1 (super.moain #13, ADR-0015): a city page or a service×city page IS the home page
+// with custom content («كأنها الرئيسية… نفس الهيكلية، المحتوى مخصص»): same header/menu, same hero, same sections
+// (who we serve → services → works → partners → uniforms → offerings → packages → why → [local block] → map → FAQ →
+// order form), only the H1/title/line/points, the order of services, the photos, the FAQ and the local block change.
+// The long local text sits folded at the bottom of the local block («اقرأ المزيد») — in the HTML for search engines.
+import Base from '../../layouts/Base.astro';
+import Header from '../Header.astro';
+import Hero from '../Hero.astro';
+import Body from '../Body.astro';
+import Partners from '../Partners.astro';
+import Footer from '../Footer.astro';
+import type { Shot } from '../../lib/gallery';
+import type { Crumb } from '../../lib/routes';
+import type { Faq, Seo } from '../../data/types';
+import '../../styles/inner.css';
+
+interface Props {
+  seo: Seo; path: string; crumbs: Crumb[]; lede: string; pts: string[]; wa: string; cityName: string; place: string;
+  first?: string[]; svcHref?: (slug: string) => string; topic?: string;
+  shots: Shot[]; faqs: Faq[]; worksTitle: string; faqTitle: string; servicesTitle: string;
+  ld: Record<string, unknown>[]; noindex?: boolean; og?: string; proofCity?: { b: string; t: string; href: string };
+}
+const p = Astro.props;
+---
+<Base title={p.seo.title} desc={p.seo.desc} path={p.path} ld={p.ld} noindex={p.noindex} image={p.og} preload={[{ href: '/video/dallah-poster.avif', as: 'image', type: 'image/avif' }]}>
+  <Header />
+  <main id="main">
+    <Hero h1={p.seo.h1} lede={p.lede} pts={p.pts} crumbs={p.crumbs} wa={p.wa} proofCity={p.proofCity} />
+    <Body place={p.place} cityName={p.cityName} topic={p.topic} first={p.first} svcHref={p.svcHref} shots={p.shots} faqs={p.faqs}
+      worksTitle={p.worksTitle} faqTitle={p.faqTitle} servicesTitle={p.servicesTitle}>
+      <Partners slot="partners" />
+      <slot name="local" slot="local" />
+    </Body>
+  </main>
+  <Footer />
+</Base>

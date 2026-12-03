@@ -17,6 +17,11 @@ import { U } from '../lib/routes';
 import { HOME } from '../data/home';
 import { CITIES } from '../data/cities';
 
+// Round 1 (#13): local landing pages reuse THIS hero («كأنها الرئيسية») with their own indexable H1, line, points,
+// breadcrumb and WhatsApp text. The home page passes nothing.
+interface Props { h1?: string; lede?: string; pts?: string[]; crumbs?: { name: string; href: string }[]; wa?: string; proofCity?: { b: string; t: string; href: string } }
+const P = Astro.props as Props;
+const local = !!P.h1;
 const groups = [
   ['جدة', 'مكة المكرمة', 'الطائف'],
   ['الرياض', 'المنطقة الشرقية'],
@@ -31,6 +36,7 @@ const groups = [
   </div>
 
   <div class="wrap inner">
+    {P.crumbs && <nav class="lcrumbs" aria-label="مسار التصفح"><ol>{P.crumbs.map((c, i) => i < P.crumbs!.length - 1 ? <li><a href={c.href}>{c.name}</a></li> : <li><span aria-current="page">{c.name}</span></li>)}</ol></nav>}
     <div class="card">
       <div class="glass rim" aria-hidden="true"><span class="spec"></span><span class="sweep"></span><span class="band"></span></div>
       <span class="contact" aria-hidden="true"></span>
@@ -48,9 +54,11 @@ const groups = [
         <Wordmark class="wm" id="wm-hero" />
         <p class="latin en">Keif Alshuyukh</p>
       </div>
-      <h1 id="hero-title" class="tag">ضيافة المناسبات كاملة من جهة واحدة<span class="sr-only"> — {HOME.seo.h1}</span></h1>
-      <p class="lede">قهوجيين وصبابين، وصبابات للقسم النسائي، وطاقم رسمي، مع الكوش وتجهيز القاعات والبوفيهات — بعرض مكتوب وفاتورة ضريبية من شركة ميقاف.</p>
-      <ul class="pts"><li>رجال ونساء</li><li>طاقم سعودي للرسميات</li><li>حفل كامل</li></ul>
+      {local
+        ? <h1 id="hero-title" class="tag">{P.h1}</h1>
+        : <h1 id="hero-title" class="tag">ضيافة المناسبات كاملة من جهة واحدة<span class="sr-only"> — {HOME.seo.h1}</span></h1>}
+      <p class="lede">{P.lede ?? 'قهوجيين وصبابين، وصبابات للقسم النسائي، وطاقم رسمي، مع الكوش وتجهيز القاعات والبوفيهات — بعرض مكتوب وفاتورة ضريبية من شركة ميقاف.'}</p>
+      <ul class="pts">{(P.pts ?? ['رجال ونساء', 'طاقم سعودي للرسميات', 'حفل كامل']).map((x) => <li>{x}</li>)}</ul>
     </div>
 
     <div class="pill rim">
@@ -63,14 +71,16 @@ const groups = [
     </div>
 
     <div class="cta">
-      <a class="btn btn-rg" href={waLink()} target="_blank" rel="noopener" data-ev="wa_hero"><Icon name="wa" /> اطلب عرض سعر</a>
+      <a class="btn btn-rg" href={waLink(P.wa)} target="_blank" rel="noopener" data-ev="wa_hero"><Icon name="wa" /> اطلب عرض سعر</a>
       <a class="btn btn-wine" href="#works">شاهد أعمالنا</a>
     </div>
 
     <div class="proof" role="group" aria-label="أرقامنا">
       <div><span class="ar">منذ</span><b class="num" data-count="2001" data-from="1975">2001</b><a href={U.about}>خمسة وعشرون عاماً</a></div>
       <a class="cue" href="#who" aria-label="انزل لتشاهد المزيد"><span class="drop" aria-hidden="true"></span><span class="chev" aria-hidden="true"></span></a>
-      <div><span class="ar">نخدم</span><b class="num" data-count="5" data-from="0">5</b><a href={U.cities}>مدن من جدة</a></div>
+      {P.proofCity
+        ? <div><span class="ar">{P.proofCity.t}</span><b class="num">{P.proofCity.b}</b><a href={P.proofCity.href}>{P.proofCity.b === "جدة" ? "حي المروة" : "من مقرنا في جدة"}</a></div>
+        : <div><span class="ar">نخدم</span><b class="num" data-count="5" data-from="0">5</b><a href={U.cities}>مدن ومناطق</a></div>}
     </div>
   </div>
 
@@ -99,6 +109,10 @@ const groups = [
 </script>
 
 <style>
+  .lcrumbs { position: relative; z-index: 3; width: 100%; margin-bottom: 4px; }
+  .lcrumbs ol { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 6px; font-size: .74rem; color: var(--cream-3); }
+  .lcrumbs li + li::before { content: "‹ "; color: var(--rg-lo); }
+  .lcrumbs a { display: inline-flex; align-items: center; min-height: 32px; color: var(--rg); }
   /* ── frame: exactly one screen; header (fixed, var(--hdr-h)) overlays the top ── */
   .hero { --hdr: calc(var(--hdr-h) + 8px); position: relative; isolation: isolate; overflow: hidden;
     min-height: 100svh; display: flex; padding: var(--hdr) 0 max(12px, env(safe-area-inset-bottom)); background: var(--ink); }

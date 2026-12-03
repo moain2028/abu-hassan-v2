@@ -1,0 +1,71 @@
+---
+// City page — round 1 (#13): the home page with the city's own content (LocalPage). Keyword-led H1 from
+// docs/seo/الكلمات المفتاحية.md; the local block (areas, venues, booking & travel, the long local text folded) sits where
+// the home page has none. Published only for CITY_PAGES (jeddah = model page).
+import LocalPage from '../../../components/inner/LocalPage.astro';
+import { getImage } from 'astro:assets';
+import { CITIES, CITY_PAGES, CITY_SERVICES, cityBySlug } from '../../../data/cities';
+import { serviceBySlug } from '../../../data/services';
+import { IMG, type ImgKey } from '../../../lib/images';
+import { MIX, byCats } from '../../../lib/gallery';
+import { U, HOME_CRUMB, crumbsLd, faqLd, serviceLd, km, waMsg } from '../../../lib/routes';
+import { SITE } from '../../../lib/site';
+import type { City } from '../../../data/types';
+
+export function getStaticPaths() {
+  return CITIES.filter((c) => CITY_PAGES.includes(c.slug)).map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+const { c } = Astro.props as { c: City };
+const path = U.cityPage(c.slug);
+const isHQ = c.slug === SITE.hq;
+const crumbs = [HOME_CRUMB, { name: 'المدن والمناطق', href: U.cities }, { name: c.name, href: path }];
+const img = IMG[c.image as ImgKey];
+const og = (await getImage({ src: img, width: 1200, format: 'jpg', quality: 78 })).src;
+const near = c.nearby.map(cityBySlug);
+const local = CITY_SERVICES.filter((x) => x.city === c.slug && !x.draft);
+const svcHref = (slug: string) => (local.some((x) => x.service === slug) ? U.cityService(c.slug, slug) : U.service(slug));
+const ld = [
+  crumbsLd(crumbs),
+  serviceLd({ name: c.seo.h1, desc: c.seo.desc, path, areas: [c.name], type: c.keyword, image: img.src }),
+  faqLd(c.faqs),
+].filter(Boolean) as Record<string, unknown>[];
+const shots = isHQ ? MIX(12) : byCats(['qahwajiin', 'qahwajiyat', 'rasmi', 'kosha'], 12);
+const pts = isHQ ? ['المقر في حي المروة', 'كل أحياء جدة', 'رجال ونساء'] : ['من جدة بحجز مسبق', `نحو ${km(c.slug)} كم`, 'رجال ونساء'];
+const steps = ['موعد الحجز', 'النقل', 'وقت الوصول', 'يوم المناسبة'];
+---
+<LocalPage seo={c.seo} path={path} crumbs={crumbs} lede={isHQ ? c.lede.split('. ')[0] + ' — نصل إلى كل الأحياء من حي المروة.' : c.lede.split('. ')[0] + '.'} pts={pts} wa={waMsg(`ضيافة في ${c.name}`, c.name)}
+  cityName={c.name} place={`في ${c.name}`} first={c.topServices} svcHref={svcHref} shots={shots} faqs={[...c.faqs]}
+  worksTitle={isHQ ? 'من أعمالنا في جدة' : `صور من أعمالنا — نرسلها إلى ${c.name}`} faqTitle={`أسئلة عن الضيافة في ${c.name}`}
+  servicesTitle={`خدماتنا في ${c.name}`} ld={ld} og={og}
+  proofCity={isHQ ? { b: 'جدة', t: 'مقرنا', href: U.contact } : { b: String(km(c.slug)), t: 'كم تقريباً', href: U.contact }}>
+  <section slot="local" class="sec on-deep" aria-labelledby="local-h">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="label">{isHQ ? 'المقر' : c.name}</span>
+        <h2 id="local-h">الحجز والوصول في {c.name}</h2>
+      </div>
+      <ol class="steps cols">{c.logistics.map((l, i) => <li class="rv"><b>{steps[i] ?? 'ملاحظة'}</b><p>{l}</p></li>)}</ol>
+      <div class="loc-grid">
+        <div class="panel rv"><h3>أحياء نخدمها كثيراً</h3><ul class="tags">{c.areas.map((a) => <li>{a}</li>)}</ul></div>
+        <div class="panel rv"><h3>أماكن المناسبات</h3><ul class="ticks">{c.venues.map((v) => <li>{v}</li>)}</ul></div>
+      </div>
+      {(local.length > 0 || near.length > 0) && (
+        <div class="loc-links rv">
+          {local.map((x) => <a href={U.cityService(c.slug, x.service)}>{serviceBySlug(x.service).name} في {c.name} ‹</a>)}
+          {near.map((n) => <a href={U.city(n.slug)}>{n.name} · نحو <span dir="ltr">{km(n.slug, c.slug)}</span> كم ‹</a>)}
+        </div>
+      )}
+      <details class="readmore loc-more">
+        <summary>الضيافة في {c.name}: التفاصيل</summary>
+        <div class="prose">{c.local.map((p) => <p>{p}</p>)}</div>
+      </details>
+    </div>
+  </section>
+</LocalPage>
+<style>
+  .loc-grid { display: grid; gap: 12px; margin-top: 16px; }
+  @media (min-width: 900px) { .loc-grid { grid-template-columns: 1fr 1fr; gap: 18px; } }
+  .loc-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; }
+  .loc-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; color: var(--rg-hi); box-shadow: 0 0 0 1px rgba(201,162,74,.4); background: rgba(14,18,27,.7); }
+  .loc-more { margin-top: 18px; }
+</style>

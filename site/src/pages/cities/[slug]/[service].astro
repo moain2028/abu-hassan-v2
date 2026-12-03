@@ -1,0 +1,61 @@
+---
+// Service × city page — round 1 (#13, keywords §7): the home structure again (LocalPage), led by ONE real search phrase
+// with local facts that differ from both the city page and the service page (no doorway). Built only for entries in
+// CITY_SERVICES; draft entries are noindex and kept out of the sitemap until the owner approves (astro.config filter).
+import LocalPage from '../../../components/inner/LocalPage.astro';
+import { getImage } from 'astro:assets';
+import { CITY_SERVICES, cityBySlug } from '../../../data/cities';
+import { serviceBySlug } from '../../../data/services';
+import { IMG, type ImgKey } from '../../../lib/images';
+import { byCats, type Cat } from '../../../lib/gallery';
+import { U, HOME_CRUMB, crumbsLd, faqLd, serviceLd, km, waMsg } from '../../../lib/routes';
+import type { CityService } from '../../../data/types';
+
+export function getStaticPaths() {
+  return CITY_SERVICES.map((x) => ({ params: { slug: x.city, service: x.service }, props: { x } }));
+}
+const { x } = Astro.props as { x: CityService };
+const c = cityBySlug(x.city), s = serviceBySlug(x.service);
+const path = U.cityService(x.city, x.service);
+const crumbs = [HOME_CRUMB, { name: 'المدن والمناطق', href: U.cities }, { name: c.name, href: U.city(c.slug) }, { name: x.seo.h1.split(' — ')[0], href: path }];
+const img = IMG[x.image as ImgKey];
+const og = (await getImage({ src: img, width: 1200, format: 'jpg', quality: 78 })).src;
+const ld = [
+  crumbsLd(crumbs),
+  serviceLd({ name: x.seo.h1, desc: x.seo.desc, path, areas: [c.name], type: x.keyword, image: img.src }),
+  faqLd(x.faqs),
+].filter(Boolean) as Record<string, unknown>[];
+const topic = `${s.name} في ${c.name}`;
+---
+<LocalPage seo={x.seo} path={path} crumbs={crumbs} lede={x.lede} pts={x.pts} wa={waMsg(topic, c.name)} topic={topic}
+  cityName={c.name} place={`في ${c.name}`} first={[x.service, ...s.related]} shots={byCats(x.shotsCats as Cat[], 12)} faqs={x.faqs}
+  worksTitle={`صور حقيقية: ${s.name}`} faqTitle={`أسئلة عن ${x.keyword}`} servicesTitle={`مع ${x.keyword}: خدمات تُطلب معها`}
+  ld={ld} og={og} noindex={x.draft} proofCity={{ b: String(km(c.slug)), t: 'كم تقريباً', href: U.contact }}>
+  <section slot="local" class="sec on-deep" aria-labelledby="local-h">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="label">{c.name}</span>
+        <h2 id="local-h">{x.keyword}: كيف نرتبها</h2>
+      </div>
+      <div class="loc-grid">
+        <div class="panel rv"><h3>ماذا تشمل</h3><ul class="ticks">{s.includes.slice(0, 5).map((i) => <li>{i.title}</li>)}</ul></div>
+        <div class="panel rv"><h3>أحياء نخدمها كثيراً في {c.name}</h3><ul class="tags">{x.areas.map((a) => <li>{a}</li>)}</ul></div>
+      </div>
+      <div class="loc-links rv">
+        <a href={U.service(s.slug)}>{s.name}: الخدمة في كل المدن ‹</a>
+        <a href={U.city(c.slug)}>كل خدماتنا في {c.name} ‹</a>
+      </div>
+      <details class="readmore loc-more">
+        <summary>{x.keyword}: التفاصيل</summary>
+        <div class="prose">{x.local.map((p) => <p>{p}</p>)}</div>
+      </details>
+    </div>
+  </section>
+</LocalPage>
+<style>
+  .loc-grid { display: grid; gap: 12px; }
+  @media (min-width: 900px) { .loc-grid { grid-template-columns: 1fr 1fr; gap: 18px; } }
+  .loc-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; }
+  .loc-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; color: var(--rg-hi); box-shadow: 0 0 0 1px rgba(201,162,74,.4); background: rgba(14,18,27,.7); }
+  .loc-more { margin-top: 18px; }
+</style>
