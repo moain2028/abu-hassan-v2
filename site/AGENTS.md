@@ -1,22 +1,11 @@
-## Development
+# site/AGENTS.md
+اقرأ [../AGENTS.md](../AGENTS.md) أولاً — القواعد والأوامر هناك.
 
-When starting the dev server, use background mode:
-
-```
-astro dev --background
-```
-
-Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
-
-## Documentation
-
-Full documentation: https://docs.astro.build
-
-Consult these guides before working on related tasks:
-
-- [Adding pages, dynamic routes, or middleware](https://docs.astro.build/en/guides/routing/)
-- [Working with Astro components](https://docs.astro.build/en/basics/astro-components/)
-- [Using React, Vue, Svelte, or other framework components](https://docs.astro.build/en/guides/framework-components/)
-- [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
-- [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
-- [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
+## خاص بهذا المجلد
+- بيانات الاسم والرقم والعنوان (NAP) في `src/data/site.ts` فقط — لا تكتبها حرفياً في أي صفحة.
+- محتوى الخدمات والباقات والأزياء والأسئلة في `src/data/content.ts`.
+- كل صورة عبر `src/components/Img.astro` (AVIF/WebP، أبعاد ثابتة). الصور الأصلية في `src/assets/img/`.
+- الخطوط محلية مقلّصة في `public/fonts/` — لا تضف خطاً من CDN.
+- رؤوس HTTP: `public/_headers` (Cloudflare) و`serve.json` (المعاينة المحلية) — حدّث الاثنين معاً.
+- خادم التطوير في الخلفية: `npx astro dev --background` ثم `astro dev stop|status|logs`.
+- مرجع Astro: https://docs.astro.build
