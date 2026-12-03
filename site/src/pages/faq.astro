@@ -13,12 +13,12 @@ const all = FAQS.flatMap((c) => c.items);
   <PageHero crumbs={crumbs} label={`${all.length} سؤالاً`} h1={FAQ_PAGE.seo.h1} lede={FAQ_PAGE.lede} compact />
   <section class="bg-ink pb-11 md:pb-[5.5rem]">
     <div class="wrap grid gap-8 lg:grid-cols-[14rem_1fr] lg:gap-12">
-      <nav aria-label="فئات الأسئلة" class="lg:sticky lg:top-28 lg:self-start">
+      <nav aria-label="فئات الأسئلة" class="min-w-0 lg:sticky lg:top-28 lg:self-start">
         <ul class="flex gap-2 overflow-x-auto lg:flex-col [scrollbar-width:none]">
           {FAQS.map((c, i) => <li><a href={`#c${i}`} class="block shrink-0 whitespace-nowrap rounded-full border border-gold-400/30 px-4 py-2 text-[0.9rem] text-cream-100 hover:border-gold-300 lg:rounded-xl">{c.cat}</a></li>)}
         </ul>
       </nav>
-      <div class="space-y-10">
+      <div class="min-w-0 space-y-10">
         {FAQS.map((c, i) => (
           <section id={`c${i}`} class="scroll-mt-28" aria-labelledby={`h${i}`}>
             <h2 id={`h${i}`} class="h-display text-[1.45rem] text-gold-200">{c.cat}</h2>

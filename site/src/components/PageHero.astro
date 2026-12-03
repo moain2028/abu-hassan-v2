@@ -4,13 +4,15 @@ import Photo from './Photo.astro';
 import Crumbs from './Crumbs.astro';
 import Icon from './Icon.astro';
 import { site, waBase, tel } from '../data/site';
+export const HERO_WIDTHS = [480, 768, 1080];
+export const HERO_Q = 50;
 interface Props { k?: string; crumbs: { name: string; path: string }[]; label?: string; h1: string; lede: string; subject?: string; tags?: readonly string[]; compact?: boolean }
 const { k, crumbs, label, h1, lede, subject = 'مناسبة', tags = [], compact = false } = Astro.props;
 ---
 <section class="relative isolate overflow-hidden bg-ink pt-24 md:pt-32" aria-labelledby="page-title">
   {k && (
     <div class="absolute inset-0 -z-10">
-      <Photo k={k} priority widths={[640, 960, 1280]} sizes="100vw" quality={52} class="h-full w-full object-cover opacity-45" />
+      <Photo k={k} priority widths={HERO_WIDTHS} sizes="100vw" quality={HERO_Q} class="h-full w-full object-cover opacity-45" />
       <div class="absolute inset-0 bg-[linear-gradient(180deg,rgb(18_15_13/.7)_0%,rgb(18_15_13/.55)_45%,#120F0D_100%)]"></div>
     </div>
   )}

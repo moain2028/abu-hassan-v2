@@ -1,6 +1,20 @@
 # Changelog
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 ## [Unreleased]
+## [0.5.0] - 2026-12-03 — الموقع الكامل
+### Added
+- **27 صفحة**: الرئيسية (13 قسماً «من كل شي شوية»)، `/services` + 9 صفحات خدمة بأسماء العميل (قهوجيين، قهوجيات، الطاقم الرسمي، الكوش والقاعات، المكاتب والمخيمات، الركن الشعبي، التمور والشوكولاته، البوفيهات والمقبلات، العُدّة)، `/hafl-kamil`، `/cities` + 5 مدن، `/portfolio` (81 صورة حقيقية بفلاتر وعارض)، `/partners`، `/about`، `/faq` (21 سؤالاً)، `/contact`، `/links` (+ `qr-links.svg`)، `/privacy`، `/terms`، 404.
+- الشعار المعتمد الجديد (الرجل يصب القهوة) SVG بطبقتين، IoU 0.991، 24 نسخة + أيقونات + OG — `brand/logo-final/` (ADR-0012).
+- 81 صورة عميل حقيقية معالجة (قص، تصحيح لوني خفيف، إزالة علامة مائية في 2) بأسماء SEO لاتينية وalt عربي — `site/src/data/photos.ts` + `content/media/site-photos/manifest.json` و«فهرس صور الموقع.md».
+- SEO: JSON-LD `@graph` لكل صفحة (LocalBusiness+FoodService، Organization ميقاف مع السجل والضريبي، WebSite، WebPage، Service، FAQPage، BreadcrumbList، ItemList/ImageGallery/OfferCatalog)، OG 1200×630 من صورة هيرو كل صفحة، hreflang ar-SA، sitemap بـ ar-SA.
+- عارض صور `<dialog>` بلا مكتبات، فلاتر المعرض، نموذج عرض السعر يحمل الخدمة.
+- `docs/design/تحليل المستودعات المرجعية.md`؛ ADR-0012، ADR-0013؛ أدلة Lighthouse ولقطات في `docs/design/evidence/`.
+- verify-dist: أطوال العنوان/الوصف، تكرارها، hreflang، og:image، alt وأبعاد كل صورة، ملفات الأصول المفقودة.
+### Changed
+- اللوحة: ذهبي الشعار #C9A063 بدل النحاسي (ADR-0013)؛ أنماط معدنية فاخرة مستلهمة من tayfaldiafa-v2.
+- slugs الخدمات الجديدة (taqm-rasmi، kosha-qaat، makatib-mukhayamat، rukn-shaabi، tumur-shokolata، buffet-muqabbilat، idda-dalal) بدل القديمة غير المنشورة.
+### Removed
+- الصور المولّدة المؤقتة (`site/src/assets/img`) وشعارات v2/v3 من `site/public/brand`.
 ### Added
 - `content/media/telegram-ahlam/`: صور محادثة احلام سبعان مدققة: 148 صورة فريدة بأسماء `ترتيب-رقم-وصف` مرتبة بالجودة، ولقطات 51 فيديو، والفهرس مع التقييم البصري والصلاحية وقسم الموقع، وتحليل كلام احلام، وتقرير التدقيق.
 - `content/media/partners/`: 10 شعارات شركاء رسمية من مواقع الجهات (SVG/PNG/WebP)، واللوحة، وجدول المصادر.

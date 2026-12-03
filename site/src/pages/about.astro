@@ -12,7 +12,7 @@ import { crumbsLd } from '../lib/seo';
 const path = '/about';
 const crumbs = [{ name: 'الرئيسية', path: '/' }, { name: 'قصتنا', path }];
 ---
-<Base title={ABOUT.seo.title} description={ABOUT.seo.desc} path={path} og={PHOTOS.t166.src} ld={[crumbsLd(crumbs)]} pageType="AboutPage">
+<Base hero="t166" title={ABOUT.seo.title} description={ABOUT.seo.desc} path={path} og={PHOTOS.t166.src} ld={[crumbsLd(crumbs)]} pageType="AboutPage">
   <PageHero k="t166" crumbs={crumbs} label={`منذ ${site.founded}`} h1={ABOUT.seo.h1} lede={ABOUT.lede} />
   <section class="bg-ink pb-11 md:pb-[5.5rem]">
     <div class="wrap grid gap-10 md:grid-cols-[1fr_1fr] md:gap-14">

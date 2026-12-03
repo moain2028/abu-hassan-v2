@@ -20,7 +20,7 @@ const top = c.topServices.map(serviceBySlug);
 const rest = SERVICES.filter((s) => !c.topServices.includes(s.slug));
 const ld = [serviceLd({ name: `ضيافة المناسبات في ${c.name}`, desc: c.seo.desc, path, area: [c.name] }), crumbsLd(crumbs), faqLd(c.faqs)];
 ---
-<Base title={c.seo.title} description={c.seo.desc} path={path} og={photo.src} ogAlt={photo.alt} ld={ld}>
+<Base hero={c.image} title={c.seo.title} description={c.seo.desc} path={path} og={photo.src} ogAlt={photo.alt} ld={ld}>
   <PageHero k={c.image} crumbs={crumbs} label={c.slug === 'jeddah' ? 'المقر الرئيسي' : 'نصل إليكم من جدة'} h1={c.seo.h1} lede={c.lede} subject={`مناسبة في ${c.name}`} />
 
   <section class="bg-ink pb-11 md:pb-[5.5rem]">

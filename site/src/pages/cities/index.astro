@@ -11,7 +11,7 @@ import { crumbsLd } from '../../lib/seo';
 const path = '/cities';
 const crumbs = [{ name: 'الرئيسية', path: '/' }, { name: 'المدن', path }];
 ---
-<Base title={CITIES_INDEX.seo.title} description={CITIES_INDEX.seo.desc} path={path} og={PHOTOS.t088.src} ld={[crumbsLd(crumbs)]} pageType="CollectionPage">
+<Base hero="t088" title={CITIES_INDEX.seo.title} description={CITIES_INDEX.seo.desc} path={path} og={PHOTOS.t088.src} ld={[crumbsLd(crumbs)]} pageType="CollectionPage">
   <PageHero k="t088" crumbs={crumbs} label="خمس مدن" h1={CITIES_INDEX.seo.h1} lede={CITIES_INDEX.lede} />
   <section class="bg-ink pb-11 md:pb-[5.5rem]">
     <div class="wrap">

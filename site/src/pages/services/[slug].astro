@@ -29,7 +29,7 @@ const heroPhoto = PHOTOS[s.image as keyof typeof PHOTOS];
 const ld = [serviceLd({ name: s.name, desc: s.seo.desc, path }), crumbsLd(crumbs), faqLd(s.faqs)];
 const related = s.related.map(serviceBySlug);
 ---
-<Base title={s.seo.title} description={s.seo.desc} path={path} og={heroPhoto.src} ogAlt={heroPhoto.alt} ld={ld}>
+<Base hero={s.image} title={s.seo.title} description={s.seo.desc} path={path} og={heroPhoto.src} ogAlt={heroPhoto.alt} ld={ld}>
   <PageHero k={s.image} crumbs={crumbs} label={`الخدمة ${s.no}`} h1={s.seo.h1} lede={s.lede} subject={s.name} tags={s.tags} />
 
   <!-- المقدمة + الصورة -->

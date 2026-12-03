@@ -16,7 +16,7 @@ import { faqLd } from '../lib/seo';
 
 const hero = PHOTOS.t047.src;
 const W = [640, 960, 1280];
-const heroAvif = await getImage({ src: hero, format: 'avif', widths: W, quality: 55 });
+const heroAvif = await getImage({ src: hero, format: 'avif', widths: W, quality: 55 }); // نفس الجودة في <Photo> أدناه حتى لا تُحمَّل الصورة مرتين
 
 const work = [
   { k: 't014', cat: 'كوش' }, { k: 't136', cat: 'شركات' }, { k: 't051', cat: 'ركن شعبي' }, { k: 't196', cat: 'نسائي' },
@@ -34,20 +34,20 @@ const ld = [faqLd(HOME_FAQS)];
 
   <!-- 1. الهيرو: صورة حقيقية لطاقمنا + البطاقة الفحمية بالشعار -->
   <section class="relative isolate bg-ink pb-6 md:pb-10" aria-labelledby="hero-title">
-    <div class="relative h-[52svh] min-h-[360px] overflow-hidden md:h-[min(78svh,760px)]">
-      <Photo k="t047" priority widths={W} sizes="100vw" quality={58} class="h-full w-full object-cover" />
+    <div class="relative h-[40svh] min-h-[300px] overflow-hidden md:h-[min(78svh,760px)]">
+      <Photo k="t047" priority widths={W} sizes="100vw" quality={55} class="h-full w-full object-cover" />
       <div class="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgb(18_15_13/.55)_0%,rgb(18_15_13/.05)_30%,rgb(18_15_13/.25)_65%,#120F0D_100%)]"></div>
     </div>
 
-    <div class="wrap relative -mt-28 md:-mt-52">
+    <div class="wrap relative -mt-20 md:-mt-52">
       <div class="plaque rim mx-auto max-w-[46rem] overflow-hidden">
         <div class="sadu-band"></div>
-        <div class="grid items-center gap-5 px-5 pb-7 pt-6 md:grid-cols-[13rem_1fr] md:gap-8 md:px-10 md:pb-9 md:pt-8">
-          <img src="/brand/ks-full-gold-on-dark.svg" alt="شعار كيف الشيوخ" width="1185" height="1454" class="mx-auto h-40 w-auto md:h-60" />
+        <div class="grid items-center gap-3 px-5 pb-6 pt-5 md:grid-cols-[13rem_1fr] md:gap-8 md:px-10 md:pb-9 md:pt-8">
+          <img src="/brand/ks-full-gold-on-dark.svg" alt="شعار كيف الشيوخ" width="1185" height="1454" class="mx-auto h-28 w-auto md:h-60" />
           <div class="text-center md:text-start">
-            <p class="pill">جدة <span class="text-gold-400" aria-hidden="true">•</span> منذ {site.founded} <span class="text-gold-400" aria-hidden="true">•</span> إحدى علامات ميقاف</p>
+            <p class="pill max-md:hidden">جدة <span class="text-gold-400" aria-hidden="true">•</span> منذ {site.founded} <span class="text-gold-400" aria-hidden="true">•</span> إحدى علامات ميقاف</p>
             <h1 id="hero-title" class="h-display mt-3 text-balance text-[1.55rem] leading-[1.45] text-cream-50 md:text-[2.15rem]">{HOME.heroTitle}</h1>
-            <p class="mt-3 text-[0.98rem] leading-8 text-cream-200/80">{HOME.heroSub}</p>
+            <p class="mt-2 text-[0.95rem] leading-7 text-cream-200/80 md:mt-3 md:leading-8">{HOME.heroSub}</p>
             <div class="mt-5 grid grid-cols-2 gap-3 sm:flex">
               <a href={waBase('مناسبة')} target="_blank" rel="noopener" class="btn btn-metal !gap-2 !px-3 text-[0.95rem] sm:!px-6"><Icon name="whatsapp" class="size-[1.1rem]" /> احجز واتساب</a>
               <a href={tel} class="btn btn-velvet !gap-2 !px-3 text-[0.95rem] sm:!px-6"><Icon name="phone" class="size-[1.1rem]" /> <span dir="ltr">{site.phoneDisplay}</span></a>

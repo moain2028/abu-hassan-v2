@@ -21,8 +21,17 @@ interface Props {
   noindex?: boolean;
   preloadImages?: { srcset: string; sizes: string; type: string; media?: string }[];
   bare?: boolean;
+  hero?: string; // مفتاح صورة هيرو الصفحة الداخلية: تُحمَّل مسبقاً (LCP) بنفس معاملات PageHero
 }
-const { title, description, path, og, ogAlt, ld = [], pageType, noindex = false, preloadImages = [], bare = false } = Astro.props;
+const { title, description, path, og, ogAlt, ld = [], pageType, noindex = false, preloadImages = [], bare = false, hero } = Astro.props;
+import { PHOTOS, type PhotoKey } from '../data/photos';
+import { HERO_WIDTHS, HERO_Q } from '../components/PageHero.astro';
+if (hero) {
+  const src = PHOTOS[hero as PhotoKey].src;
+  const ws = [...new Set(HERO_WIDTHS.map((w) => Math.min(w, src.width)))];
+  const h = await getImage({ src, format: 'avif', widths: ws, quality: HERO_Q });
+  preloadImages.push({ srcset: h.srcSet.attribute, sizes: '100vw', type: 'image/avif' });
+}
 const canonical = abs(path);
 const ogSrc = og ? (await getImage({ src: og, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 76 })).src : '/og/og-default.jpg';
 const ogUrl = abs(ogSrc);

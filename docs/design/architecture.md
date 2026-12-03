@@ -22,16 +22,19 @@ flowchart LR
 | المسار | الدور |
 |---|---|
 | `data/site.ts` | **مصدر وحيد** للاسم، الرقم (0555449674)، العنوان، السجل، الضريبي، المدن؛ دوال `wa()` و`waBase()` لرسائل واتساب |
-| `data/content.ts` | الخدمات التسع (slug، عنوان، وصف، صورة)، الباقات، الأزياء، الأسئلة |
-| `layouts/Base.astro` | `<head>`: title/description/canonical، OG/Twitter، preload للخطوط والهيرو، JSON-LD من prop `schema` |
-| `pages/index.astro` | الرئيسية (11 قسماً: هيرو، خدمات، لمن نخدم، باقات، أعمال، تقديمات، أزياء، لماذا نحن+كيف نعمل، مدن، أسئلة، تواصل) + Schema: LocalBusiness/FoodEstablishment، FAQPage، WebSite |
-| `pages/404.astro` | صفحة «نجهّز هذه الصفحة» بزر واتساب |
-| `components/` | Header، Footer، QuoteForm، Img، Icon |
+| `data/types.ts` | نماذج المحتوى (Service، City، Package، Faq، Seo) |
+| `data/services.ts` · `cities.ts` · `home.ts` · `legal.ts` · `partners.ts` | كل نصوص الموقع (القوالب تقرأ منها فقط) |
+| `data/photos.ts` | فهرس صور العميل (مولَّد بـ scripts/media/build_photos.py): مفتاح `t###` ← الصورة، alt، التصنيف، نقطة التركيز |
+| `lib/seo.ts` | دوال JSON-LD: baseGraph، crumbsLd، faqLd، serviceLd، webPageLd |
+| `layouts/Base.astro` | `<head>` كامل + Header/Footer/MobileBar؛ OG = صورة هيرو الصفحة 1200×630؛ JSON-LD `@graph`؛ preload هيرو تلقائي عبر prop `hero` |
+| `pages/` | 27 صفحة: index، services/[slug]، cities/[slug]، hafl-kamil، portfolio، partners، about، faq، contact، links، privacy، terms، 404 |
+| `components/` | Header، Footer، MobileBar، PageHero، SecHead، Photo/Img، FaqList، CtaBand، Partners، QuoteForm، Crumbs، LegalPage، Icon |
+| `scripts/` | reveal.ts، lightbox.ts (`<dialog>`) |
 | `styles/global.css` | Tailwind 4 `@theme` (الرموز) + المكونات (`.btn`, `.plaque`, `.tile`…) |
-| `assets/img/` | الصور الأصلية (تُحوَّل وقت البناء) |
+| `assets/photos/` | 81 صورة عميل معالجة (تُحوَّل AVIF/WebP وقت البناء) |
 | `public/` | الخطوط، الشعار (`brand/`)، favicon، OG، robots، `_headers` |
 5. **السيناريوهات** — زائر من جوجل «قهوجيين جدة»: يصل للرئيسية (لاحقاً `/services/qahwajiin`) ← يرى الخدمة والصور ← يضغط واتساب في الشريط السفلي ← تُفتح محادثة برسالة فيها الخدمة والتاريخ والمدينة وعدد الضيوف. أو يملأ النموذج (4 خانات) ← JavaScript يركّب الرسالة ويفتح `wa.me`.
-6. **النشر** — Cloudflare Pages من فرع `main` (runbooks/deploy-cloudflare-pages.md). المعاينة الحالية داخل بيئة التطوير: `serve` على المنفذ 4321 تحت pm2 باسم `keifshuyukh` يخدم `~/repos/keifshuyukh/dist` (المستودع القديم — لم يُنقل حتى لا تنكسر المعاينة).
+6. **النشر** — Cloudflare Pages من فرع `main` (runbooks/deploy-cloudflare-pages.md). المعاينة داخل بيئة التطوير: `serve` على المنفذ 4321 تحت pm2 باسم `keifshuyukh` يخدم `~/repos/abu-hassan/site/dist` (منذ 2026-12-03). إعادة التشغيل: `npm i -g serve@14 && cd site && pm2 start $(which serve) --name keifshuyukh -- dist -l 4321 -c serve.json && pm2 save` (انسخ `serve.json` إلى dist بعد كل بناء).
 7. **المفاهيم المشتركة**
    - الروابط: لاتينية قصيرة، `build.format: directory` (`/services/qahwajiin/`)، `trailingSlash: 'ignore'`.
    - السيو: canonical لكل صفحة، sitemap تلقائي (يستثني 404)، robots يسمح بالكل، Schema لكل صفحة، OG 1200×630.

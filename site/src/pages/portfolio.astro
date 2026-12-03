@@ -17,7 +17,7 @@ const items = Object.entries(PHOTOS).sort((a, b) => b[1].score - a[1].score);
 const counts = Object.fromEntries(cats.map((c) => [c.id, c.id === 'all' ? items.length : items.filter(([, p]) => p.cat === c.id).length]));
 const ld = [crumbsLd(crumbs), { '@type': 'ImageGallery', name: 'أعمال كيف الشيوخ', url: abs(path), numberOfItems: items.length }];
 ---
-<Base title={PORTFOLIO.seo.title} description={PORTFOLIO.seo.desc} path={path} og={PHOTOS.t051.src} ld={ld} pageType="CollectionPage">
+<Base hero="t051" title={PORTFOLIO.seo.title} description={PORTFOLIO.seo.desc} path={path} og={PHOTOS.t051.src} ld={ld} pageType="CollectionPage">
   <PageHero k="t051" crumbs={crumbs} label={`${items.length} صورة حقيقية`} h1={PORTFOLIO.seo.h1} lede={PORTFOLIO.lede} compact />
   <section class="bg-ink pb-11 md:pb-[5.5rem]">
     <div class="wrap">
@@ -25,7 +25,7 @@ const ld = [crumbsLd(crumbs), { '@type': 'ImageGallery', name: 'أعمال كي�
         <div role="toolbar" aria-label="تصفية الأعمال" class="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]" id="filters">
           {cats.map((c, i) => (
             <button type="button" data-f={c.id} aria-pressed={i === 0 ? 'true' : 'false'} class="shrink-0 rounded-full border border-gold-400/30 px-4 py-2 text-[0.9rem] text-cream-100 transition aria-pressed:border-gold-300 aria-pressed:bg-gold-400 aria-pressed:text-ink">
-              {c.label} <span class="text-[0.75rem] opacity-70">{counts[c.id]}</span>
+              {c.label} <span class="text-[0.75rem]">{counts[c.id]}</span>
             </button>
           ))}
         </div>

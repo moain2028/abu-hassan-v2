@@ -13,7 +13,7 @@ const path = '/services';
 const crumbs = [{ name: 'الرئيسية', path: '/' }, { name: 'الخدمات', path }];
 const ld = [crumbsLd(crumbs), { '@type': 'ItemList', name: 'خدمات كيف الشيوخ', itemListElement: SERVICES.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.name, url: abs(`/services/${s.slug}`) })) }];
 ---
-<Base title={SERVICES_INDEX.seo.title} description={SERVICES_INDEX.seo.desc} path={path} og={PHOTOS.t166.src} ld={ld} pageType="CollectionPage">
+<Base hero="t166" title={SERVICES_INDEX.seo.title} description={SERVICES_INDEX.seo.desc} path={path} og={PHOTOS.t166.src} ld={ld} pageType="CollectionPage">
   <PageHero k="t166" crumbs={crumbs} label="تسع خدمات" h1={SERVICES_INDEX.seo.h1} lede={SERVICES_INDEX.lede} subject="خدمات الضيافة" />
   <section class="bg-ink pb-11 md:pb-[5.5rem]">
     <div class="wrap">
