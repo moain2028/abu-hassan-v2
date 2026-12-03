@@ -15,6 +15,14 @@ export const SITE = {
   address: { street: '5005 شارع عبدالرحمن الخزاعي', district: 'حي المروة', city: 'جدة', region: 'منطقة مكة المكرمة', postal: '23545', country: 'SA' },
   geo: { lat: 21.6105, lng: 39.2136 },
   handle: '@keifshuyukh',
+  /** الحسابات الرسمية — كلها باسم واحد keifshuyukh مطابق للدومين (ملاحظة #17).
+   *  ⚠ افتراض: الحسابات تُنشأ بهذا الاسم؛ حتى يؤكد العميل إنشاءها تبقى الروابط هنا وحدها مصدر الحقيقة. */
+  socials: [
+    { id: 'insta', name: 'إنستغرام', url: 'https://instagram.com/keifshuyukh' },
+    { id: 'x', name: 'إكس', url: 'https://x.com/keifshuyukh' },
+    { id: 'snap', name: 'سناب شات', url: 'https://snapchat.com/add/keifshuyukh' },
+    { id: 'tiktok', name: 'تيك توك', url: 'https://www.tiktok.com/@keifshuyukh' },
+  ],
   hq: 'jeddah',
 } as const;
 

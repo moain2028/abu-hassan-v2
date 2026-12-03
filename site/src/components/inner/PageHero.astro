@@ -1,6 +1,8 @@
 ---
-// Inner-page hero: real photo behind a smoked-glass card — breadcrumb, H1, a two-line direct answer
-// (what AI Overviews and impatient visitors read first), quick facts and the two actions.
+// Inner-page hero — round 1 (super.moain 14437606 #2 #7 #8): the page's own photo fills the stage and a glass card
+// with a gold arch rim floats over it (owner's idea: «شفافة وفي الخلفية صورة للحاجة»). Breadcrumb, an indexable H1,
+// ONE short line (no text wall), quick facts, and the two actions side by side (never stacked).
+// No dead space: the hero ends right where the card ends and the next section starts flush (sticky filters included).
 import { Picture } from 'astro:assets';
 import Icon from '../Icon.astro';
 import { waLink, telLink } from '../../lib/site';
@@ -8,13 +10,13 @@ import type { Crumb } from '../../lib/routes';
 
 interface Props {
   crumbs: Crumb[]; h1: string; lede: string; img: ImageMetadata; pos?: string;
-  kicker?: string; facts?: { pre?: string; b?: string; t?: string }[]; wa: string;
+  kicker?: string; facts?: { pre?: string; b?: string; t?: string }[]; wa: string; compact?: boolean;
 }
-const { crumbs, h1, lede, img, pos = '50% 40%', kicker, facts = [], wa } = Astro.props;
+const { crumbs, h1, lede, img, pos = '50% 40%', kicker, facts = [], wa, compact = false } = Astro.props;
 ---
-<section class="ph">
+<section class:list={['ph', { compact }]}>
   <div class="ph-bg" aria-hidden="true">
-    <Picture src={img} formats={['avif', 'webp']} widths={[480, 800, 1200]} sizes="100vw" alt="" loading="eager" fetchpriority="high" style={`object-position:${pos}`} />
+    <Picture src={img} formats={['avif', 'webp']} widths={[480, 800, 1200, 1600]} sizes="100vw" alt="" loading="eager" fetchpriority="high" style={`object-position:${pos}`} />
   </div>
   <div class="wrap">
     <div class="ph-card rim">
@@ -29,8 +31,8 @@ const { crumbs, h1, lede, img, pos = '50% 40%', kicker, facts = [], wa } = Astro
       <h1>{h1}</h1>
       <p class="lede">{lede}</p>
       {facts.length > 0 && <ul class="facts">{facts.map((f) => <li>{f.pre}{f.b && <b dir="ltr">{f.b}</b>}{f.t}</li>)}</ul>}
-      <div class="ph-cta">
-        <a href={waLink(wa)} class="btn btn-rg" target="_blank" rel="noopener" data-ev="wa_page_hero"><Icon name="wa" /> اطلب عرض سعر</a>
+      <div class="duo ph-duo">
+        <a href={waLink(wa)} class="btn btn-rg" target="_blank" rel="noopener" data-ev="wa_page_hero"><Icon name="wa" /> عرض سعر</a>
         <a href={telLink} class="btn btn-wine" data-ev="call_page_hero"><Icon name="phone" /> اتصال مباشر</a>
       </div>
     </div>

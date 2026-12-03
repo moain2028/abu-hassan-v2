@@ -44,7 +44,7 @@ const ld = {
       geo: { '@type': 'GeoCoordinates', latitude: SITE.geo.lat, longitude: SITE.geo.lng },
       areaServed: CITIES.map((c) => ({ '@type': 'City', name: c.name })),
       knowsLanguage: ['ar'],
-      sameAs: [],
+      sameAs: SITE.socials.map((s) => s.url),
     },
     { '@type': 'WebSite', '@id': `${SITE.url}/#site`, url: SITE.url, name: SITE.fullName, inLanguage: 'ar-SA', publisher: { '@id': `${SITE.url}/#business` } },
     ...extra,
@@ -92,6 +92,7 @@ const ld = {
     import '../scripts/lightbox';
     import '../scripts/strip';
     import '../scripts/track';
+    import '../scripts/stick';
   </script>
 </body>
 </html>

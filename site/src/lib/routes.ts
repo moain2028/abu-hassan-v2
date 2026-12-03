@@ -1,6 +1,6 @@
 // خريطة الروابط + بناة JSON-LD للصفحات الداخلية (مكان واحد حتى لا تنكسر الروابط).
 // المخطط موثق في docs/design/sitemap-and-navigation.md:
-//   /services/{slug}/ · /cities/{slug}/ · /hafl-kamil/ · /portfolio/ · /partners/ · /about/ · /faq/ · /contact/
+//   /services/{slug}/ · /uniforms/ · /offerings/ · /cities/{slug}/ · /cities/{city}/{service}/ · /hafl-kamil/ · /portfolio/ · /partners/ · /about/ · /faq/ · /contact/
 import { SITE } from './site';
 import { CITY_LL } from './maps';
 import { CITY_PAGES } from '../data/cities';
@@ -13,6 +13,9 @@ export const U = {
   cities: '/cities/',
   city: (s: string) => (CITY_PAGES.includes(s) ? `/cities/${s}/` : `/cities/#${s}`),
   cityPage: (s: string) => `/cities/${s}/`,
+  cityService: (c: string, s: string) => `/cities/${c}/${s}/`,
+  uniforms: '/uniforms/',
+  offerings: '/offerings/',
   hafl: '/hafl-kamil/',
   works: '/portfolio/',
   partners: '/partners/',

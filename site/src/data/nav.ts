@@ -16,10 +16,13 @@ export const SERVICE_GROUPS = GROUPS.map((g) => ({
   items: SERVICES.filter((s) => s.group === g.id).map((s) => ({ href: U.service(s.slug), t: s.navName, slug: s.slug, img: s.image })),
 }));
 
-/** الشريط العلوي = الصفحات الأساسية فقط (6، منطق هيدر كيف الضيافة من كوده). المدن لجوجل: الفوتر والخريطة وداخل الصفحات. */
+/** الشريط العلوي = كل الصفحات الأساسية (ملاحظة super.moain 14437606 #16): على الكمبيوتر صف أفقي كامل، وعلى الجوال
+ *  نفس الترتيب في درج 50%. المدن وخدمة×مدينة صفحات فهرسة ثانوية: الفوتر + روابط سياقية فقط. (ADR-0015) */
 export const TOP_NAV = [
   { href: U.home, label: 'الرئيسية' },
   { href: U.services, label: 'خدماتنا' },
+  { href: U.uniforms, label: 'الأزياء' },
+  { href: U.offerings, label: 'التقديمات' },
   { href: U.hafl, label: 'حفل كامل' },
   { href: U.works, label: 'أعمالنا' },
   { href: U.about, label: 'من نحن' },

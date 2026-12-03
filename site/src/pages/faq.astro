@@ -27,6 +27,6 @@ const ld = [crumbsLd(crumbs), faqLd(all)].filter(Boolean) as Record<string, unkn
   .fq-jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 22px; }
   .fq-jump a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; font-size: var(--fs-sm); color: var(--rg-hi); background: rgba(14,18,27,.75); box-shadow: 0 0 0 1px rgba(201,162,74,.4); }
   .fq-jump a:hover { color: #0e1421; background: var(--metal-btn); }
-  .fq-cat { scroll-margin-top: 130px; }
+  .fq-cat { scroll-margin-top: calc(var(--hdr-h) + 64px); }
   .fq-cat + .fq-cat { margin-top: 34px; }
 </style>

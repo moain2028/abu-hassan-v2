@@ -1,36 +1,48 @@
 /* Inner pages (city / service / equipment / occasion / hubs) — shares tokens, .sec, .pcard, .fcard, .btn, .rim with global.css.
    Mobile first: everything stacks in one column ≤ 560px, two/three columns from 900px. */
 
-/* ── page hero: photo + smoked-glass card with breadcrumb, H1, direct answer, two actions ── */
-.ph { --hdr: calc(104px + env(safe-area-inset-top)); position: relative; isolation: isolate; overflow: hidden; padding: calc(var(--hdr) + 14px) 0 30px; }
+/* ── page hero (round 1): full-bleed photo + floating glass card with an arch-topped gold rim, no dead space ── */
+.ph { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: flex-end; min-height: min(86svh, 720px);
+  padding: calc(var(--hdr-h) + 18px) 0 18px; }
 .ph-bg { position: absolute; inset: 0; z-index: -1; }
-.ph-bg img { width: 100%; height: 100%; object-fit: cover; }
+.ph-bg img { width: 100%; height: 100%; object-fit: cover; animation: kb 18s var(--ease) both; }
+@keyframes kb { from { transform: scale(1.08); } to { transform: scale(1); } }
 .ph-bg::after { content: ""; position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(10,12,17,.55) 0%, rgba(10,12,17,.72) 45%, var(--ink) 100%), radial-gradient(90% 60% at 50% 0%, rgba(14,29,57,.35), transparent 70%); }
-.ph-card { position: relative; max-width: 640px; margin-inline: auto; padding: 34px 18px 20px; border-radius: 260px 260px 22px 22px / 70px 70px 22px 22px; --rim-w: 1.5px;
-  background: var(--brush), radial-gradient(120% 90% at 85% -20%, rgba(226,194,122,.12), transparent 55%), linear-gradient(180deg, rgba(24,31,44,.78), rgba(12,16,22,.86));
-  backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%);
-  box-shadow: inset 0 1px 0 rgba(255,242,214,.12), 0 24px 50px -24px rgba(0,0,0,.95); }
-.crumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; font-size: var(--fs-xs); color: var(--cream-3); }
+  background: linear-gradient(180deg, rgba(10,12,17,.35) 0%, rgba(10,12,17,.05) 30%, rgba(10,12,17,.55) 62%, var(--ink) 100%); }
+.ph > .wrap { width: 100%; }
+.ph-card { position: relative; max-width: 620px; margin-inline: auto; padding: 30px 18px 18px; border-radius: 260px 260px 24px 24px / 64px 64px 24px 24px; --rim-w: 1.5px;
+  background: var(--brush), radial-gradient(120% 90% at 85% -20%, rgba(226,194,122,.14), transparent 55%), linear-gradient(180deg, rgba(18,24,36,.52), rgba(9,12,19,.78));
+  backdrop-filter: blur(16px) saturate(150%); -webkit-backdrop-filter: blur(16px) saturate(150%);
+  box-shadow: inset 0 1px 0 rgba(255,242,214,.18), 0 30px 60px -28px rgba(0,0,0,.95); text-align: center; }
+.ph-card::after { content: ""; position: absolute; inset: 7px; border-radius: inherit; border: 1px solid rgba(232,205,140,.35); pointer-events: none; }
+.crumbs ol { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 6px; font-size: var(--fs-xs); color: var(--cream-3); }
 .crumbs li { display: inline-flex; align-items: center; gap: 6px; }
 .crumbs li + li::before { content: "‹"; color: var(--rg-lo); }
-.crumbs a { display: inline-flex; align-items: center; min-height: 44px; color: var(--rg); }
+.crumbs a { display: inline-flex; align-items: center; min-height: 40px; color: var(--rg); }
 .crumbs a:hover { color: var(--rg-hi); }
 .crumbs [aria-current] { color: var(--cream-2); }
-.ph .kicker { display: block; margin-top: 6px; font-size: var(--fs-sm); color: var(--rg); }
-.ph h1 { margin-top: 2px; font-family: var(--f-head); font-size: clamp(1.45rem, 1.1rem + 1.7vw, 2.4rem); line-height: 1.5; color: var(--cream); text-wrap: balance; }
-.ph .lede { margin-top: 10px; font-size: var(--fs-body); line-height: 1.9; color: var(--cream-2); }
-.ph-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
-.ph-cta .btn { flex: 1 1 160px; }
-.facts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
-.facts li { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px; border-radius: 999px; font-size: var(--fs-xs); color: var(--rg-hi);
-  background: linear-gradient(180deg, rgba(17,37,72,.7), rgba(8,18,35,.75)); box-shadow: inset 0 1px 0 rgba(255,232,190,.12), 0 0 0 1px rgba(201,162,74,.4); }
+.ph .kicker { display: inline-block; margin-top: 2px; padding: 2px 12px; border-radius: 999px; font-size: var(--fs-xs); color: var(--rg-hi); box-shadow: 0 0 0 1px rgba(201,162,74,.45); background: rgba(10,14,22,.5); }
+.ph h1 { margin-top: 8px; font-family: var(--f-head); font-size: clamp(1.5rem, 1.1rem + 1.8vw, 2.5rem); line-height: 1.45; color: var(--cream); text-wrap: balance; text-shadow: 0 2px 12px rgba(0,0,0,.5); }
+.ph .lede { margin: 8px auto 0; max-width: 46ch; font-size: var(--fs-body); line-height: 1.85; color: var(--cream-2); }
+.ph-duo { margin-top: 14px; }
+.ph-duo .btn { height: 50px; }
+.ph-cta { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+.ph-cta .btn { min-width: 0; padding-inline: 8px; }
+.facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 12px; }
+.facts li { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 11px; border-radius: 999px; font-size: var(--fs-xs); color: var(--rg-hi);
+  background: rgba(8,18,35,.6); box-shadow: inset 0 1px 0 rgba(255,232,190,.12), 0 0 0 1px rgba(201,162,74,.4); }
 .facts li b { font-family: var(--f-num); font-weight: 400; letter-spacing: .02em; }
+.ph.compact { min-height: 0; }
+.ph.hub { min-height: 0; padding-bottom: 10px; }
 @media (min-width: 900px) {
-  .ph { padding: calc(124px + 40px) 0 56px; }
-  .ph-card { max-width: 760px; padding: 52px 32px 30px; border-radius: 400px 400px 26px 26px / 110px 110px 26px 26px; }
-  .ph-cta .btn { flex: 0 0 auto; }
+  .ph { min-height: min(78vh, 760px); padding: calc(var(--hdr-h) + 40px) 0 34px; }
+  .ph-card { max-width: 780px; padding: 46px 40px 28px; border-radius: 400px 400px 28px 28px / 100px 100px 28px 28px; }
+  .ph-duo { width: auto; display: inline-grid; grid-template-columns: auto auto; gap: 12px; }
+  .ph-duo .btn { padding-inline: 30px; height: 52px; }
+  .ph-cta { display: inline-grid; grid-template-columns: auto auto; gap: 12px; }
+  .ph-cta .btn { padding-inline: 28px; }
 }
+@media (prefers-reduced-motion: reduce) { .ph-bg img { animation: none; } }
 
 /* ── generic blocks ── */
 .blk { padding-block: 40px; position: relative; }
