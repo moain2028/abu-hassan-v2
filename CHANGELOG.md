@@ -5,6 +5,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 ### Added
 - المستودع abu-hassan بهيكلية موحدة: `site/` (بتاريخه الكامل عبر git subtree)، `docs/` (متطلبات، تصميم، ADR، runbooks، postmortems)، `brand/`، `refs/`، `content/media/`.
 - npm workspaces في الجذر؛ `npm test` = بناء + `scripts/verify-dist.mjs` (lang/dir، H1 واحد، canonical، JSON-LD، الروابط الداخلية، رقم الحجز، منع نشر الرقم الثاني).
+- قالب CI في `docs/runbooks/templates/ci.yml` (غير مفعّل).
 - `scripts/scan-secrets.mjs`؛ `site/public/_headers` لـ Cloudflare Pages؛ `.node-version`.
 ### Removed
 - اعتماديتا خطَّي Reem Kufi وAref Ruqaa غير المستخدمتين.
