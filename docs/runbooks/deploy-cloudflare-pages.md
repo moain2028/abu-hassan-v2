@@ -70,3 +70,9 @@ Cloudflare → Workers & Pages → `migaaf` → Deployments → النشر ال�
 ## سجل
 - 2026-12-14: إنشاء توكن `migaaf-pages-deploy` (Pages: Edit، حساب ميقاف فقط)، تحديث السرّين، أول نشر تلقائي ناجح؛ migaaf.com و www يعرضان آخر نسخة.
 - رسالة `npx canceled … wrangler` في السجل **غير مؤثرة**: wrangler-action يفحص وجود wrangler ثم يثبّته بنفسه، والرفع ينجح بعدها.
+
+## 2026-12-14 — تنظيف بطلب المالك («من هذا المستودع إلى الدومين الرسمي فقط، غيره لا»)
+- حُذف مشروع Cloudflare Pages القديم `abu-hassan-v2` (كان يعرض نسخة قديمة على abu-hassan-v2.pages.dev).
+- عُطّل سير العمل `Sync developer patch` (كان يسحب باتشات من incoming.migaaf.pages.dev كل 5 دقائق). الملف باقٍ ومعطّل من إعدادات Actions.
+- المسار الوحيد للنشر الآن: push إلى `main` في moain2028/abu-hassan-v2 → `deploy-pages.yml` → مشروع `migaaf` → migaaf.com / www.migaaf.com.
+- درس: `*.mp4` كان في .gitignore فلم يُرفع فيديو الدلة ورجع 404 على الدومين → استثناء `!site/public/video/*.mp4`.
