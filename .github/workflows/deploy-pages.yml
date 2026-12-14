@@ -1,4 +1,4 @@
-name: Deploy to Cloudflare Pages (abu-hassan-v2)
+name: Deploy to Cloudflare Pages (migaaf → migaaf.com)
 
 # يُشغَّل عند كل push على main، ويدوياً، ويُستدعى من sync-developer-patch.yml
 # (لأن الدفع بـ GITHUB_TOKEN لا يشغّل on: push تلقائياً).
@@ -24,7 +24,7 @@ jobs:
     name: Build site/ and deploy site/dist
     runs-on: ubuntu-latest
     concurrency:
-      group: abu-hassan-v2-production
+      group: migaaf-production
       cancel-in-progress: false
     steps:
       - name: Checkout
@@ -59,4 +59,4 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy site/dist --project-name=abu-hassan-v2 --branch=main --commit-hash=${{ steps.sha.outputs.sha }} --commit-dirty=true
+          command: pages deploy site/dist --project-name=migaaf --branch=main --commit-hash=${{ steps.sha.outputs.sha }} --commit-dirty=true

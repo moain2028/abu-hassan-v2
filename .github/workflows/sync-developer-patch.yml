@@ -1,7 +1,7 @@
 name: Sync developer patch (inbox -> GitHub -> live)
 
 # المطوّر يرفع باتش إلى فرع المعاينة incoming (ليس الموقع الحي):
-#   https://incoming.abu-hassan-v2.pages.dev/latest.patch
+#   https://incoming.migaaf.pages.dev/latest.patch
 # يعمل كل 5 دقائق (أقل حد يسمح به GitHub)، وفوراً عبر زر التشغيل أو رابط التشغيل الفوري.
 # نجاح كامل => يُحفظ في main + ينشر الموقع الحي. أي فشل => main لا يُلمس + Issue بالسبب.
 
@@ -30,7 +30,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  INBOX_URL: https://incoming.abu-hassan-v2.pages.dev/latest.patch
+  INBOX_URL: https://incoming.migaaf.pages.dev/latest.patch
 
 jobs:
   sync:
