@@ -42,3 +42,11 @@ CLOUDFLARE_API_TOKEN=<توكنك> CLOUDFLARE_ACCOUNT_ID=b410d19ebfba6e1b7b556d6e
 - الجدولة كل 5 دقائق هي أقل حد في GitHub، وGitHub قد يؤخّر أو يتخطى بعض الدورات وقت الضغط؛ زر Run workflow يعمل دائماً.
 - GitHub يوقف الجدولة في المستودعات العامة بعد 60 يوماً بلا نشاط؛ تُعاد بزر Enable في صفحة الـ workflow.
 - تعديل ملفات الـ workflow نفسها يتم من المالك مباشرة على GitHub (لا عبر الصندوق).
+
+## سجل الاختبار (2026-12-14)
+| الاختبار | النتيجة |
+|---|---|
+| push عادي على main | `deploy-pages.yml` نشر `a14f461` على الموقع الحي ✅ |
+| باتش سليم في incoming | طُبّق (`8884567`، trailer `Inbox-Patch-SHA256: 4c06c25f…`) ← check + build ← push ← نشر production ✅ |
+| نفس الباتش مرة ثانية | توقف «مطبّق سابقاً»، النشر skipped، main بدون تغيير ✅ |
+| باتش يعدّل `.github/workflows/` | رُفض في فحص الأمان، main والموقع بدون تغيير، فُتح Issue #1 بالسبب ✅ |
