@@ -1,6 +1,6 @@
 // صور العميل الحقيقية (content/media/telegram-ahlam ← tools/media/build_photos.py ← data/photos.ts).
 // IMG[key] = ImageMetadata؛ ALT/POS من الفهرس نفسه حتى لا ينفصل الوصف عن الصورة.
-import { PHOTOS } from '../data/photos';
+import { PHOTOS } from '../data/media';
 
 type K = keyof typeof PHOTOS;
 export type ImgKey = K;

@@ -1,6 +1,7 @@
 ---
 import Inner from '../layouts/Inner.astro';
 import HubHero from '../components/inner/HubHero.astro';
+import { IMG } from '../lib/images';
 import Partners from '../components/Partners.astro';
 import Works from '../components/sec/Works.astro';
 import CtaBand from '../components/inner/CtaBand.astro';
@@ -10,7 +11,7 @@ import { U, HOME_CRUMB, crumbsLd, waMsg } from '../lib/routes';
 const crumbs = [HOME_CRUMB, { name: 'شركاء النجاح', href: U.partners }];
 ---
 <Inner title={PARTNERS_PAGE.seo.title} desc={PARTNERS_PAGE.seo.desc} ld={[crumbsLd(crumbs)]}>
-  <HubHero crumbs={crumbs} kicker="شركاء النجاح" h1={PARTNERS_PAGE.seo.h1} lede={PARTNERS_PAGE.lede} wa={waMsg('ضيافة جهة أو شركة')} />
+  <HubHero img={IMG.w5536c3} crumbs={crumbs} kicker="شركاء النجاح" h1={PARTNERS_PAGE.seo.h1} lede={PARTNERS_PAGE.lede} wa={waMsg('ضيافة جهة أو شركة')} />
   <Partners full />
   <section class="blk on-ink"><div class="wrap"><div class="prose rv">{PARTNERS_PAGE.body.map((p) => <p>{p}</p>)}</div></div></section>
   <Works title="من ضيافتنا للجهات والشركات" shots={byCats(['rasmi', 'taqm'], 10)} bg="on-deep" />

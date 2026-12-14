@@ -19,8 +19,8 @@ const crumbs = [HOME_CRUMB, { name: 'الأزياء', href: U.uniforms }];
 const ld = [crumbsLd(crumbs), faqLd(P.faqs), { '@type': 'CollectionPage', name: P.seo.h1, about: { '@id': `${SITE.url}/#business` },
   hasPart: P.items.map((i) => ({ '@type': 'ImageObject', name: i.t, description: ALT(i.k), contentUrl: abs((IMG as Record<string, ImageMetadata>)[i.k].src) })) }].filter(Boolean) as Record<string, unknown>[];
 ---
-<Inner title={P.seo.title} desc={P.seo.desc} ld={ld} og={IMG.t166}>
-  <PageHero crumbs={crumbs} kicker="الأزياء" h1={P.seo.h1} lede={P.lede} img={IMG.t166} pos="50% 35%" wa={waMsg(P.seo.h1)} compact facts={[{ b: String(P.items.length), t: ' صورة حقيقية' }, { t: 'من أعمالنا' }]} />
+<Inner title={P.seo.title} desc={P.seo.desc} ld={ld} og={IMG.w666683}>
+  <PageHero crumbs={crumbs} kicker="الأزياء" h1={P.seo.h1} lede={P.lede} img={IMG.w666683} pos="50% 35%" wa={waMsg(P.seo.h1)} compact facts={[{ b: String(P.items.length), t: ' صورة حقيقية' }, { t: 'من أعمالنا' }]} />
   <section class="blk on-ink cat-blk">
     <div class="wrap">
       <Filter cats={cats} total={items.length} label="تصنيفات الأزياء" more={`عرض كل الأزياء (${items.length})`}>
