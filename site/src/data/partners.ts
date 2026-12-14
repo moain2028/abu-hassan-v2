@@ -13,7 +13,7 @@ export const PARTNERS: Partner[] = [
   { slug: 'roshn', name: 'مجموعة روشن', logo: '/partners/roshn.svg', w: 208, h: 182, where: 'ضيافة في المقر والمكاتب' },
   { slug: 'roshn-saudi-league', name: 'دوري روشن السعودي', logo: '/partners/roshn-saudi-league.png', w: 240, h: 240, where: 'حفل التتويج والجوائز' },
   { slug: 'kaec', name: 'مدينة الملك عبدالله الاقتصادية', logo: '/partners/kaec.svg', w: 830, h: 286, where: 'فعاليات الراليات' },
-  { slug: 'saudi-binladin-group', name: 'مجموعة بن لادن السعودية', logo: '/partners/saudi-binladin-group.png', w: 403, h: 71, where: 'ضيافة الشركة' },
+  { slug: 'saudi-binladin-group', name: 'مجموعة بن لادن السعودية', logo: '/partners/saudi-binladin-group.svg', w: 600, h: 312, where: 'ضيافة الشركة' },
   { slug: 'saudia-hajj-umrah', name: 'السعودية للحج والعمرة', logo: '/partners/saudia-hajj-umrah.svg', w: 289, h: 346, where: 'جناح في مؤتمر ومعرض الحج' },
   { slug: 'ittihad-club', name: 'نادي الاتحاد', logo: '/partners/ittihad-club.svg', w: 258, h: 300, where: 'ضيافة كبار الشخصيات' },
   { slug: 'king-abdullah-medical-complex', name: 'مجمع الملك عبدالله الطبي بجدة', logo: '/partners/king-abdullah-medical-complex.png', w: 685, h: 496, where: 'درع شكر وتقدير' },

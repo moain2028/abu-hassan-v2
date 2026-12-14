@@ -18,6 +18,8 @@ site/.astro/
 content/media/_raw/
 *.mp4
 !docs/client/originals/**/*.mp4
+# the hero dallah clip is a RUNTIME asset (must ship to Cloudflare) — round 4 fix: it was ignored → 404 → frozen dallah
+!site/public/video/*.mp4
 *.mov
 *.MOV
 *.zip

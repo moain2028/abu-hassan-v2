@@ -165,14 +165,14 @@ const current = Astro.url.pathname;
   .nav-in { display: flex; align-items: center; justify-content: space-between; height: 100%; padding: 0 4px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
   .nav-in::-webkit-scrollbar { display: none; }
   .hdr:global(.tuck) .nav { transform: translateY(-52px); opacity: 0; pointer-events: none; }
-  .link { flex: 0 0 auto; position: relative; font-family: var(--f-head); font-size: .9rem; line-height: 30px; color: var(--cream-2); padding: 0 11px; border-radius: 999px; white-space: nowrap; transition: color .25s, background .25s, box-shadow .25s; }
+  .link { flex: 0 0 auto; position: relative; font-family: var(--f); font-weight: 600; font-size: .86rem; line-height: 30px; color: var(--cream-2); padding: 0 11px; border-radius: 999px; white-space: nowrap; transition: color .25s, background .25s, box-shadow .25s; }
   .link::after { content: ""; position: absolute; inset: -7px -2px; } /* 44px hit area, same look */
   .link:hover { color: var(--rg-hi); }
   /* pressed metal: gold plate on navy (our identity, not Tayf's wine) */
   .link[aria-current] { color: #0e1421; background: var(--brush), var(--metal-btn); box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 0 0 1px #2b406a, 0 0 14px rgba(226,194,122,.25); }
 
   /* 3 — side sheet (round 4): sub-items only, narrow, crisp solid-colour brand (no gradient text = no smudge) */
-  .sheet { position: fixed; inset: 0 0 0 auto; margin: 0; width: min(78vw, 300px); height: 100dvh; max-height: none; padding: 0; border: 0; color: var(--cream);
+  .sheet { position: fixed; inset: 0 0 0 auto; margin: 0; width: max(50vw, 200px); max-width: 360px; height: 100dvh; max-height: none; padding: 0; border: 0; color: var(--cream);
     background: var(--brush), radial-gradient(120% 40% at 80% 0%, rgba(226,194,122,.1), transparent 60%), linear-gradient(180deg, #0f203c, #0a1222); box-shadow: -1px 0 0 rgba(201,162,74,.5), -30px 0 60px rgba(0,0,0,.6);
     overflow-y: auto; overscroll-behavior: contain; transform: translateX(100%); transition: transform .4s var(--ease), display .4s allow-discrete, overlay .4s allow-discrete; }
   .sheet[open] { transform: none; }

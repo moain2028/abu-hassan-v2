@@ -300,15 +300,15 @@ html:not(.js) .rv { opacity: 1; transform: none; }
 /* round 4 (owner screenshot): when the nav pill tucks on scroll-down the bar is only 62px — follow it, no gap above the chips */
 @media (max-width: 999px) { html.hdr-tuck .stick { top: calc(62px + env(safe-area-inset-top) - 1px); } }
 .stick.stuck { border-bottom-color: var(--line-2); box-shadow: 0 12px 24px -16px #000; }
-.chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding-inline: var(--pad);
-  -webkit-mask: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%); mask: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%); padding-inline: 10px; }
+.chips { display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding-inline: var(--pad);
+  margin-inline: calc(-1 * var(--pad)); padding: 3px var(--pad); } /* round 4 (Tayf): rings never clipped, full chips at both edges */
 .chips::-webkit-scrollbar { display: none; }
-.chips > * { flex: none; scroll-snap-align: start; display: inline-flex; align-items: center; gap: 5px; min-height: 38px; padding: 0 13px; border-radius: 999px;
-  font-family: var(--f-head); font-size: .88rem; white-space: nowrap; color: var(--rg-hi); background: rgba(14,18,27,.85);
+.chips > * { flex: none; scroll-snap-align: start; display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 0 15px; border-radius: 999px;
+  font-family: var(--f); font-weight: 600; font-size: var(--fs-sm); white-space: nowrap; color: var(--rg-hi); background: rgba(14,18,27,.85);
   box-shadow: inset 0 1px 0 rgba(255,242,214,.08), 0 0 0 1px rgba(201,162,74,.4); transition: background .25s, color .25s; }
 .chips > * span { font-family: var(--f-num); font-size: .76rem; opacity: .75; }
 .chips > [aria-pressed='true'], .chips > [aria-current] { color: #0e1421; background: var(--brush), var(--metal-btn); }
-@media (min-width: 900px) { .chips { justify-content: center; } }
+@media (min-width: 900px) { .chips { flex-wrap: wrap; justify-content: center; margin-inline: 0; } }
 
 /* #6 long text lives at the bottom, folded («اقرأ المزيد») — still in the HTML for search engines */
 .readmore { max-width: 860px; margin-inline: auto; border-radius: 20px; border: 1px solid var(--line-2); background: linear-gradient(180deg, rgba(20,26,37,.7), rgba(12,15,21,.8)); }
