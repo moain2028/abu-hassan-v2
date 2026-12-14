@@ -1,0 +1,45 @@
+---
+// «توثيق وإنجازات» + «مع ضيوفنا» — شريط صور بإطار ذهبي (lightbox عند الضغط)، مرتبة بالأولوية (الأفخم أولاً).
+// سياسة الأسماء: لا نسمّي أحداً إلا إذا أكده اسم الملف/السياق — tools/media/import_v2.py (VIP_OVERRIDE).
+import { Image } from 'astro:assets';
+import Icon from '../Icon.astro';
+import type { Shot } from '../../lib/gallery';
+import { ALT } from '../../lib/images';
+interface Props { shots: Shot[]; id: string; label: string; title: string; sub?: string; limit?: number; more?: string; moreT?: string; bg?: string; light?: boolean }
+const { shots, id, label, title, sub, limit, more, moreT = 'عرض الكل', bg = 'on-deep', light = false } = Astro.props;
+const list = limit ? shots.slice(0, limit) : shots;
+---
+{list.length > 0 && <section data-chrome class:list={['sec', bg, 'proof', { light }]} id={id}>
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="label">{label}</span>
+      <h2>{title}</h2>
+      {sub && <p>{sub}</p>}
+      <span class="hint">اسحب أو اضغط للتكبير <Icon name="arrow" /></span>
+    </div>
+    <div class="strip" data-auto>
+      {list.map((s) => (
+        <figure class="pf" data-lb={id} data-cap={s.b} data-sub={s.s}>
+          <div class="pf-img"><Image src={s.img} alt={ALT(s.k)} widths={[280, 480, 960]} sizes="(min-width:900px) 240px, 58vw" loading="lazy" style={`object-position:${s.pos}`} /></div>
+          <figcaption>{s.b}</figcaption>
+        </figure>
+      ))}
+    </div>
+    {more && <div class="sec-foot rv"><a class="btn btn-glass" href={more}>{moreT} · {shots.length}</a></div>}
+  </div>
+</section>}
+<style>
+  .pf { position: relative; margin: 0; width: 58%; max-width: 250px; padding: 8px 8px 0; border-radius: 16px; cursor: zoom-in;
+    background: linear-gradient(160deg, #1c2a44, #0e182a 60%); box-shadow: 0 0 0 1px rgba(226,194,122,.45), 0 20px 36px -24px #000; transition: transform .4s var(--ease), box-shadow .4s; }
+  .pf-img { position: relative; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 10px; background: #0b1220; }
+  .pf-img::after { content: ""; position: absolute; inset: 5px; border: 1px solid rgba(232,205,140,.55); border-radius: 7px; pointer-events: none; }
+  .pf img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+  .pf figcaption { padding: 10px 6px 12px; text-align: center; font-family: var(--f-head); font-size: .92rem; line-height: 1.45; color: var(--rg-hi);
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 3.6em; }
+  @media (hover: hover) { .pf:hover { transform: translateY(-5px); box-shadow: 0 0 0 1px rgba(232,205,140,.85), 0 28px 44px -22px #000, 0 0 30px rgba(226,194,122,.14); } .pf:hover img { transform: scale(1.05); } }
+  @media (min-width: 900px) { .pf { width: 240px; } }
+  .proof.light { background: #f6f0e4; }
+  .proof.light .sec-head h2 { color: #0e1421; }
+  .proof.light .sec-head .label { color: #7d5f2c; }
+  .proof.light .sec-head p, .proof.light .hint { color: #4a5266; }
+</style>

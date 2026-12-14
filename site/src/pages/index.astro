@@ -4,6 +4,9 @@ import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
 import Body from '../components/Body.astro';
 import Partners from '../components/Partners.astro';
+import Proof from '../components/sec/Proof.astro';
+import { PROOF } from '../lib/gallery';
+import { U } from '../lib/routes';
 import Footer from '../components/Footer.astro';
 import { HOME } from '../data/home';
 const HOME_SEO = HOME.seo;
@@ -13,7 +16,7 @@ const HOME_SEO = HOME.seo;
   <main id="main">
     <Hero />
     <Body>
-      <Partners slot="partners" />
+      <Fragment slot="partners"><Partners /><Proof id="proof" label="دروع وشهادات" title="توثيق وإنجازات" shots={PROOF} limit={6} more={U.partners} /></Fragment>
     </Body>
   </main>
   <Footer />

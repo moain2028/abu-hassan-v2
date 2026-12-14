@@ -1,12 +1,24 @@
-// شركاء النجاح — شعارات رسمية من مصدر كل جهة (content/media/partners/جدول الشعارات الرسمية ومصادرها.md).
-// round 3 (2026-12-14): خمس جهات محذوفة بطلب المالك (القائمة في docs/plan/round-3-migaaf-phase1-report.md)؛ وميقاف خارج الشبكة لأنها اسم الموقع.
-// ⚠ بانتظار تأكيد العميل (أبو محسن) على القائمة وإذن العرض — STATUS.md. لإخفاء القسم: SHOW_PARTNERS = false.
+// «جهات ورعاية خدمناها» — قرار المالك (round 3، 2026-12-14): الجهات الكبرى فقط، مرتبة بالأولوية (الأكبر أولاً).
+// الشعارات رسمية من مصدر كل جهة أو من ويكيميديا (docs/research/gemini-2026-12-14/partners-report.json) — لا قصّ من الصور.
+// محذوف بطلب المالك: الجهات الصغيرة الثلاث (انظر round-3-notes.md) + القائمة المحظورة في round-3-notes.md.
+// «where» = ما يثبته الأرشيف فقط (رسائل أبو محسن/الصور)، بدون ادعاء عقد أو رعاية حصرية.
 export const SHOW_PARTNERS = true;
-export type Partner = { slug: string; name: string; light: string; w: number; h: number; where: string; photo?: string };
+export type Partner = { slug: string; name: string; logo?: string; w: number; h: number; where: string };
 export const PARTNERS: Partner[] = [
-  { slug: 'roshn', name: 'مجموعة روشن', light: '/partners/roshn-light.svg', w: 208, h: 182, where: 'ضيافة في المقر والمكاتب' },
-  { slug: 'effat-university', name: 'جامعة عفت', light: '/partners/effat-university-light.svg', w: 358, h: 486, where: 'ركن تراثي وطاقم استقبال', photo: 't173' },
-  { slug: 'ministry-hajj-umrah', name: 'وزارة الحج والعمرة', light: '/partners/ministry-hajj-umrah-light.svg', w: 382, h: 117, where: 'جناح في مؤتمر ومعرض الحج' },
-  { slug: 'saudia-hajj-umrah', name: 'السعودية للحج والعمرة', light: '/partners/saudia-hajj-umrah-light.svg', w: 289, h: 346, where: 'جناح في مؤتمر ومعرض الحج', photo: 't181' },
-  { slug: 'perfection', name: 'بيرفكشن لتنظيم المؤتمرات', light: '/partners/perfection-light.webp', w: 700, h: 284, where: 'تجهيز فعالية' },
+  { slug: 'saudi-aramco', name: 'أرامكو السعودية', logo: '/partners/saudi-aramco.svg', w: 1024, h: 294, where: 'ضيافة فعالية' },
+  { slug: 'ministry-of-sport', name: 'وزارة الرياضة', logo: '/partners/ministry-of-sport.png', w: 380, h: 124, where: 'كأس العالم للأندية 2023' },
+  { slug: 'fifa-club-world-cup', name: 'كأس العالم للأندية FIFA', logo: '/partners/fifa-club-world-cup.svg', w: 150, h: 145, where: 'ضيافة البطولة بجدة 2023' },
+  { slug: 'ministry-hajj-umrah', name: 'وزارة الحج والعمرة', logo: '/partners/ministry-hajj-umrah.svg', w: 382, h: 117, where: 'مؤتمر ومعرض الحج' },
+  { slug: 'formula-1', name: 'فورمولا 1 — جائزة السعودية الكبرى', logo: '/partners/formula-1.svg', w: 120, h: 30, where: 'فورمولا 1 جدة' },
+  { slug: 'roshn', name: 'مجموعة روشن', logo: '/partners/roshn.svg', w: 208, h: 182, where: 'ضيافة في المقر والمكاتب' },
+  { slug: 'roshn-saudi-league', name: 'دوري روشن السعودي', logo: '/partners/roshn-saudi-league.png', w: 240, h: 240, where: 'حفل التتويج والجوائز' },
+  { slug: 'kaec', name: 'مدينة الملك عبدالله الاقتصادية', logo: '/partners/kaec.svg', w: 830, h: 286, where: 'فعاليات الراليات' },
+  { slug: 'saudi-binladin-group', name: 'مجموعة بن لادن السعودية', logo: '/partners/saudi-binladin-group.png', w: 417, h: 86, where: 'ضيافة الشركة' },
+  { slug: 'saudia-hajj-umrah', name: 'السعودية للحج والعمرة', logo: '/partners/saudia-hajj-umrah.svg', w: 289, h: 346, where: 'جناح في مؤتمر ومعرض الحج' },
+  { slug: 'ittihad-club', name: 'نادي الاتحاد', logo: '/partners/ittihad-club.svg', w: 258, h: 300, where: 'ضيافة كبار الشخصيات' },
+  { slug: 'king-abdullah-medical-complex', name: 'مجمع الملك عبدالله الطبي بجدة', w: 300, h: 120, where: 'درع شكر وتقدير' },
+  { slug: 'jeddah-superdome', name: 'جدة سوبر دوم', logo: '/partners/jeddah-superdome.svg', w: 152, h: 48, where: 'مؤتمر ومعرض الحج' },
+  { slug: 'effat-university', name: 'جامعة عفت', logo: '/partners/effat-university.svg', w: 358, h: 486, where: 'ركن تراثي وطاقم استقبال' },
+  { slug: 'afia', name: 'عافية — موسوعة غينيس', logo: '/partners/afia.png', w: 416, h: 290, where: 'أطول سفرة إفطار في العالم' },
+  { slug: 'bbc', name: 'BBC', logo: '/partners/bbc.svg', w: 560, h: 160, where: 'لقاء إعلامي' },
 ];
