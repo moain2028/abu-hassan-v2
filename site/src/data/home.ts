@@ -372,6 +372,8 @@ export const UNIFORMS_PAGE = {
     { k: 't181', t: 'الزبون في أجنحة المعارض', s: 'مؤتمر ومعرض الحج 2026', cat: 'zaboon', href: '/services/makatib-mukhayamat/', hrefT: 'مع تجهيز المؤتمرات' },
     { k: 't073', t: 'الثوب والصديري المطرز', s: 'أنيق وخفيف للمؤتمرات والخدمة الطويلة', cat: 'thob', href: '/services/qahwajiin/', hrefT: 'مع القهوجيين والصبابين' },
     { k: 't165', t: 'الزي الأبيض المطرز', s: 'ركن عصير وشاي', cat: 'thob', href: '/services/qahwajiin/', hrefT: 'مع القهوجيين والصبابين' },
+    { k: 'gbisht', t: 'البشت الأسود المطرز', s: 'لأعلى درجات الرسمية — صورة توضيحية', cat: 'thob', href: '/services/taqm-rasmi/', hrefT: 'مع الطاقم الرسمي' },
+    { k: 'gsafarjia', t: 'صديري السفرجية والقفازات', s: 'تقديم الولائم على الطاولات — صورة توضيحية', cat: 'thob', href: '/services/buffet-muqabbilat/', hrefT: 'مع البوفيه' },
     { k: 't176', t: 'الثوب والشماغ الأحمر', s: 'الطاقم قبل المناسبة بالدلال والمباخر', cat: 'thob', href: '/services/taqm-rasmi/', hrefT: 'مع الطاقم الرسمي' },
     { k: 't196', t: 'فستان الصبابة الزيتي', s: 'للقاعات النسائية مع ستاند الفناجين', cat: 'nisai', href: '/services/qahwajiyat/', hrefT: 'مع القهوجيات والصبابات' },
     { k: 't111', t: 'فستان المضيفة الفضي', s: 'تقديم الكابتشينو والترحيب', cat: 'nisai', href: '/services/qahwajiyat/', hrefT: 'مع القهوجيات والصبابات' },

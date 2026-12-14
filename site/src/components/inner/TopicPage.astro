@@ -1,0 +1,113 @@
+---
+// صفحة موضوع (تقرير 04): الخدمات النسائية الأربع + المناسبات السبع — نفس فخامة صفحة الخدمة:
+// hero زجاجي فوق الصورة → «ماذا تشمل» (6 بطاقات) → صور من أعمالنا → كيف نشتغل → أسئلة (FAQPage) → صفحات قريبة → التفاصيل المطوية → CTA.
+// صورة مولّدة (flags ai) = تُوسم «صورة توضيحية» تحت الـ hero ولا تُعرض كأنها من أعمالنا.
+import { Image } from 'astro:assets';
+import Inner from '../../layouts/Inner.astro';
+import PageHero from './PageHero.astro';
+import Faq from './Faq.astro';
+import CtaBand from './CtaBand.astro';
+import Works from '../sec/Works.astro';
+import { IMG, ALT, POS, type ImgKey } from '../../lib/images';
+import { isAi } from '../../data/media';
+import { byCats, type Cat } from '../../lib/gallery';
+import { HOW_WE_WORK, TOPICS, type Topic } from '../../data/topics';
+import { CITIES } from '../../data/cities';
+import { SITE } from '../../lib/site';
+import { U, HOME_CRUMB, crumbsLd, faqLd, serviceLd, waMsg } from '../../lib/routes';
+interface Props { t: Topic }
+const { t } = Astro.props;
+const isOcc = t.group === 'occasion';
+const path = U.topic(t.slug, t.group);
+const hub = isOcc ? { name: 'المناسبات', href: U.occasions } : { name: 'خدماتنا', href: U.services };
+const crumbs = [HOME_CRUMB, hub, { name: t.nav, href: path }];
+const img = IMG[t.image as ImgKey];
+const ai = isAi(t.image);
+const near = TOPICS.filter((x) => x.group === t.group && x.slug !== t.slug).slice(0, 4);
+// لا تتكرر صورة في الصفحة: نستبعد صورة الـ hero وصور بطاقات «مناسبات أخرى» من الشريط
+const shots = byCats(t.cats as Cat[], 10, [t.image, ...near.map((x) => x.image)]);
+const ld = [
+  crumbsLd(crumbs),
+  serviceLd({ name: t.nav, desc: t.desc, path, areas: CITIES.map((c) => c.name), type: t.h1.split(' — ')[0], image: img.src }),
+  faqLd(t.faqs),
+].filter(Boolean) as Record<string, unknown>[];
+const facts = isOcc
+  ? [{ pre: 'منذ ', b: String(SITE.since) }, { t: 'رجال ونساء' }, { t: 'عرض مكتوب' }]
+  : [{ t: 'إشراف نسائي كامل' }, { t: 'خصوصية تامة' }, { pre: 'منذ ', b: String(SITE.since) }];
+---
+<Inner title={t.title} desc={t.desc} ld={ld} og={img}>
+  <PageHero crumbs={crumbs} kicker={isOcc ? 'المناسبات' : 'الخدمات النسائية'} h1={t.h1} lede={t.lede.split('\n')[0]} img={img} pos={POS(t.image)} facts={facts} wa={waMsg(t.wa)} />
+  {ai && <p class="ai-note wrap">الصورة أعلاه توضيحية لطبيعة الخدمة — صور أعمالنا الفعلية في <a href={U.works}>معرض الأعمال</a>.</p>}
+
+  <section class="blk on-ink inc-blk" aria-labelledby="inc-h">
+    <div class="wrap">
+      <h2 class="blk-h" id="inc-h">{isOcc ? 'ماذا نجهّز لهذه المناسبة؟' : 'ماذا تشمل الخدمة؟'}</h2>
+      {t.lede.split('\n')[1] && <p class="blk-sub">{t.lede.split('\n')[1]}</p>}
+      <ul class="incs blk-body">
+        {t.includes.map((x, i) => (
+          <li class="inc-c rv" style={`transition-delay:${i * 50}ms`}><span class="inc-n latin">0{i + 1}</span><b>{x.t}</b><span>{x.d}</span></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  {shots.length >= 3 && <Works title={`من أعمالنا: ${t.nav}`} shots={shots} id="topic-works" bg="on-deep" />}
+
+  <section class="blk on-ink" aria-labelledby="how-h">
+    <div class="wrap">
+      <h2 class="blk-h" id="how-h">كيف نشتغل يوم المناسبة</h2>
+      <ol class="how blk-body">
+        {HOW_WE_WORK.map((s, i) => <li class="rv" style={`transition-delay:${i * 60}ms`}><b>{s.t}</b><span>{s.d}</span></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <Faq faqs={t.faqs} title={`أسئلة عن ${t.nav}`} />
+
+  <section class="blk on-ink" aria-labelledby="near-h">
+    <div class="wrap">
+      <h2 class="blk-h" id="near-h">{isOcc ? 'مناسبات أخرى نخدمها' : 'خدمات نسائية أخرى'}</h2>
+      <div class="cards four blk-body">
+        {near.map((o, i) => (
+          <a href={U.topic(o.slug, o.group)} class="pcard rv" style={`transition-delay:${i * 60}ms`}>
+            <span class="pimg"><Image src={IMG[o.image as ImgKey]} alt={ALT(o.image)} widths={[280, 480]} sizes="(min-width:900px) 270px, 44vw" loading="lazy" style={`object-position:${POS(o.image)}`} /></span>
+            <b class="pt">{o.nav}</b><small class="ps">{o.h1.split(' — ')[1] ?? ''}</small>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="blk on-deep" aria-label="التفاصيل الكاملة">
+    <div class="wrap">
+      <details class="readmore">
+        <summary>{t.nav}: التفاصيل الكاملة</summary>
+        <div class="prose">{t.body.map((p) => <p>{p}</p>)}</div>
+      </details>
+    </div>
+  </section>
+
+  <CtaBand title={`اطلب ${t.nav}`} wa={waMsg(t.wa)} />
+</Inner>
+
+<style>
+  .ai-note { margin-top: 10px; font-size: var(--fs-xs); color: var(--cream-3); text-align: center; }
+  .ai-note a { color: var(--rg); }
+  .inc-blk { padding-top: 34px; }
+  .blk-sub { max-width: 60ch; margin: 8px auto 0; text-align: center; color: var(--cream-2); font-size: var(--fs-sm); line-height: 1.9; }
+  .incs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .inc-c { position: relative; display: grid; align-content: start; gap: 4px; padding: 16px 14px 14px; border-radius: 18px;
+    background: var(--brush), radial-gradient(90% 80% at 100% 0%, rgba(226,194,122,.1), transparent 60%), linear-gradient(180deg, rgba(22,30,46,.85), rgba(11,15,24,.9));
+    box-shadow: inset 0 1px 0 rgba(255,242,214,.1), 0 0 0 1px rgba(201,162,74,.3); }
+  .inc-c::after { content: ""; position: absolute; inset: 5px; border-radius: 14px; border: 1px solid rgba(232,205,140,.14); pointer-events: none; }
+  .inc-n { font-size: .7rem; color: var(--rg); }
+  .inc-c b { font-family: var(--f-head); font-size: 1.08rem; color: var(--rg-hi); line-height: 1.45; }
+  .inc-c span:last-child { font-size: var(--fs-xs); line-height: 1.75; color: var(--cream-2); }
+  @media (min-width: 900px) { .incs { grid-template-columns: repeat(3, 1fr); gap: 16px; } .inc-c { padding: 22px 20px; } }
+  .how { display: grid; gap: 10px; counter-reset: s; }
+  .how li { counter-increment: s; position: relative; padding: 16px 16px 14px 16px; padding-inline-start: 62px; border-radius: 18px; background: linear-gradient(180deg, rgba(22,48,92,.45), rgba(15,20,29,.7)); border: 1px solid var(--line); }
+  .how li::before { content: counter(s, arabic-indic); position: absolute; inset-inline-start: 16px; top: 16px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; font-size: .95rem; color: #0e1421; background: var(--grad-rg-v); }
+  .how b { display: block; font-family: var(--f-head); font-size: 1.05rem; color: var(--rg-hi); line-height: 1.5; margin-bottom: 4px; }
+  .how span { display: block; font-size: var(--fs-xs); color: var(--cream-2); line-height: 1.85; }
+  @media (min-width: 900px) { .how { grid-template-columns: 1fr 1fr; gap: 16px; } }
+</style>

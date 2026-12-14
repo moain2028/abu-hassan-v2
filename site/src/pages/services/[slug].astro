@@ -17,11 +17,17 @@ import { byCats, type Cat } from '../../lib/gallery';
 import { U, HOME_CRUMB, crumbsLd, faqLd, serviceLd, waMsg } from '../../lib/routes';
 import { SITE, waLink } from '../../lib/site';
 import type { Service } from '../../data/types';
+import TopicPage from '../../components/inner/TopicPage.astro';
+import { NISAI, type Topic } from '../../data/topics';
 
 export function getStaticPaths() {
-  return SERVICES.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+  return [
+    ...SERVICES.map((s) => ({ params: { slug: s.slug }, props: { s, t: undefined } })),
+    ...NISAI.map((t) => ({ params: { slug: t.slug }, props: { s: undefined, t } })),
+  ];
 }
-const { s } = Astro.props as { s: Service };
+const { s: sv, t: topic } = Astro.props as { s?: Service; t?: Topic };
+const s = (sv ?? SERVICES[0]) as Service;
 const path = U.service(s.slug);
 const crumbs = [HOME_CRUMB, { name: 'خدماتنا', href: U.services }, { name: s.name, href: path }];
 const img = IMG[s.image as ImgKey];
@@ -39,7 +45,7 @@ const ld = [
 ].filter(Boolean) as Record<string, unknown>[];
 const facts = [{ pre: 'منذ ', b: String(SITE.since) }, { t: 'المقر في جدة' }, { b: '5', t: ' مدن ومناطق' }];
 ---
-<Inner title={s.seo.title} desc={s.seo.desc} ld={ld} og={img}>
+{topic ? <TopicPage t={topic} /> : <Inner title={s.seo.title} desc={s.seo.desc} ld={ld} og={img}>
   <PageHero crumbs={crumbs} kicker={`${group.t}`} h1={s.seo.h1} lede={s.short} img={img} pos={POS(s.image)} facts={facts} wa={waMsg(s.name)} />
 
   <!-- round 1 (#6): no text wall at the top — what's included as cards first, then real photos, options, FAQ; the long text sits folded at the bottom -->
@@ -124,7 +130,7 @@ const facts = [{ pre: 'منذ ', b: String(SITE.since) }, { t: 'المقر في 
   </section>
 
   <CtaBand title={`اطلب ${s.name}`} wa={waMsg(s.name)} />
-</Inner>
+</Inner>}
 
 <style>
   .inc-blk { padding-top: 34px; }

@@ -1,0 +1,10 @@
+---
+// /occasions/{slug}/ — المناسبات السبع (تقرير 04).
+import TopicPage from '../../components/inner/TopicPage.astro';
+import { OCCASIONS, type Topic } from '../../data/topics';
+export function getStaticPaths() {
+  return OCCASIONS.map((t) => ({ params: { slug: t.slug }, props: { t } }));
+}
+const { t } = Astro.props as { t: Topic };
+---
+<TopicPage t={t} />

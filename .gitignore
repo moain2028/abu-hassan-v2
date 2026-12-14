@@ -39,3 +39,4 @@ tools/out/
 
 # فيديوهات العميل المصنّفة تُرفع عبر LFS (طلب super.moain 2026-12-03)
 !content/media/telegram-ahlam/12-فيديوهات/*.mp4
+.tmp-gen/

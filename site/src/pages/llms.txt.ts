@@ -5,6 +5,7 @@ import { SITE } from '../lib/site';
 import { U, abs } from '../lib/routes';
 import { SERVICES } from '../data/services';
 import { CITIES, CITY_PAGES } from '../data/cities';
+import { NISAI, OCCASIONS } from '../data/topics';
 
 const A = SITE.address;
 export const GET: APIRoute = () => {
@@ -36,6 +37,11 @@ export const GET: APIRoute = () => {
     '',
     '## الخدمات',
     ...SERVICES.map((s) => `- [${s.name}](${abs(U.service(s.slug))})`),
+    ...NISAI.map((t) => `- [${t.nav}](${abs(U.topic(t.slug, t.group))})`),
+    '',
+    '## المناسبات',
+    `- [كل المناسبات](${abs(U.occasions)})`,
+    ...OCCASIONS.map((t) => `- [${t.nav}](${abs(U.topic(t.slug, t.group))})`),
     '',
     '## المدن',
     `- [المدن والمناطق التي نخدمها](${abs(U.cities)})`,

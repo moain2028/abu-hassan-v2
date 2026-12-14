@@ -8,6 +8,7 @@ import CtaBand from '../../components/inner/CtaBand.astro';
 import Filter from '../../components/inner/Filter.astro';
 import Tile from '../../components/inner/Tile.astro';
 import { SERVICES } from '../../data/services';
+import { NISAI, OCCASIONS } from '../../data/topics';
 import { GROUPS } from '../../data/nav';
 import { SERVICES_INDEX } from '../../data/home';
 import { IMG, ALT, POS, type ImgKey } from '../../lib/images';
@@ -17,7 +18,7 @@ const crumbs = [HOME_CRUMB, { name: 'خدماتنا', href: U.services }];
 const ld = [crumbsLd(crumbs), { '@type': 'ItemList', name: 'خدمات شركة ميقاف للمناسبات', itemListElement: SERVICES.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.name, url: abs(U.service(s.slug)) })) }];
 ---
 <Inner title={SERVICES_INDEX.seo.title} desc={SERVICES_INDEX.seo.desc} ld={ld} og={IMG.t166}>
-  <PageHero crumbs={crumbs} kicker="خدماتنا" h1={SERVICES_INDEX.seo.h1} lede="تسع خدمات من جهة واحدة — اختر الخدمة لتعرف تفاصيلها وصورها، أو اجمعها في حفل كامل." img={IMG.t166} pos="50% 35%" wa={waMsg('خدمات الضيافة')} compact facts={[{ b: String(SERVICES.length), t: ' خدمات' }, { t: 'رجال ونساء' }, { t: 'عرض مكتوب' }]} />
+  <PageHero crumbs={crumbs} kicker="خدماتنا" h1={SERVICES_INDEX.seo.h1} lede="خدمات الطاقم والتجهيز والتقديمات والخدمات النسائية من جهة واحدة — اختر الخدمة لتعرف تفاصيلها وصورها، أو اجمعها في حفل كامل." img={IMG.t166} pos="50% 35%" wa={waMsg('خدمات الضيافة')} compact facts={[{ b: String(SERVICES.length), t: ' خدمات' }, { t: 'رجال ونساء' }, { t: 'عرض مكتوب' }]} />
   <section class="blk on-ink svc-blk">
     <div class="wrap">
       <Filter cats={cats} total={SERVICES.length} label="مجموعات الخدمات">
@@ -28,10 +29,21 @@ const ld = [crumbsLd(crumbs), { '@type': 'ItemList', name: 'خدمات شركة 
       </Filter>
     </div>
   </section>
+  <section class="blk on-deep" aria-labelledby="nisai-h">
+    <div class="wrap">
+      <h2 class="blk-h" id="nisai-h">الخدمات النسائية — خصوصية وإشراف نسائي كامل</h2>
+      <div class="xgrid blk-body">
+        {NISAI.map((t) => <Tile img={IMG[t.image as ImgKey]} alt={ALT(t.image)} pos={POS(t.image)} name={t.nav} desc={t.h1.split(' — ')[1]} c="nisai" lb="nisai" topic={t.wa} href={U.topic(t.slug, t.group)} />)}
+      </div>
+      <div class="sec-foot"><a class="btn btn-glass" href={U.occasions}>المناسبات التي نخدمها · {OCCASIONS.length}</a></div>
+    </div>
+  </section>
   <CtaBand title="تبي أكثر من خدمة؟ خذ حفلاً كاملاً" text="نجمع لك الطاقم والكوش والبوفيه والتمور في عرض مكتوب واحد وفاتورة واحدة — اطلب عرضك الآن." wa={waMsg('حفل كامل')} link={{ href: U.hafl, t: 'تفاصيل الحفل الكامل' }} />
 </Inner>
 
 <style>
   .svc-blk { padding-top: 6px; }
+  .xgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  @media (min-width: 900px) { .xgrid { grid-template-columns: repeat(4, 1fr); gap: 16px; } }
   .for-link { margin-top: 14px; text-align: center; font-size: var(--fs-sm); color: var(--cream-3); }
 </style>

@@ -25,6 +25,9 @@ export const U = {
   privacy: '/privacy/',
   terms: '/terms/',
   links: '/links/',
+  occasions: '/occasions/',
+  /** صفحات تقرير 04: الخدمات النسائية تحت /services/ والمناسبات السبع تحت /occasions/ */
+  topic: (slug: string, group: 'nisai' | 'occasion') => (group === 'occasion' ? `/occasions/${slug}/` : `/services/${slug}/`),
 } as const;
 
 export type Crumb = { name: string; href: string };

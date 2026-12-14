@@ -54,6 +54,12 @@ const XMP_PACKET = `<?xpacket begin="\uFEFF" id="W5M0MpCehiHzreSzNTczkc9d"?>
 <?xpacket end="w"?>`;
 
 const XMP_BUF = Buffer.from(XMP_PACKET, 'utf8');
+// صور توضيحية مولّدة (gen-*): نفس الحقوق + IPTC DigitalSourceType = trainedAlgorithmicMedia (إفصاح صريح لمحركات البحث).
+const XMP_GEN_BUF = Buffer.from(
+  XMP_PACKET.replace('xmlns:plus=', 'xmlns:Iptc4xmpExt="http://iptc.org/std/Iptc4xmpExt/2008-02-29/"\n      Iptc4xmpExt:DigitalSourceType="http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia"\n      xmlns:plus='),
+  'utf8'
+);
+let CUR = XMP_BUF;
 
 function makeChunk(fourcc, data) {
   const pad = data.length % 2 === 1 ? 1 : 0;
@@ -146,7 +152,7 @@ function injectWebpXmp(buf) {
     bodyChunks = filtered.map((c) => makeChunk(c.fourcc, c.data));
   }
 
-  const xmpChunk = makeChunk('XMP ', XMP_BUF);
+  const xmpChunk = makeChunk('XMP ', CUR);
   const payload = Buffer.concat([Buffer.from('WEBP', 'ascii'), vp8xChunk, ...bodyChunks, xmpChunk]);
   const header = Buffer.alloc(8);
   header.write('RIFF', 0, 4, 'ascii');
@@ -157,15 +163,15 @@ function injectWebpXmp(buf) {
 function injectJpegXmp(buf) {
   if (buf.length < 4 || buf[0] !== 0xff || buf[1] !== 0xd8) return null;
   const xmpHeader = Buffer.from('http://ns.adobe.com/xap/1.0/\0', 'ascii');
-  const segLen = 2 + xmpHeader.length + XMP_BUF.length;
+  const segLen = 2 + xmpHeader.length + CUR.length;
   if (segLen > 0xffff) return null;
 
-  const app1 = Buffer.alloc(4 + xmpHeader.length + XMP_BUF.length);
+  const app1 = Buffer.alloc(4 + xmpHeader.length + CUR.length);
   app1[0] = 0xff;
   app1[1] = 0xe1;
   app1.writeUInt16BE(segLen, 2);
   xmpHeader.copy(app1, 4);
-  XMP_BUF.copy(app1, 4 + xmpHeader.length);
+  CUR.copy(app1, 4 + xmpHeader.length);
 
   // Skip SOI; if APP0 (FF E0) follows immediately, keep APP0 first, and strip any existing XMP APP1
   const parts = [buf.subarray(0, 2)];
@@ -224,6 +230,7 @@ if (fs.existsSync(ASTRO_DIR)) {
       skipped++;
       continue;
     }
+    CUR = stem.startsWith('gen-') ? XMP_GEN_BUF : XMP_BUF;
     const fullPath = path.join(ASTRO_DIR, name);
     const raw = fs.readFileSync(fullPath);
     const updated = ext === '.webp' ? injectWebpXmp(raw) : injectJpegXmp(raw);
@@ -236,6 +243,7 @@ if (fs.existsSync(ASTRO_DIR)) {
 }
 
 // Also embed rights into dist/og/og-default.jpg
+CUR = XMP_BUF;
 const ogPath = path.join(DIST, 'og/og-default.jpg');
 if (fs.existsSync(ogPath)) {
   const raw = fs.readFileSync(ogPath);
