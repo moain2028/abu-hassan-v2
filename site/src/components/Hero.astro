@@ -7,7 +7,8 @@
 //  • the old floating chip is gone — cities now roll inside a realistic wine-velvet pill with a brushed rose-gold rim
 //    and an embedded «احجز طلبك» button (14469534: opens the order popup in place; was «تواصل مباشر»), placed under the card;
 //  • sizes derive from both width and height (svh) so short phones compress instead of overflowing.
-// Round 3 (2026-12-14): the pouring video is removed (no new .mp4 — owner rule); the dallah stays as a still poster.
+// Round 4 (owner voice 14-12): the dallah POURS again — Tayf's stacked-alpha WebGL clip (scripts/alpha-video.ts, 209 KB,
+// fetched once after load, poster shown until the first frame); wordmark larger and never cut; one clear line under H1.
 // Poster frame 448×640 (padded): cup centre x≈.234, cup bottom y≈.973; pot right edge x≈.962.
 import { Picture } from 'astro:assets';
 import Icon from './Icon.astro';
@@ -41,11 +42,10 @@ const groups = [
     <div class="card">
       <div class="glass rim" aria-hidden="true"><span class="spec"></span><span class="sweep"></span><span class="band"></span></div>
       <span class="contact" aria-hidden="true"></span>
-      <div class="pour">
-        <picture>
-          <source srcset="/video/dallah-poster.avif" type="image/avif" />
-          <img class="poster" src="/video/dallah-poster.webp" width="448" height="640" alt="دلة ذهبية تصب القهوة السعودية الشقراء في فنجال" fetchpriority="high" />
-        </picture>
+      <div class="pour" data-alpha-video aria-hidden="true" data-nosnippet>
+        <div class="poster"></div>
+        <canvas width="448" height="640"></canvas>
+        <video data-src="/video/dallah-pour.mp4" muted playsinline loop preload="none" tabindex="-1" disableremoteplayback></video>
       </div>
 
       <div class="head">
@@ -56,7 +56,7 @@ const groups = [
       {local
         ? <h1 id="hero-title" class="tag">{P.h1}</h1>
         : <h1 id="hero-title" class="tag">ضيافة المناسبات كاملة من جهة واحدة<span class="sr-only"> — {HOME.seo.h1}</span></h1>}
-      <p class="lede">{P.lede ?? 'قهوجيين وصبابين، وصبابات للقسم النسائي، وطاقم رسمي، مع الكوش وتجهيز القاعات والبوفيهات — بعرض مكتوب وفاتورة ضريبية من شركة ميقاف.'}</p>
+      <p class="lede">{P.lede ?? 'قهوجيين وصبابات، وطاقم رسمي، وكوش وبوفيهات — نرتّبها لك كاملة بعرض سعر مكتوب وفاتورة ضريبية.'}</p>
       <ul class="pts">{(P.pts ?? ['رجال ونساء', 'طاقم سعودي للرسميات', 'حفل كامل']).map((x) => <li>{x}</li>)}</ul>
     </div>
 
@@ -105,6 +105,7 @@ const groups = [
     hero.querySelectorAll('.proof [data-count]').forEach((n) => io.observe(n));
   }
 </script>
+<script>import '../scripts/alpha-video';</script>
 
 <style>
   .lcrumbs { position: relative; z-index: 3; width: 100%; margin-bottom: 4px; }
@@ -126,9 +127,8 @@ const groups = [
   /* ── the card ── */
   .card { --bo: calc(var(--dw) * .48);                  /* how far the pot breaks out above the glass */
     position: relative; width: 100%; max-width: 440px; margin-top: var(--bo); border-radius: 220px 220px 22px 22px / 60px 60px 22px 22px;
-    display: grid; grid-template-columns: calc(var(--dw) * 1.0) 1fr; grid-template-areas: 'dal head' 'tag tag' 'lede lede' 'pts pts';
-    align-items: center; padding: 26px 12px 22px 16px; text-align: center; animation: cardIn .9s var(--ease) both; }
-  @keyframes cardIn { from { opacity: 0; transform: translateY(18px) scale(.97); } }
+    display: grid; grid-template-columns: calc(var(--dw) * .86) 1fr; grid-template-areas: 'dal head' 'tag tag' 'lede lede' 'pts pts';
+    align-items: center; padding: 26px 8px 22px 10px; text-align: center; }
   .glass { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; --rim-w: 1.5px;
     background:
       radial-gradient(140% 70% at 20% 0%, rgba(255,242,214, .1), transparent 55%),
@@ -143,15 +143,18 @@ const groups = [
   .band { position: absolute; inset: auto 14px 9px; height: 12px; opacity: .2; border-top: 1px solid rgba(220,184,106, .6);
     background: repeating-linear-gradient(45deg, #dcb86a 0 1px, transparent 1px 7px), repeating-linear-gradient(-45deg, #dcb86a 0 1px, transparent 1px 7px);
     -webkit-mask: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent); mask: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent); }
-  .card > :not(.glass):not(.pour):not(.contact) { position: relative; z-index: 2; animation: up .8s var(--ease) both; }
-  .head { animation-delay: .25s !important; } .tag { animation-delay: .35s !important; } .lede { animation-delay: .45s !important; } .pts { animation-delay: .55s !important; }
-  @keyframes up { from { opacity: 0; transform: translateY(12px); } }
+  .card > :not(.glass):not(.pour):not(.contact) { position: relative; z-index: 2; }
+  @keyframes up { from { transform: translateY(10px); } }
 
   /* dallah — physical RIGHT corner (owner, round 7); cup bottom aligned with the head row, pot above the top edge.
      The clip pours leftwards, so from the right corner the stream runs INTO the card. */
-  .pour { position: absolute; z-index: 3; right: 4px; width: var(--dw); aspect-ratio: 448 / 640; top: calc(var(--hh) + 12px - var(--dw) * 1.39); display: grid; pointer-events: none; animation: pourIn 1s var(--ease) .15s both; }
-  @keyframes pourIn { from { opacity: 0; transform: translate(8px, -14px) rotate(4deg); } }
+  .pour { position: absolute; z-index: 3; right: 4px; width: var(--dw); aspect-ratio: 448 / 640; top: calc(var(--hh) + 12px - var(--dw) * 1.39); display: grid; pointer-events: none;  }
   .pour > * { grid-area: 1 / 1; width: 100%; height: 100%; }
+  .pour .poster { background-image: url('/video/dallah-poster.webp'); background-image: image-set(url('/video/dallah-poster.avif') type('image/avif'), url('/video/dallah-poster.webp') type('image/webp')); background-size: contain; background-repeat: no-repeat; background-position: center; }
+  .pour canvas { opacity: 0; transition: opacity .6s var(--ease); }
+  .pour[data-ready='true'] canvas { opacity: 1; }
+  .pour[data-ready='true'] .poster { opacity: 0; transition: opacity .6s .1s; }
+  .pour video { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
   .contact { position: absolute; z-index: 2; right: calc(4px + var(--dw) * .58); top: calc(var(--hh) + 6px); width: calc(var(--dw) * .32); height: 9px;
     background: radial-gradient(closest-side, rgba(0,0,0,.65), transparent); filter: blur(2px); }
 
@@ -160,7 +163,7 @@ const groups = [
   .kicker { display: flex; align-items: center; gap: 8px; font-size: .62rem; letter-spacing: .3em; color: var(--rg); }
   .kicker::before, .kicker::after { content: ""; width: 22px; height: 1px; background: linear-gradient(90deg, transparent, #c9a24a); }
   .kicker::after { background: linear-gradient(90deg, #c9a24a, transparent); }
-  .head :global(.wm) { margin-top: 6px; font-size: clamp(.95rem, 4.4vw, 1.12rem); max-width: 100%; }
+  .head :global(.wm) { margin-top: 6px; font-size: clamp(1.08rem, 5.3vw, 1.32rem); max-width: 100%; }
   .en { font-size: .6rem; color: var(--rg); margin-top: 2px; letter-spacing: .34em; }
 
   .tag { grid-area: tag; margin-top: 8px; font-size: clamp(1.06rem, .9rem + 1.3vw, 1.3rem); line-height: 1.5; color: var(--rg-hi); text-shadow: 0 1px 3px rgba(0,0,0,.6); text-wrap: balance; }
@@ -209,15 +212,14 @@ const groups = [
   .proof { display: flex; align-items: center; justify-content: center; gap: 28px; text-align: center; animation: up .8s var(--ease) .8s both; }
   .proof > div { display: grid; justify-items: center; line-height: 1; }
   .proof .ar { font-family: var(--f-ar); font-size: .86rem; color: var(--rg); line-height: 1.2; }
-  .proof .num { font-family: var(--f-num); font-size: clamp(1.7rem, 1.4rem + 1.4vw, 2.2rem); line-height: 1.05; direction: ltr; letter-spacing: .02em; font-variant-numeric: lining-nums tabular-nums;
+  .proof .num { font-family: var(--f-head); font-weight: 700; font-size: clamp(1.7rem, 1.4rem + 1.4vw, 2.2rem); line-height: 1.05; direction: ltr; letter-spacing: .02em; font-variant-numeric: lining-nums tabular-nums;
     background: linear-gradient(180deg, #fff6e0 0%, #e8cd8c 45%, #b08a45 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
   .proof small, .proof > div > a { font-size: var(--fs-xs); color: var(--cream-2); margin-top: 4px; line-height: 1.4; }
   .proof > div > a { position: relative; border-bottom: 1px dashed rgba(226,194,122, .45); padding-bottom: 1px; }
   .proof > div > a::after { content: ""; position: absolute; inset: -13px -6px; }
-  .proof .num { font-weight: 400; }
   /* divider = scroll cue: a drop of light runs down the hairline and a chevron breathes under it → "there is more below" */
   .proof .cue { position: relative; align-self: stretch; width: 24px; min-height: 46px; display: block; margin: 0; padding: 0; border: 0; }
-  .cue::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 10px; width: 1px; transform: translateX(-50%); background: linear-gradient(transparent, rgba(226,194,122,.55), transparent); }
+  .cue::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 18px; width: 1px; transform: translateX(-50%); background: linear-gradient(transparent, rgba(226,194,122,.55), transparent); }
   .cue::after { content: ""; position: absolute; inset: -6px -10px; }   /* 44px hit area */
   .drop { position: absolute; left: 50%; top: 0; width: 3px; height: 12px; margin-left: -1.5px; border-radius: 3px; background: linear-gradient(transparent, #ffeac0); box-shadow: 0 0 8px 1px rgba(255,214,140, .8);
     animation: drop 2.2s cubic-bezier(.45, 0, .55, 1) 2s infinite; opacity: 0; }
@@ -256,7 +258,7 @@ const groups = [
       grid-template-columns: calc(var(--dw) * 1.15) 1fr; grid-template-areas: 'dal head' 'dal tag' 'dal lede' 'dal pts'; padding: 44px 20px 30px 34px; }
     .card { --hh: calc(var(--dw) * 1.12); }
     .head { --hh: auto; min-height: 0; }
-    .head :global(.wm) { font-size: 1.3rem; }
+    .head :global(.wm) { font-size: 1.6rem; }
     .kicker { font-size: .7rem; } .en { font-size: .68rem; }
     .tag { font-size: clamp(1.35rem, 1.8vw, 1.7rem); margin-top: 10px; }
     .lede { max-width: 46ch; margin-inline: auto; font-size: 1.02rem; }
