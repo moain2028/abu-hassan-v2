@@ -73,6 +73,16 @@ const year = new Date().getFullYear();
       </div>
     </div>
 
+    <div class="trust">
+      <span class="trust-lbl">شهادات التوثيق والاعتماد</span>
+      <div class="badges" aria-label="التسجيلات الرسمية">
+        <img src="/badges/commerce.svg" alt="وزارة التجارة" width="771" height="294" loading="lazy" decoding="async" />
+        <img src="/badges/zatca.svg" alt="هيئة الزكاة والضريبة والجمارك" width="833" height="581" loading="lazy" decoding="async" />
+        <img src="/badges/sbc.svg" alt="المركز السعودي للأعمال" width="748" height="206" loading="lazy" decoding="async" />
+      </div>
+      <p class="treg"><b>{SITE.legalName}</b><span>السجل التجاري <span dir="ltr" class="num">{SITE.cr}</span></span><span>الرقم الضريبي <span dir="ltr" class="num">{SITE.vat}</span></span></p>
+    </div>
+
     <div class="legal">
       <span>© <span class="num">{year}</span> {SITE.fullName} — {A.city}، المملكة العربية السعودية</span>
       <span class="lrow"><a href={U.privacy}>الخصوصية</a><a href={U.terms}>الشروط</a></span>
@@ -127,6 +137,14 @@ const year = new Date().getFullYear();
   .nap b { color: var(--rg-hi); font-family: var(--f-head); font-size: .95rem; font-weight: 700; }
   @media (max-width: 599px) { .fgrid > .fcol:last-child { grid-column: 1 / -1; } }
 
+  .trust { margin-top: 28px; padding: 18px 14px 16px; border-radius: 18px; text-align: center; border: 1px solid var(--line); background: radial-gradient(80% 120% at 50% 0%, rgba(226,194,122,.08), transparent 70%), rgba(12,16,24,.6); }
+  .trust-lbl { display: inline-flex; align-items: center; gap: 10px; font-size: var(--fs-xs); color: var(--rg); letter-spacing: .04em; }
+  .trust-lbl::before, .trust-lbl::after { content: "✦"; font-size: .6rem; }
+  .badges { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; max-width: 640px; margin: 12px auto 10px; }
+  .badges img { width: 100%; height: 64px; object-fit: contain; padding: 8px 10px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px rgba(201,162,74,.5), 0 8px 18px -12px #000; }
+  .treg { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 14px; font-size: var(--fs-xs); color: var(--cream-3); line-height: 1.8; }
+  .treg b { flex-basis: 100%; color: var(--rg-hi); font-family: var(--f-head); font-size: .95rem; }
+  @media (min-width: 900px) { .badges img { height: 78px; } }
   .legal { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 18px; margin-top: 26px; padding: 14px 0; border-top: 1px solid var(--line); font-size: var(--fs-xs); }
   .lrow { display: flex; gap: 16px; }
   .lrow a { display: inline-flex; align-items: center; min-height: 44px; color: var(--rg); }
