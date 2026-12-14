@@ -144,8 +144,35 @@ const whoHref = [U.hafl, U.service('taqm-rasmi'), U.service('makatib-mukhayamat'
       <span class="label">لماذا ميقاف</span>
       <h2 id="why-title">خمسة وعشرون عاماً في ضيافة المناسبات</h2>
     </div>
-    <ul class="why">{WHY.map((w, i) => <li class="rv" style={`transition-delay:${i * 60}ms`}><b>{w.t}</b><span>{w.d}</span></li>)}</ul>
-    <ol class="steps4">{STEPS.map((s) => <li class="rv"><b>{s.t}</b><span>{s.d}</span></li>)}</ol>
+    <div class="why">{WHY.map((w) => <details name="why" class="rv"><summary>{w.t}</summary><p>{w.d}</p></details>)}</div>
+  </div>
+</section>
+
+<!-- كيف نشتغل — أربع خطوات في شريط سحب -->
+<section class="sec on-ink" id="steps" aria-labelledby="steps-title">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="label">كيف نشتغل</span>
+      <h2 id="steps-title">من رسالتك إلى يوم المناسبة</h2>
+      <span class="hint">اسحب لليسار <Icon name="arrow" /></span>
+    </div>
+    <ol class="strip steps">{STEPS.map((s, i) => <li class="step"><span class="st-k">الخطوة {['الأولى', 'الثانية', 'الثالثة', 'الرابعة'][i]}</span><b>{s.t}</b><span>{s.d}</span></li>)}</ol>
+  </div>
+</section>
+
+<!-- تابعنا — نمط كيف الضيافة -->
+<section class="sec on-deep" id="follow" aria-labelledby="follow-title">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="label">تابعنا</span>
+      <h2 id="follow-title">شاهد مناسباتنا لحظة بلحظة</h2>
+      <p>صور وفيديوهات من قلب المناسبات على حساباتنا.</p>
+    </div>
+    <ul class="socrow">
+      {SITE.socials.map((s) => (
+        <li><a class={`s-${s.id}`} href={s.url} target="_blank" rel="noopener me" data-ev={`follow_${s.id}`} aria-label={`${s.name} ${s.handle}`}><span class="ic"><Icon name={s.id as 'insta'} /></span><span class="nm">{s.name}</span></a></li>
+      ))}
+    </ul>
   </div>
 </section>
 
@@ -218,9 +245,8 @@ const whoHref = [U.hafl, U.service('taqm-rasmi'), U.service('makatib-mukhayamat'
   .sc-acts :global(svg) { width: 16px; height: 16px; }
   @media (hover: hover) { .sc:hover .sc-img img { transform: scale(1.05); } }
   @media (max-width: 899px) {
-    .sgrid > .sc:last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: 46% 1fr; grid-template-rows: 1fr auto; column-gap: 12px; align-items: center; }
-    .sgrid > .sc:last-child:nth-child(odd) .sc-img { grid-row: 1 / 3; }
-    .sgrid > .sc:last-child:nth-child(odd) .sc-acts { grid-template-columns: 1fr; align-self: end; }
+    /* odd last card: same size as the others, centred (owner: uniform cards, no odd wide card) */
+    .sgrid > .sc:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 5px); }
   }
   @media (min-width: 900px) { .sgrid { grid-template-columns: repeat(var(--n, 4), minmax(0, 290px)); justify-content: center; gap: 18px; } .sc-t { font-size: 1.1rem; } }
   .occ { width: 56%; max-width: 250px; aspect-ratio: 3 / 4.2; }
@@ -246,13 +272,6 @@ const whoHref = [U.hafl, U.service('taqm-rasmi'), U.service('makatib-mukhayamat'
   .inc { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
   .inc li { display: inline-flex; align-items: center; min-height: 30px; padding: 0 10px; border-radius: 999px; font-size: var(--fs-xs); color: var(--rg-hi); background: rgba(17,32,60,.55); box-shadow: inset 0 0 0 1px rgba(201,162,74,.3); }
   .feat { position: relative; }
-  /* phones: the featured card used to fill the whole screen (owner screenshot) — shorter photo, same frame/style */
-  .grp .feat { min-height: 380px; padding-top: 78px; }
-  .grp .feat .seal { top: 18px; width: 46px; height: 46px; }
-  @media (min-width: 600px) { .grp .feat { min-height: 460px; padding-top: 100px; } }
-  .grp .feat .svc-duo { margin-top: 12px; }
-  .grp .feat .inc { display: none; }
-  @media (min-width: 900px) { .grp .feat .inc { display: flex; } .grp .feat { min-height: 560px; padding-top: 110px; } .grp .feat .seal { top: 26px; width: 54px; height: 54px; } }
   .jump-bar { margin-bottom: 14px; }
   .feat .cover { position: absolute; inset: 0; z-index: 0; border-radius: inherit; }
   .feat > :not(.fimg):not(.cover) { position: relative; z-index: 1; }
@@ -266,16 +285,30 @@ const whoHref = [U.hafl, U.service('taqm-rasmi'), U.service('makatib-mukhayamat'
   @media (min-width: 900px) { .svc-row { grid-template-columns: 1.05fr 1fr; gap: 22px; align-items: stretch; } .svc-side { align-content: space-between; } .svc { grid-template-columns: 150px 1fr; } .grp + .grp { margin-top: 44px; } .svc-grp { font-size: 1.45rem; } }
 
   /* why + steps */
-  .why { display: grid; gap: 10px; }
-  .why li { display: grid; gap: 2px; padding: 14px 16px; border-radius: 16px; border: 1px solid var(--line-2); background: linear-gradient(180deg, rgba(23,29,40,.75), rgba(13,17,24,.8)); }
-  .why b { font-family: var(--f-head); font-size: var(--fs-lg); color: var(--rg-hi); }
-  .why span { font-size: var(--fs-sm); color: var(--cream-2); line-height: 1.8; }
-  .steps4 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; counter-reset: s; }
-  .steps4 li { counter-increment: s; position: relative; padding: 14px 12px 12px; border-radius: 16px; background: linear-gradient(180deg, rgba(22,48,92,.45), rgba(15,20,29,.7)); border: 1px solid var(--line); }
-  .steps4 li::before { content: counter(s, arabic-indic); display: grid; place-items: center; width: 30px; height: 30px; margin-bottom: 6px; border-radius: 50%; font-size: .9rem; color: #0e1421; background: var(--grad-rg-v); }
-  .steps4 b { display: block; font-family: var(--f-head); font-size: 1.02rem; color: var(--rg-hi); line-height: 1.5; }
-  .steps4 span { display: block; font-size: var(--fs-xs); color: var(--cream-2); line-height: 1.7; }
-  @media (min-width: 900px) { .why { grid-template-columns: repeat(4, 1fr); gap: 14px; } .steps4 { grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 22px; } }
+  .why { display: grid; gap: 10px; max-width: 760px; margin-inline: auto; }
+  .why details { border-radius: 16px; border: 1px solid rgba(201,162,74,.3); background: linear-gradient(180deg, rgba(23,29,40,.75), rgba(13,17,24,.8)); }
+  .why summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 18px; font-family: var(--f-head); font-size: 1.08rem; color: var(--rg-hi); }
+  .why summary::-webkit-details-marker { display: none; }
+  .why summary::before { content: "✦"; font-size: .7rem; color: var(--rg); }
+  .why summary::after { content: ""; margin-inline-start: auto; width: 9px; height: 9px; border: solid var(--rg); border-width: 0 1.6px 1.6px 0; transform: rotate(45deg) translateY(-3px); transition: transform .3s var(--ease); }
+  .why details[open] summary::after { transform: rotate(-135deg); }
+  .why p { padding: 0 18px 16px 18px; padding-inline-start: 40px; font-size: var(--fs-sm); line-height: 1.9; color: var(--cream-2); }
+  .steps { counter-reset: s; }
+  .step { width: 72%; max-width: 300px; display: grid; align-content: start; gap: 6px; padding: 18px 16px; border-radius: 18px; background: linear-gradient(180deg, rgba(22,48,92,.45), rgba(15,20,29,.75)); border: 1px solid rgba(201,162,74,.3); }
+  .st-k { font-size: var(--fs-xs); color: var(--rg); }
+  .step b { font-family: var(--f-head); font-size: 1.12rem; color: var(--rg-hi); line-height: 1.5; }
+  .step span:last-child { font-size: var(--fs-sm); color: var(--cream-2); line-height: 1.8; }
+  @media (min-width: 900px) { .step { width: 280px; } }
+  .socrow { display: flex; justify-content: center; flex-wrap: wrap; gap: 18px 26px; margin-top: 6px; }
+  .socrow a { display: grid; justify-items: center; gap: 8px; font-size: var(--fs-xs); color: var(--cream-2); }
+  .socrow .ic { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; color: #fff; box-shadow: 0 8px 22px -8px rgba(0,0,0,.8); transition: transform .3s var(--ease); }
+  .socrow .ic :global(svg) { width: 26px; height: 26px; }
+  .s-insta .ic { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285aeb 90%); }
+  .s-tiktok .ic { background: linear-gradient(135deg, #111, #333); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.25), 0 8px 22px -8px #000; }
+  .s-x .ic { background: linear-gradient(135deg, #0b0b0b, #2a2a2a); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.25), 0 8px 22px -8px #000; }
+  .s-snap .ic { background: #fffc00; color: #111; box-shadow: 0 0 22px rgba(255,252,0,.35); }
+  @media (hover: hover) { .socrow a:hover .ic { transform: translateY(-4px) scale(1.04); } }
+  @media (min-width: 900px) { .socrow { gap: 44px; } .socrow .ic { width: 70px; height: 70px; } .socrow .ic :global(svg) { width: 30px; height: 30px; } }
 
   /* faq (Keif) */
   .faqs { display: grid; gap: 10px; }

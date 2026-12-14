@@ -16,7 +16,7 @@ export const PARTNERS: Partner[] = [
   { slug: 'saudi-binladin-group', name: 'مجموعة بن لادن السعودية', logo: '/partners/saudi-binladin-group.png', w: 417, h: 86, where: 'ضيافة الشركة' },
   { slug: 'saudia-hajj-umrah', name: 'السعودية للحج والعمرة', logo: '/partners/saudia-hajj-umrah.svg', w: 289, h: 346, where: 'جناح في مؤتمر ومعرض الحج' },
   { slug: 'ittihad-club', name: 'نادي الاتحاد', logo: '/partners/ittihad-club.svg', w: 258, h: 300, where: 'ضيافة كبار الشخصيات' },
-  { slug: 'king-abdullah-medical-complex', name: 'مجمع الملك عبدالله الطبي بجدة', w: 300, h: 120, where: 'درع شكر وتقدير' },
+  { slug: 'king-abdullah-medical-complex', name: 'مجمع الملك عبدالله الطبي بجدة', logo: '/partners/king-abdullah-medical-complex.png', w: 685, h: 496, where: 'درع شكر وتقدير' },
   { slug: 'jeddah-superdome', name: 'جدة سوبر دوم', logo: '/partners/jeddah-superdome.svg', w: 152, h: 48, where: 'مؤتمر ومعرض الحج' },
   { slug: 'effat-university', name: 'جامعة عفت', logo: '/partners/effat-university.svg', w: 358, h: 486, where: 'ركن تراثي وطاقم استقبال' },
   { slug: 'afia', name: 'عافية — موسوعة غينيس', logo: '/partners/afia.png', w: 416, h: 290, where: 'أطول سفرة إفطار في العالم' },

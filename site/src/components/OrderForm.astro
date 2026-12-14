@@ -5,6 +5,7 @@
 import Icon from './Icon.astro';
 import { CITIES } from '../data/cities';
 import { SERVICES } from '../data/services';
+import { NISAI } from '../data/topics';
 interface Props { id: string; ev?: string; city?: string; title?: string }
 const { id, ev = 'wa_form', city, title } = Astro.props;
 const OCCASIONS = ['زواج', 'ملكة وخطوبة', 'فعالية رسمية أو حكومية', 'مؤتمر أو معرض', 'استقبال شركة', 'عزيمة ومجلس', 'عزاء', 'تخرج', 'مناسبة أخرى'];
@@ -17,10 +18,7 @@ const OCCASIONS = ['زواج', 'ملكة وخطوبة', 'فعالية رسمية
     <label class="fld"><span>التاريخ</span><input type="date" name="date" /></label>
     <label class="fld"><span>عدد الضيوف</span><select name="guests"><option>أقل من 50</option><option>50 – 100</option><option>100 – 300</option><option>300 – 700</option><option>أكثر من 700</option></select></label>
   </div>
-  <fieldset class="seg">
-    <legend>الخدمات <small>اختر واحدة أو أكثر</small></legend>
-    {SERVICES.map((s, i) => <label><input type="checkbox" name="svc" value={s.navName} checked={i === 0} /><span>{s.navName}</span></label>)}
-  </fieldset>
+  <label class="fld full"><span>الخدمات المطلوبة</span><select name="svc" multiple data-pk="multi">{[...SERVICES.map((s) => s.navName), ...NISAI.map((t) => t.nav)].map((n, i) => <option selected={i === 0}>{n}</option>)}</select></label>
   <button class="btn btn-rg send" type="submit" data-ev={ev}><Icon name="wa" /> أرسل الطلب عبر واتساب</button>
 </form>
 
@@ -44,6 +42,7 @@ const OCCASIONS = ['زواج', 'ملكة وخطوبة', 'فعالية رسمية
     background: linear-gradient(180deg, rgba(14,29,57,.55), rgba(15,20,29,.75)); box-shadow: 0 0 24px rgba(226,194,122,.08); }
   .of-h { font-family: var(--f-head); font-size: var(--fs-h3); color: var(--rg-hi); text-align: center; }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .fld.full { grid-column: 1 / -1; }
   .fld { position: relative; min-width: 0; }
   .fld > span, .seg legend { display: block; font-size: var(--fs-sm); color: var(--rg); margin-bottom: 4px; }
   .seg legend small { font-size: .74rem; color: var(--cream-3); }

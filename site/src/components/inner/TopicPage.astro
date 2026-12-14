@@ -45,7 +45,7 @@ const facts = isOcc
       {t.lede.split('\n')[1] && <p class="blk-sub">{t.lede.split('\n')[1]}</p>}
       <ul class="incs blk-body">
         {t.includes.map((x, i) => (
-          <li class="inc-c rv" style={`transition-delay:${i * 50}ms`}><span class="inc-n latin">0{i + 1}</span><b>{x.t}</b><span>{x.d}</span></li>
+          <li class="inc-c rv" style={`transition-delay:${i * 50}ms`}><b>{x.t}</b><span>{x.d}</span></li>
         ))}
       </ul>
     </div>
@@ -100,7 +100,6 @@ const facts = isOcc
     background: var(--brush), radial-gradient(90% 80% at 100% 0%, rgba(226,194,122,.1), transparent 60%), linear-gradient(180deg, rgba(22,30,46,.85), rgba(11,15,24,.9));
     box-shadow: inset 0 1px 0 rgba(255,242,214,.1), 0 0 0 1px rgba(201,162,74,.3); }
   .inc-c::after { content: ""; position: absolute; inset: 5px; border-radius: 14px; border: 1px solid rgba(232,205,140,.14); pointer-events: none; }
-  .inc-n { font-size: .7rem; color: var(--rg); }
   .inc-c b { font-family: var(--f-head); font-size: 1.08rem; color: var(--rg-hi); line-height: 1.45; }
   .inc-c span:last-child { font-size: var(--fs-xs); line-height: 1.75; color: var(--cream-2); }
   @media (min-width: 900px) { .incs { grid-template-columns: repeat(3, 1fr); gap: 16px; } .inc-c { padding: 22px 20px; } }
