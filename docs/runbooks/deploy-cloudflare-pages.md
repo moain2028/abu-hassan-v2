@@ -65,3 +65,8 @@ Cloudflare → Workers & Pages → `migaaf` → Deployments → النشر ال�
 ## سجل
 - 2026-12-14: إنشاء توكن `migaaf-pages-deploy` (Pages: Edit، حساب ميقاف فقط)، تحديث السرّين، أول نشر تلقائي ناجح؛ migaaf.com و www يعرضان آخر نسخة.
 - رسالة `npx canceled … wrangler` في السجل **غير مؤثرة**: wrangler-action يفحص وجود wrangler ثم يثبّته بنفسه، والرفع ينجح بعدها.
+
+
+## سجل
+- 2026-12-14: إنشاء توكن `migaaf-pages-deploy` (Pages: Edit، حساب ميقاف فقط)، تحديث السرّين، أول نشر تلقائي ناجح؛ migaaf.com و www يعرضان آخر نسخة.
+- رسالة `npx canceled … wrangler` في السجل **غير مؤثرة**: wrangler-action يفحص وجود wrangler ثم يثبّته بنفسه، والرفع ينجح بعدها.
