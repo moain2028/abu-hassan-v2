@@ -16,21 +16,21 @@ const { title = 'ما الذي يصل إلى ضيوفك؟', bg = 'on-deep' } = A
     </div>
     <div class="strip" data-auto>
       {OFFERINGS.map((o) => (
-        <figure class="tile pcard">
-          <div class="pimg" data-lb="offerings" data-cap={o.t}><Image src={IMG[o.k]} alt={ALT(o.k)} widths={[220, 400, 1000]} sizes="(min-width:900px) 210px, 40vw" loading="lazy" style={`object-position:${POS(o.k)}`} /></div>
-          <figcaption class="pt">{o.t}</figcaption>
-        </figure>
+        <div class="off arch" data-lb="offerings" data-cap={o.t}>
+          <Image src={IMG[o.k]} alt={ALT(o.k)} widths={[240, 420, 1000]} sizes="(min-width:900px) 230px, 44vw" loading="lazy" style={`object-position:${POS(o.k)}`} />
+          <span class="cap"><b>{o.t}</b></span>
+        </div>
       ))}
     </div>
-    <p class="drinks">قهوة سعودية شقراء بالهيل والزعفران · شاي بالنعناع والليمون · كابتشينو وقهوة تركية · تمور محشية · شوكولاته · معمول · أكلات شعبية</p>
+    <p class="drinks">قهوة سعودية · شاي أحمر وأخضر ونعناع · كرك · كركديه · كابتشينو وقهوة تركية · عصائر طازجة · سحلب · تمور ومعمول · شوكولاته · أكلات شعبية</p>
     <div class="sec-foot rv"><a class="btn btn-glass" href={U.offerings}>كل التقديمات</a></div>
   </div>
 </section>
 <style>
-  .tile { width: 40%; max-width: 200px; }
-  .tile .pimg { aspect-ratio: 1; }
-  .tile .pt { font-size: .9rem; padding-bottom: 10px; }
-  @media (min-width: 900px) { .tile { width: 210px; } }
+  /* round 4 (owner voice): same arch card as «اختر زي طاقمك» — no square tiles, no coffee/tea cards */
+  .off { width: 44%; max-width: 220px; aspect-ratio: 3 / 4.4; }
+  .off .cap b { font-size: .95rem; }
+  @media (min-width: 900px) { .off { width: 230px; } }
   .sec-foot.two { flex-wrap: wrap; gap: 10px; } .sec-foot.two .btn { min-width: 0; flex: 1 1 150px; max-width: 260px; }
   .drinks { text-align: center; font-size: var(--fs-xs); color: var(--cream-2); margin-top: 8px; line-height: 2; }
 </style>

@@ -3,20 +3,15 @@
 // one/two-line note · actions side by side: «اطلب» (WhatsApp prefilled with the item) + «التفاصيل» (its service page).
 // `c` may hold several categories separated by «|»; `first` marks the taste shown on the first visit («الكل»).
 import { Image } from 'astro:assets';
-import Icon from '../Icon.astro';
-import { waLink } from '../../lib/site';
-import { waMsg } from '../../lib/routes';
 interface Props { img: ImageMetadata; alt: string; name: string; desc?: string; c: string; first?: boolean; lb: string; topic?: string; pos?: string; href?: string; hrefT?: string }
-const { img, alt, name, desc, c, first, lb, topic, pos, href, hrefT = 'التفاصيل' } = Astro.props;
+// round 4 (owner voice): no button pairs on cards — the photo opens whole, the title/line opens the page
+const { img, alt, name, desc, c, first, lb, pos, href, hrefT = 'التفاصيل' } = Astro.props;
 ---
 <article class="tile pcard" data-c={c} data-first={first ? '' : undefined}>
   <div class="pimg" data-lb={lb} data-cap={name} data-sub={desc}>
     <Image src={img} alt={alt} widths={[240, 420, 720]} sizes="(min-width:900px) 280px, 46vw" loading="lazy" style={pos ? `object-position:${pos}` : undefined} />
   </div>
-  <h3 class="pt">{name}</h3>
+  <h3 class="pt">{href ? <a href={href}>{name}</a> : name}</h3>
   {desc && <p class="ps">{desc}</p>}
-  <div class:list={['t-acts', { one: !href }]}>
-    <a class="t-ask" href={waLink(waMsg(topic ?? name))} target="_blank" rel="noopener" data-ev="wa_item"><Icon name="wa" class="w-4 h-4" /> اطلب</a>
-    {href && <a class="t-go" href={href}>{hrefT}</a>}
-  </div>
+  {href && <a class="t-more" href={href} aria-hidden="true" tabindex="-1">{hrefT} ‹</a>}
 </article>

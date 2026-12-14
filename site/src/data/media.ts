@@ -8,8 +8,13 @@ export type AnyPhoto = Omit<Photo, 'cat'> & { cat: PhotoCat; flags?: readonly st
 export const PHOTOS = { ...P1, ...PHOTOS_V2 } as Record<keyof typeof P1 | keyof typeof PHOTOS_V2, AnyPhoto>;
 /** صورة توضيحية مولّدة (لا يوجد حالياً — قرار المالك: صور الموقع كلها من أرشيفه). */
 export const isAi = (k: string) => !!(PHOTOS as Record<string, AnyPhoto>)[k]?.flags?.includes('ai');
+/** round 4 (owner + Gemini audit): never DISPLAY phone-bar screenshots, overlays/watermarks, old-logo shots, copies,
+ *  rotated/blurred frames, stock or AI-suspect images. Files stay in the repo; they just never render. */
+const HIDE_FLAGS = ['phone_bars', 'text_overlay', 'watermark', 'old_logo', 'competitor_frame', 'duplicate', 'ai_suspect', 'stock', 'blur'];
+const HIDE_KEYS = ['w29ac06']; // photo of a screen = same team as t166 (owner: «مكرر»)
+export const isHidden = (k: string) => HIDE_KEYS.includes(k) || !!(PHOTOS as Record<string, AnyPhoto>)[k]?.flags?.some((f) => HIDE_FLAGS.includes(f));
 export type PhotoKey = keyof typeof PHOTOS;
 /** صور الأعمال (بدون التوثيق وكبار الشخصيات — لهما أقسامهما). */
-export const isWork = (k: string) => !isAi(k) && !['tawthiq', 'vip'].includes((PHOTOS as Record<string, AnyPhoto>)[k]?.cat);
+export const isWork = (k: string) => !isAi(k) && !isHidden(k) && !['tawthiq', 'vip'].includes((PHOTOS as Record<string, AnyPhoto>)[k]?.cat);
 export const photosByCat = (c: PhotoCat): PhotoKey[] =>
-  (Object.keys(PHOTOS) as PhotoKey[]).filter((k) => PHOTOS[k].cat === c).sort((a, b) => PHOTOS[b].score - PHOTOS[a].score);
+  (Object.keys(PHOTOS) as PhotoKey[]).filter((k) => PHOTOS[k].cat === c && !isHidden(k)).sort((a, b) => PHOTOS[b].score - PHOTOS[a].score);

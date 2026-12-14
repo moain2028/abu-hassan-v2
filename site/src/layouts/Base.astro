@@ -61,7 +61,7 @@ const ld = {
       knowsLanguage: ['ar'],
       sameAs: SITE.socials.map((s) => s.url),
     },
-    { '@type': 'WebSite', '@id': `${SITE.url}/#site`, url: SITE.url, name: SITE.fullName, alternateName: [SITE.name, SITE.sub, SITE.nameEn], inLanguage: 'ar-SA', publisher: { '@id': `${SITE.url}/#business` } },
+    { '@type': 'WebSite', '@id': `${SITE.url}/#site`, url: SITE.url, name: SITE.name, alternateName: [SITE.fullName, SITE.sub, SITE.nameEn], inLanguage: 'ar-SA', publisher: { '@id': `${SITE.url}/#business` } },
     primaryImage,
     { '@type': 'WebPage', '@id': `${canonical}#webpage`, url: canonical, name: title, description: desc, inLanguage: 'ar-SA',
       isPartOf: { '@id': `${SITE.url}/#site` }, about: { '@id': `${SITE.url}/#business` }, primaryImageOfPage: { '@id': `${canonical}#primaryimage` }, thumbnailUrl: ogImage },

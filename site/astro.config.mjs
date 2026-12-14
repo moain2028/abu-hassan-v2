@@ -7,7 +7,7 @@ import { SITE_URL } from './site.config.mjs';
 export default defineConfig({
   site: SITE_URL,
   trailingSlash: 'ignore',
-  build: { inlineStylesheets: 'always', format: 'directory' },
+  build: { inlineStylesheets: 'auto', format: 'directory' },
   compressHTML: true,
   // draft service×city pages (noindex) stay out of the sitemap until approved — keep in sync with CITY_SERVICES.draft
   integrations: [sitemap({ filter: (u) => !/\/(links|404)\/?$/.test(u) && !/\/cities\/makkah\/qahwajiyat\/?$/.test(u) })],

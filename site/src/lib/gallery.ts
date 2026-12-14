@@ -1,6 +1,6 @@
 // مجموعات الصور المشتركة بين وحدات الأقسام (الرئيسية + الصفحات الداخلية) وصفحة أعمالنا.
 // كلها صور العميل الحقيقية من data/photos.ts — لا صور مولّدة ولا صور منافسين.
-import { PHOTOS, isWork, type PhotoCat, type PhotoKey } from '../data/media';
+import { PHOTOS, isWork, isHidden, type PhotoCat, type PhotoKey } from '../data/media';
 import { UNIFORMS as U_DATA, AUDIENCES } from '../data/home';
 import { SERVICES } from '../data/services';
 import { CITIES } from '../data/cities';
@@ -16,7 +16,8 @@ export type Shot = { k: PhotoKey; img: ImageMetadata; cat: Cat; b: string; s: st
 
 const shot = (k: PhotoKey): Shot => {
   const p = PHOTOS[k];
-  return { k, img: p.src, cat: p.cat, b: p.title, s: p.place ?? p.alt.split('،')[0].slice(0, 70), pos: p.focal, orient: p.orient };
+  // round 4: whole first clause of the alt (never cut mid-word); the card clamps it visually to two lines
+  return { k, img: p.src, cat: p.cat, b: p.title, s: p.place ?? p.alt.split('،')[0], pos: p.focal, orient: p.orient };
 };
 
 /** كل صور الأعمال مرتبة بالأولوية: الأفخم والأنظف أولاً (قرار المالك 2026-12-14 — لا استبعاد، الأضعف في الآخر). */
@@ -50,17 +51,19 @@ export const byCats = (cats: Cat[], n = 8, skip: string[] = []) => FREE().filter
 export const UNIFORMS = U_DATA.map((u) => ({ img: PHOTOS[u.image as PhotoKey].src, b: u.name, s: u.note, pos: PHOTOS[u.image as PhotoKey].focal }));
 
 /** ما يصل إلى الضيوف: تقديمات حقيقية من أعمالنا. */
+// round 4: real photos only (no AI-suspect/stock) — each picture shows exactly what its line says
 export const OFFERINGS: { k: PhotoKey; t: string }[] = [
   { k: 'wa3d4b0', t: 'القهوة السعودية من الدلة' },
+  { k: 'w60d63a', t: 'ستاند التمور والمكسرات' },
   { k: 'wee7fad', t: 'الشاي الأحمر وشاي الزنجبيل' },
   { k: 'wd785c0', t: 'الكركديه الترحيبي' },
-  { k: 'w494b02', t: 'القهوة التركية' },
-  { k: 'w5cc023', t: 'الكابتشينو' },
+  { k: 'w0f8545', t: 'العصائر بالورد' },
   { k: 'w89009f', t: 'تمور ومعمول للضيافة' },
   { k: 'wcb2e88', t: 'شوكولاته مغلفة' },
-  { k: 'wb2432a', t: 'خبز البر والسمن والعسل' },
+  { k: 't111', t: 'الكابتشينو' },
+  { k: 't054', t: 'الحنيني والعصيدة' },
 ].filter((o) => o.k in PHOTOS) as { k: PhotoKey; t: string }[];
 
 /** قسم «توثيق وإنجازات» و«مع ضيوفنا» — بالأولوية. */
-export const PROOF: Shot[] = (Object.keys(PHOTOS) as PhotoKey[]).filter((k) => PHOTOS[k].cat === 'tawthiq').sort((a, b) => PHOTOS[b].score - PHOTOS[a].score).map(shot);
-export const VIP: Shot[] = (Object.keys(PHOTOS) as PhotoKey[]).filter((k) => PHOTOS[k].cat === 'vip').sort((a, b) => PHOTOS[b].score - PHOTOS[a].score).map(shot);
+export const PROOF: Shot[] = (Object.keys(PHOTOS) as PhotoKey[]).filter((k) => PHOTOS[k].cat === 'tawthiq' && !isHidden(k)).sort((a, b) => PHOTOS[b].score - PHOTOS[a].score).map(shot);
+export const VIP: Shot[] = (Object.keys(PHOTOS) as PhotoKey[]).filter((k) => PHOTOS[k].cat === 'vip' && !isHidden(k)).sort((a, b) => PHOTOS[b].score - PHOTOS[a].score).map(shot);
