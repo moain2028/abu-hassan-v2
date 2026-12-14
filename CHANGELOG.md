@@ -1,5 +1,10 @@
 # Changelog
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
+## 2026-12-14 — البريد الرسمي + توثيق النشر
+- **info@migaaf.com:** Cloudflare Email Routing يحوّل إلى migaafevent@gmail.com؛ SPF يشمل Gmail؛ DMARC `p=none`. — `docs/runbooks/email-info-migaaf.md`.
+- **النشر:** `docs/runbooks/deploy-cloudflare-pages.md` أعيدت كتابته لـ migaaf.com (المشروع، الأسرار، الصلاحيات، التحقق، المشاكل المعروفة).
+- **قرارات المالك للمرحلة 3:** `docs/client/feedback/round-3-notes.md`. تقارير Gemini 02/03/04 محفوظة في `docs/research/gemini-2026-12-14/`.
+
 ## 2026-12-14 — مشروع Cloudflare جديد `migaaf` (مثل طيف)
 - الموقع صار في مشروع Pages باسم `migaaf` مربوط مباشرة بـ `migaaf.com` و`www.migaaf.com` (كان `abu-hassan-v2`).
 - `deploy-pages.yml` ينشر إلى `migaaf` عند كل push على `main`؛ صندوق المطوّر صار `incoming.migaaf.pages.dev`.

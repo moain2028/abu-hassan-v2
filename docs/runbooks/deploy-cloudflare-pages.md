@@ -1,29 +1,62 @@
-# Runbook: النشر على Cloudflare Pages
-**متى:** الإطلاق الأول (M6) ثم كل دمج إلى main · **المدة المتوقعة:** 20 دقيقة أول مرة، 2 دقيقة بعدها · **الصلاحيات:** حساب Cloudflare (المالك) + وصول GitHub للمستودع
-> **NOT TESTED**: لم يُنشأ حساب/مشروع Cloudflare بعد (STATUS). الخطوات مبنية على وثائق Cloudflare Pages وإعدادات هذا المستودع.
-## الخطوات — الطريقة A: ربط GitHub (موصى بها)
-1. Cloudflare ← Workers & Pages ← Create ← Pages ← Connect to Git ← `moain2028/abu-hassan`.
-2. الإعدادات:
-   - Production branch: `main`
-   - Framework preset: Astro (أو None)
-   - Build command: `npm run build`
-   - Build output directory: `site/dist`
-   - Root directory: `/` (الجذر — npm workspaces)
-   - متغير بيئة: `NODE_VERSION=24` (أو يكفي `.node-version` في الجذر)
-3. Save and Deploy ← رابط `*.pages.dev`. افحصه (القسم أدناه).
-4. الدومين: Custom domains ← `keifshuyukh.com` و`www.keifshuyukh.com` (بعد حجزه عبر Cloudflare Registrar باسم العميل). ثم قاعدة 301 من www إلى الجذر (Bulk Redirects أو `_redirects`).
-5. `keifalshuyukh.com` (إن حُجز): Redirect Rule 301 إلى `https://keifshuyukh.com/$1`.
-## الطريقة B: من الطرفية (wrangler)
-```sh
-npm test
-npx wrangler pages deploy site/dist --project-name keifshuyukh --branch main
+# Runbook: النشر على Cloudflare Pages — migaaf.com
+**آخر تحديث:** 2026-12-14 · **الحالة:** الموقع حي على https://migaaf.com · ⚠ النشر التلقائي ينتظر صلاحية (انظر «المشاكل المعروفة»)
+
+## الصورة الكاملة
 ```
-يتطلب `CLOUDFLARE_API_TOKEN` و`CLOUDFLARE_ACCOUNT_ID` في متغيرات البيئة — لا تكتبهما في المستودع.
-## بعد الإطلاق
-- Google Search Console: أضف النطاق، أرسل `https://keifshuyukh.com/sitemap-index.xml`.
-- Google Business Profile باسم «كيف الشيوخ للضيافة والمناسبات» برقم 0555449674 (NAP مطابق حرفياً لـ site.ts).
+git push → main (GitHub moain2028/abu-hassan-v2)
+   └─ .github/workflows/deploy-pages.yml
+        ├─ pnpm --dir site install --frozen-lockfile
+        ├─ pnpm --dir site build          (astro build + sitemap-images + IPTC/XMP)
+        └─ wrangler pages deploy site/dist --project-name=migaaf --branch=main
+                └─ Cloudflare Pages «migaaf» ─→ migaaf.com · www.migaaf.com
+```
+- **مشروع Cloudflare Pages:** `migaaf` (فرع الإنتاج `main`) — نفس طريقة طيف (`tayfaldiafa`): ملفات ثابتة + `_headers`، بلا Worker.
+- **الدومين:** `migaaf.com` (اشتُري من Cloudflare Registrar 2026-12-14) + `www.migaaf.com` — سجلا CNAME (Proxied) إلى `migaaf.pages.dev`.
+- **رابط الموقع في الكود:** `site/site.config.mjs` فقط (`SITE_URL`) — يقرأ منه astro.config وsite.ts وسكربتات ما بعد البناء وrobots/llms.
+- **إعدادات الدومين (Cloudflare → SSL/TLS):** Full (strict) · Always Use HTTPS · Min TLS 1.2 · Automatic HTTPS Rewrites · HSTS من `_headers`.
+- **`*.pages.dev`:** عليها `X-Robots-Tag: noindex` من `_headers` حتى لا تنافس الدومين الرسمي في جوجل.
+- **صندوق المطوّر:** `incoming.migaaf.pages.dev` (فرع معاينة) — `docs/runbooks/developer-inbox.md`.
+- **المشروع القديم `abu-hassan-v2`:** فُصل عنه الدومين؛ يُحذف بعد نجاح أول نشر تلقائي إلى `migaaf`.
+
+## أسرار GitHub (Settings → Secrets → Actions)
+| الاسم | القيمة | ملاحظة |
+|---|---|---|
+| `CLOUDFLARE_API_TOKEN` | توكن Cloudflare (حُدِّث 2026-12-14) | يجب أن يحمل **Account → Cloudflare Pages: Edit** |
+| `CLOUDFLARE_ACCOUNT_ID` | معرّف الحساب | — |
+> لا تُكتب أي قيمة توكن في المستودع أو المحادثة. التدوير: Cloudflare → My Profile → API Tokens → Roll، ثم تحديث السر في GitHub.
+
+## صلاحيات توكن Cloudflare المطلوبة (أقل صلاحيات تكفي)
+| النطاق | الصلاحية | لماذا |
+|---|---|---|
+| Account | **Cloudflare Pages: Edit** | النشر (المفقودة حالياً) |
+| Account | Account Settings: Read | wrangler whoami |
+| Zone migaaf.com | Zone: Read · DNS: Edit · Zone Settings: Edit · SSL and Certificates: Edit · Cache Purge | الدومين وHTTPS |
+| Account / Zone | Email Routing Addresses: Edit · Email Routing Rules: Edit | بريد info@ (انظر `email-info-migaaf.md`) |
+
+## النشر اليدوي (طوارئ فقط — يُمسح مع أول نشر تلقائي)
+```sh
+cd site && npm run build
+CLOUDFLARE_API_TOKEN=… CLOUDFLARE_ACCOUNT_ID=… npx wrangler pages deploy dist --project-name migaaf --branch main
+```
+
 ## التحقق من النجاح
-- `curl -sI https://keifshuyukh.com | grep -iE 'HTTP/|x-content-type|referrer'` ← 200 والرؤوس من `site/public/_headers`.
-- واتساب والاتصال يعملان من جوال حقيقي؛ Lighthouse على الرابط المنشور (runbooks/lighthouse.md).
+```sh
+curl -sI https://migaaf.com/ | grep -iE 'HTTP/|strict-transport|x-robots'   # 200، HSTS، بلا noindex
+curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' http://migaaf.com/  # 301 → https
+curl -s https://migaaf.com/robots.txt | tail -2                              # sitemaps على migaaf.com
+curl -sI https://migaaf.pages.dev/ | grep -i x-robots                       # noindex
+```
+Actions: https://github.com/moain2028/abu-hassan-v2/actions/workflows/deploy-pages.yml
+
+## المشاكل المعروفة
+| التاريخ | المشكلة | الحل |
+|---|---|---|
+| 2026-12-14 | آخر نشر تلقائي فشل `Authentication error [10000]` على `/pages/projects/migaaf` | التوكن المحفوظ لا يحمل **Cloudflare Pages: Edit** — يضيفها المالك في نفس التوكن (القيمة لا تتغير) ثم يُعاد تشغيل الـ workflow |
+| 2026-12-14 | GitHub يرفض تعديل `.github/workflows/*` بتوكن التطبيق الافتراضي | يُستخدم توكن شخصي بنطاق `workflow` (مرة واحدة) أو يعدّل المالك الملف من الواجهة |
+
+## بعد الإطلاق
+- Google Search Console: نطاق `migaaf.com` ← إرسال `https://migaaf.com/sitemap-index.xml` ← طلب فهرسة `/` أولاً (اسم الموقع العربي — التقرير 03 §2).
+- Google Business Profile: الاسم القانوني النظيف، نطاق الخدمة داخل منطقة مكة فقط (التقرير 03 §1 بند 1–2)، الرقم 0555449674.
+
 ## التراجع (Rollback)
-- Pages ← Deployments ← اختر النشر السابق ← Rollback to this deployment (فوري).
+Cloudflare → Workers & Pages → `migaaf` → Deployments → النشر السابق → Rollback (فوري).
