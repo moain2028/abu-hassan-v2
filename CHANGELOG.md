@@ -1,5 +1,14 @@
 # Changelog
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
+## 2026-12-14 — نشر تلقائي + صندوق المطوّر
+### أُضيف
+- `.github/workflows/deploy-pages.yml`: بناء `site/` ونشر `site/dist` إلى Cloudflare Pages `abu-hassan-v2` (`--branch=main`) عند push على `main` ويدوياً وعبر `workflow_call`.
+- `.github/workflows/sync-developer-patch.yml`: كل 5 دقائق يجلب `https://incoming.abu-hassan-v2.pages.dev/latest.patch` ← بصمة SHA-256 (trailer `Inbox-Patch-SHA256`) لمنع التكرار ← فحص أمان (يرفض تعديل `.github/workflows/` والأسرار وIBAN والرقم الثاني للعميل) ← `git am --3way` ← `pnpm --dir site check` ← `pnpm --dir site build` ← push إلى `main` ثم استدعاء النشر. أي فشل يفتح Issue ولا يلمس `main`.
+- `docs/runbooks/developer-inbox.md` وقسم النشر في `AGENTS.md`.
+### أُصلح
+- `astro check` كان يتعطل لأن TypeScript 7 لا يوفّر الواجهة البرمجية المطلوبة: `typescript` صار `^6.0.3` (devDependency) في `package.json` و`pnpm-lock.yaml` و`package-lock.json`.
+- خطأ النوع الوحيد: `disableremoteplayback` صار `disableRemotePlayback` في `Hero.astro`. النتيجة `astro check`: 0 أخطاء، 0 تحذيرات.
+
 ## 2026-12-14 — هيكلية وسيو من طيف الضيافة (بدون تغيير التصميم)
 ### أُزيل
 - قسم «باقات جاهزة — تعدّل فيها ما تريد» من الرئيسية وصفحات المدن وصفحة حفل كامل (بطلب المالك)، مع كل الروابط والنصوص التي تشير للباقات. صفحة «حفل كامل» باقية بخطواتها وإضافاتها.
