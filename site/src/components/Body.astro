@@ -20,6 +20,7 @@ import { CITIES } from '../data/cities';
 import { GROUPS } from '../data/nav';
 import { HOME_FAQS, WHY, STEPS, AUDIENCES } from '../data/home';
 import { MIX } from '../lib/gallery';
+import { NISAI, OCCASIONS } from '../data/topics';
 import type { ImgKey } from '../lib/images';
 import type { Shot } from '../lib/gallery';
 
@@ -59,60 +60,75 @@ const whoHref = [U.hafl, U.service('taqm-rasmi'), U.service('makatib-mukhayamat'
   </div>
 </section>
 
-<!-- الخدمات التسع — كاملة هنا: صورة + وصف + ما تشمله + واتساب باسم الخدمة -->
+<!-- أعمالنا — صور حقيقية من مناسباتنا -->
+<Works shots={shots ?? MIX(12)} title={worksTitle} />
+
+<slot name="partners" />
+
+<!-- الخدمات — شبكة مختصرة بطريقة كيف/طيف: صورة · اسم · «اطلب | التفاصيل» + «كل الخدمات» (الصفحة الكاملة في /services/) -->
 <section class="sec on-ink" id="services" aria-labelledby="svc-title">
   <div class="wrap">
     <div class="sec-head rv">
       <span class="label">خدماتنا</span>
       <h2 id="svc-title">{servicesTitle}</h2>
-      <p>تسع خدمات تختار منها ما يناسبك — «اطلب» يفتح واتساب برسالة جاهزة باسم الخدمة، و«التفاصيل» تأخذك لصفحتها.</p>
     </div>
-    <div class="stick jump-bar"><nav class="chips" aria-label="مجموعات الخدمات">
-      {groups.map((g) => <a href={`#g-${g.id}`}>{g.t}<span dir="ltr">{g.items.length}</span></a>)}
-    </nav></div>
-    {groups.map((g) => { const [first, ...rest] = g.items; return (
+    {groups.map((g) => (
       <div class="grp" id={`g-${g.id}`}>
         <h3 class="svc-grp"><span>{g.t}</span><small>{g.s}</small></h3>
-        <div class="svc-row">
-          <article class="feat rv" id={`svc-${first.slug}`}>
-            <figure class="fimg"><Image src={IMG[first.image as ImgKey]} alt={ALT(first.image)} widths={[420, 640, 900, 1200]} sizes="(min-width:900px) 520px, 92vw" loading="lazy" style={`object-position:${POS(first.image)}`} /></figure>
-            <span class="seal" aria-hidden="true">{first.no}</span>
-            <span class="kick">{g.t}</span>
-            <h4 class="ft">{first.name}</h4>
-            <p>{first.short}</p>
-            <ul class="inc">{first.includes.slice(0, 3).map((x) => <li>{x.title}</li>)}</ul>
-            <a class="cover" href={svcHref(first.slug)} aria-label={`تفاصيل ${first.name}`}></a>
-            <div class="duo svc-duo">
-              <a class="btn btn-rg btn-sm" href={waLink(waMsg(topic ?? first.name, cityName))} target="_blank" rel="noopener" data-ev={`wa_svc_${first.slug}`}><Icon name="wa" /> اطلب</a>
-              <a class="btn btn-glass btn-sm" href={svcHref(first.slug)}>التفاصيل<span class="sr-only"> عن {first.name}</span></a>
-            </div>
-          </article>
-          <div class="svc-side">
-            {rest.map((s, i) => (
-              <article class="svc rv" style={`transition-delay:${(i + 1) * 80}ms`} id={`svc-${s.slug}`}>
-                <a href={svcHref(s.slug)} class="arch svc-img" tabindex="-1" aria-hidden="true"><Image src={IMG[s.image as ImgKey]} alt="" widths={[240, 400, 600]} sizes="(min-width:900px) 200px, 34vw" loading="lazy" style={`object-position:${POS(s.image)}`} /></a>
-                <div class="svc-body">
-                  <span class="no latin">{s.no}</span>
-                  <h4 class="pt"><a href={svcHref(s.slug)}>{s.name}</a></h4>
-                  <p class="ps">{s.short}</p>
-                  <div class="duo svc-duo">
-                    <a class="btn btn-rg btn-sm" href={waLink(waMsg(topic ?? s.name, cityName))} target="_blank" rel="noopener" data-ev={`wa_svc_${s.slug}`}><Icon name="wa" /> اطلب</a>
-                    <a class="btn btn-glass btn-sm" href={svcHref(s.slug)}>التفاصيل<span class="sr-only"> عن {s.name}</span></a>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
+        <div class="sgrid" style={`--n:${g.items.length}`}>
+          {g.items.map((s, i) => (
+            <article class="sc rv" style={`transition-delay:${i * 60}ms`} id={`svc-${s.slug}`}>
+              <a href={svcHref(s.slug)} class="sc-img" aria-label={`تفاصيل ${s.name}`}><Image src={IMG[s.image as ImgKey]} alt={ALT(s.image)} widths={[240, 420, 640]} sizes="(min-width:900px) 300px, 46vw" loading="lazy" style={`object-position:${POS(s.image)}`} /></a>
+              <h4 class="sc-t"><a href={svcHref(s.slug)}>{s.navName}</a></h4>
+              <div class="sc-acts">
+                <a href={waLink(waMsg(topic ?? s.name, cityName))} target="_blank" rel="noopener" data-ev={`wa_svc_${s.slug}`}><Icon name="wa" /> اطلب</a>
+                <a href={svcHref(s.slug)}>التفاصيل<span class="sr-only"> عن {s.name}</span></a>
+              </div>
+            </article>
+          ))}
         </div>
       </div>
-    ); })}
+    ))}
+    <div class="grp" id="g-nisai">
+      <h3 class="svc-grp"><span>الخدمات النسائية</span><small>خصوصية وإشراف نسائي</small></h3>
+      <div class="sgrid" style={`--n:${NISAI.length}`}>
+        {NISAI.map((t, i) => (
+          <article class="sc rv" style={`transition-delay:${i * 60}ms`}>
+            <a href={U.topic(t.slug, t.group)} class="sc-img" aria-label={`تفاصيل ${t.nav}`}><Image src={IMG[t.image as ImgKey]} alt={ALT(t.image)} widths={[240, 420, 640]} sizes="(min-width:900px) 300px, 46vw" loading="lazy" style={`object-position:${POS(t.image)}`} /></a>
+            <h4 class="sc-t"><a href={U.topic(t.slug, t.group)}>{t.nav}</a></h4>
+            <div class="sc-acts">
+              <a href={waLink(waMsg(t.wa, cityName))} target="_blank" rel="noopener" data-ev={`wa_svc_${t.slug}`}><Icon name="wa" /> اطلب</a>
+              <a href={U.topic(t.slug, t.group)}>التفاصيل<span class="sr-only"> عن {t.nav}</span></a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+    <div class="sec-foot rv"><a class="btn btn-glass" href={U.services}>كل الخدمات وتفاصيلها</a></div>
   </div>
 </section>
 
-<!-- أعمالنا — صور حقيقية من مناسباتنا -->
-<Works shots={shots ?? MIX(12)} title={worksTitle} />
+<!-- المناسبات — لكل مناسبة ترتيبها (طيف) -->
+<section class="sec on-deep" id="occasions" aria-labelledby="occ-title">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="label">المناسبات</span>
+      <h2 id="occ-title">لكل مناسبة ترتيبها</h2>
+      <span class="hint">اسحب لليسار <Icon name="arrow" /></span>
+    </div>
+    <div class="strip" data-auto>
+      {OCCASIONS.map((t) => (
+        <a href={U.topic(t.slug, t.group)} class="occ arch">
+          <Image src={IMG[t.image as ImgKey]} alt={ALT(t.image)} widths={[280, 480, 800]} sizes="(min-width:900px) 240px, 56vw" loading="lazy" style={`object-position:${POS(t.image)}`} />
+          <span class="cap"><b>{t.nav}</b>{t.h1.split(' — ')[1]}</span>
+        </a>
+      ))}
+    </div>
+    <div class="sec-foot rv"><a class="btn btn-glass" href={U.occasions}>كل المناسبات · {OCCASIONS.length}</a></div>
+  </div>
+</section>
 
-<slot name="partners" />
+
 
 <!-- أزياء الطاقم -->
 <Uniforms />
@@ -186,6 +202,29 @@ const whoHref = [U.hafl, U.service('taqm-rasmi'), U.service('makatib-mukhayamat'
   .jump a span { font-family: var(--f-num); font-size: .8rem; display: grid; place-items: center; min-width: 22px; height: 22px; border-radius: 50%; color: #0e1421; background: var(--grad-rg-v); }
   .jump a:hover { color: #0e1421; background: var(--brush), var(--metal-btn); }
 
+  /* compact services grid (Keif/Tayf): 2 per row on phones, 4 on desktop */
+  .sgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .sc { display: flex; flex-direction: column; min-width: 0; padding: 6px 6px 8px; border-radius: 18px;
+    background: linear-gradient(180deg, rgba(20,27,42,.85), rgba(11,15,25,.9)); box-shadow: inset 0 1px 0 rgba(255,242,214,.07), 0 0 0 1px rgba(201,162,74,.28); }
+  .sc-img { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 13px; }
+  .sc-img::after { content: ""; position: absolute; inset: 5px; border-radius: 9px; border: 1px solid rgba(232,205,140,.5); pointer-events: none; }
+  .sc-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+  .sc-t { padding: 9px 4px 6px; text-align: center; font-family: var(--f-head); font-size: 1rem; line-height: 1.4; color: var(--rg-hi); min-height: 2.8em; display: grid; place-items: center; }
+  .sc-t a { display: block; padding: 8px 2px; }
+  .sc-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: auto; }
+  .sc-acts a { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 44px; border-radius: 999px; font-size: .86rem; }
+  .sc-acts a:first-child { color: #0e1421; background: var(--brush), var(--metal-btn); }
+  .sc-acts a:last-child { color: var(--rg-hi); box-shadow: inset 0 0 0 1px rgba(201,162,74,.5); }
+  .sc-acts :global(svg) { width: 16px; height: 16px; }
+  @media (hover: hover) { .sc:hover .sc-img img { transform: scale(1.05); } }
+  @media (max-width: 899px) {
+    .sgrid > .sc:last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: 46% 1fr; grid-template-rows: 1fr auto; column-gap: 12px; align-items: center; }
+    .sgrid > .sc:last-child:nth-child(odd) .sc-img { grid-row: 1 / 3; }
+    .sgrid > .sc:last-child:nth-child(odd) .sc-acts { grid-template-columns: 1fr; align-self: end; }
+  }
+  @media (min-width: 900px) { .sgrid { grid-template-columns: repeat(var(--n, 4), minmax(0, 290px)); justify-content: center; gap: 18px; } .sc-t { font-size: 1.1rem; } }
+  .occ { width: 56%; max-width: 250px; aspect-ratio: 3 / 4.2; }
+  @media (min-width: 900px) { .occ { width: 240px; } }
   .grp { scroll-margin-top: 120px; }
   .grp + .grp { margin-top: 30px; }
   .svc-grp { display: flex; align-items: baseline; gap: 12px; margin-bottom: 12px; font-size: 1.25rem; color: var(--rg); }

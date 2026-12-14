@@ -4,6 +4,7 @@ import { PHOTOS, isWork, type PhotoCat, type PhotoKey } from '../data/media';
 import { UNIFORMS as U_DATA, AUDIENCES } from '../data/home';
 import { SERVICES } from '../data/services';
 import { CITIES } from '../data/cities';
+import { TOPICS } from '../data/topics';
 
 export const CATS: Record<PhotoCat, string> = {
   qahwajiin: 'قهوجيين', qahwajiyat: 'ضيافة نسائية', rasmi: 'رسمي وشركات', taqm: 'الطاقم', kosha: 'كوش وقاعات',
@@ -29,7 +30,7 @@ const OFFER_KEYS = () => OFFERINGS.map((o) => o.k as string);
 let _res: Set<string> | null = null;
 export const RESERVED = () => (_res ??= new Set<string>([
   ...SERVICES.map((s) => s.image), ...CITIES.map((c) => (c as { image?: string }).image ?? ''),
-  ...AUDIENCES.map((a) => a.image), ...U_DATA.map((u) => u.image), ...OFFER_KEYS(),
+  ...AUDIENCES.map((a) => a.image), ...U_DATA.map((u) => u.image), ...OFFER_KEYS(), ...TOPICS.map((t) => t.image),
 ]));
 const FREE = () => ALL_SHOTS.filter((s) => !RESERVED().has(s.k));
 
@@ -55,7 +56,7 @@ export const OFFERINGS: { k: PhotoKey; t: string }[] = [
   { k: 'wd785c0', t: 'الكركديه الترحيبي' },
   { k: 'w494b02', t: 'القهوة التركية' },
   { k: 'w5cc023', t: 'الكابتشينو' },
-  { k: 'w99dfa5', t: 'تمور محشوة فاخرة' },
+  { k: 'w89009f', t: 'تمور ومعمول للضيافة' },
   { k: 'wcb2e88', t: 'شوكولاته مغلفة' },
   { k: 'wb2432a', t: 'خبز البر والسمن والعسل' },
 ].filter((o) => o.k in PHOTOS) as { k: PhotoKey; t: string }[];
