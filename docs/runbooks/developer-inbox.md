@@ -4,7 +4,7 @@
 
 ## المسار
 ```
-المطوّر ──(wrangler --branch=incoming)──> https://incoming.abu-hassan-v2.pages.dev/latest.patch
+المطوّر ──(wrangler --branch=incoming)──> https://incoming.migaaf.pages.dev/latest.patch
                                               │  كل 5 دقائق (أو فوراً بزر Run workflow)
                                               ▼
    .github/workflows/sync-developer-patch.yml
@@ -13,7 +13,7 @@
      3) فحص الأمان: يرفض أي تعديل على .github/workflows/ وأي توكن/سر/IBAN/الرقم الثاني للعميل
      4) git am --3way على نسخة نظيفة من main
      5) pnpm --dir site check  ثم  pnpm --dir site build
-     6) نجاح كامل → push إلى main + استدعاء deploy-pages.yml → https://abu-hassan-v2.pages.dev
+     6) نجاح كامل → push إلى main + استدعاء deploy-pages.yml → https://migaaf.com
         أي فشل   → main والموقع لا يُلمسان + Issue بعنوان «[inbox] فشل تطبيق باتش <بصمة>» فيه السبب والسجل
 ```
 - `deploy-pages.yml` يعمل أيضاً عند أي push عادي على `main` ويدوياً، ويبني `site/` وينشر `site/dist` إلى مشروع Cloudflare Pages `abu-hassan-v2` على `--branch=main`.
@@ -29,7 +29,7 @@ pnpm --dir site check && pnpm --dir site build      # لازم ينجحان مح
 git add <الملفات> && git commit -m "وصف واضح"
 mkdir -p /tmp/inbox && git format-patch origin/main --stdout > /tmp/inbox/latest.patch
 CLOUDFLARE_API_TOKEN=<توكنك> CLOUDFLARE_ACCOUNT_ID=b410d19ebfba6e1b7b556d6ea2e1b23e \
-  npx wrangler pages deploy /tmp/inbox --project-name=abu-hassan-v2 --branch=incoming
+  npx wrangler pages deploy /tmp/inbox --project-name=migaaf --branch=incoming
 ```
 **ممنوع:** `--branch=main` · تعديل ملفات `.github/workflows/` عبر الصندوق (يُرفض) · كتابة أي توكن أو الرقم الثاني للعميل.
 

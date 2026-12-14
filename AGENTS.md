@@ -19,9 +19,9 @@
 - قرار ← docs/adr/ · مشكلة > 30 دقيقة أو تصحيح من المالك ← LESSONS.md · تغيير ظاهر ← CHANGELOG.md + STATUS.md.
 
 ## النشر وصندوق المطوّر (Developer Inbox)
-- **الموقع الحي `abu-hassan-v2.pages.dev` يُنشر من GitHub فقط** عبر `.github/workflows/deploy-pages.yml` (عند push على `main`).
-- **لا تنشر أبداً بـ `--branch=main`** على مشروع Cloudflare `abu-hassan-v2`. أي نشر يدوي يُمسح مع أول نشر من المستودع.
+- **الموقع الحي `https://migaaf.com` (مشروع Cloudflare Pages `migaaf`) يُنشر من GitHub فقط** عبر `.github/workflows/deploy-pages.yml` (عند push على `main`).
+- **لا تنشر أبداً بـ `--branch=main`** على مشروع Cloudflare `migaaf`. أي نشر يدوي يُمسح مع أول نشر من المستودع.
 - إذا ما تقدر ترفع على GitHub: جهّز باتش (`git format-patch origin/main --stdout > /tmp/inbox/latest.patch`) وارفعه **فقط** إلى `--branch=incoming`:
-  `npx wrangler pages deploy /tmp/inbox --project-name=abu-hassan-v2 --branch=incoming`
+  `npx wrangler pages deploy /tmp/inbox --project-name=migaaf --branch=incoming`
 - `sync-developer-patch.yml` يلتقطه كل 5 دقائق: فحص أمان (لا تعديل على `.github/workflows/`، لا أسرار) ← `git am --3way` ← `pnpm --dir site check` ← `pnpm --dir site build` ← push إلى `main` + نشر. أي فشل = Issue و`main` لا يُلمس.
 - ابدأ دائماً من آخر `main` حتى لا يحصل تعارض. التفاصيل: `docs/runbooks/developer-inbox.md`.

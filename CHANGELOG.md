@@ -1,5 +1,10 @@
 # Changelog
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
+## 2026-12-14 — مشروع Cloudflare جديد `migaaf` (مثل طيف)
+- الموقع صار في مشروع Pages باسم `migaaf` مربوط مباشرة بـ `migaaf.com` و`www.migaaf.com` (كان `abu-hassan-v2`).
+- `deploy-pages.yml` ينشر إلى `migaaf` عند كل push على `main`؛ صندوق المطوّر صار `incoming.migaaf.pages.dev`.
+- حُذف تحويل الـ Worker التجريبي — نفس طريقة طيف: ملفات ثابتة + `_headers` فقط.
+
 ## 2026-12-14 — الدومين الرسمي migaaf.com
 - `site/site.config.mjs`: `SITE_URL = https://migaaf.com` — canonical وخرائط الموقع وrobots وllms وSchema وحقوق الصور كلها على الدومين الجديد.
 - `_headers`: نسخة `*.pages.dev` ونسخ المعاينة `X-Robots-Tag: noindex` حتى لا تنافس الدومين الرسمي في جوجل.
