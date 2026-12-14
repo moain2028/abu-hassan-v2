@@ -1,4 +1,6 @@
 ---
+// Footer — round 3 (2026-12-14): full Migaaf seal + name + gold «ضيافة الشيوخ»; each account shows its own handle;
+//   company block = legal entity + address + CR/VAT + company phone as TEXT only (ADR-0016: never a button).
 // Footer — round 1 (super.moain 14437606 #19, ADR-0015): clear, ordered, luxurious.
 //   1) crest band: emblem + name + one line + WhatsApp|call side by side + official accounts (same handle everywhere)
 //   2) four columns: الخدمات · استكشف · المدن والمناطق (secondary/indexing pages live here) · تواصل والعنوان الرسمي
@@ -24,8 +26,8 @@ const year = new Date().getFullYear();
   <div class="crest">
     <div class="wrap crest-in">
       <a href="/" class="bf">
-        <picture><source srcset="/brand/emblem-192.avif" type="image/avif" /><img src="/brand/emblem-192.webp" width="76" height="76" alt="" loading="lazy" /></picture>
-        <span><b>كيف الشيوخ</b><small>للضيافة والمناسبات · منذ <span class="num">{SITE.since}</span></small></span>
+        <picture><source srcset="/brand/seal-192.avif 1x, /brand/seal-320.avif 2x" type="image/avif" /><img src="/brand/seal-192.webp" srcset="/brand/seal-192.webp 1x, /brand/seal-320.webp 2x" width="120" height="120" alt="ختم شركة ميقاف للمناسبات" loading="lazy" /></picture>
+        <span><b>{SITE.name}</b><strong class="sub">{SITE.sub}</strong><small class="latin">{SITE.nameEn} · Since <span class="num">{SITE.since}</span></small></span>
       </a>
       <p class="fdesc">ضيافة المناسبات كاملة من جهة واحدة — في جدة ومكة والرياض والطائف والمنطقة الشرقية.</p>
       <div class="duo fit fcta">
@@ -33,10 +35,9 @@ const year = new Date().getFullYear();
         <a href={telLink} class="btn btn-wine" data-ev="call_footer"><Icon name="phone" /> <span dir="ltr">{SITE.phone}</span></a>
       </div>
       <ul class="soc" aria-label="حساباتنا">
-        {SITE.socials.map((s) => <li><a href={s.url} target="_blank" rel="noopener me" aria-label={`${s.name} @keifshuyukh`}><Icon name={s.id as 'insta'} /></a></li>)}
+        {SITE.socials.map((s) => <li><a href={s.url} target="_blank" rel="noopener me" aria-label={`${s.name} ${s.handle}`}><Icon name={s.id as 'insta'} /></a></li>)}
         <li><a href={U.links} aria-label="كل روابطنا"><Icon name="plus" /></a></li>
       </ul>
-      <p class="handle latin">@keifshuyukh</p>
     </div>
   </div>
 
@@ -64,10 +65,10 @@ const year = new Date().getFullYear();
           <li><a href={U.links}>كل روابطنا</a></li>
         </ul>
         <address class="nap">
-          <b>{SITE.fullName}</b>
-          <span>إحدى علامات {SITE.parent}</span>
+          <b>{SITE.legalName}</b>
           <span>{A.street}، {A.district}، {A.city} {A.postal}</span>
           <span>س.ت <span dir="ltr">{SITE.cr}</span> · الرقم الضريبي <span dir="ltr">{SITE.vat}</span></span>
+          <span>هاتف الشركة <span dir="ltr" class="num">{SITE.companyPhone}</span></span>
         </address>
       </div>
     </div>
@@ -98,10 +99,11 @@ const year = new Date().getFullYear();
   .crest::before { content: ""; position: absolute; top: -1px; inset-inline: 0; margin-inline: auto; width: min(420px, 70%); height: 1.5px; background: var(--grad-rule); box-shadow: 0 0 18px rgba(226,194,122,.4); }
   .crest-in { display: grid; justify-items: center; gap: 14px; }
   .bf { display: inline-flex; flex-direction: column; align-items: center; gap: 8px; }
-  .bf img { width: 76px; height: 76px; filter: drop-shadow(0 6px 16px rgba(0,0,0,.6)) drop-shadow(0 0 14px rgba(226,194,122,.2)); }
+  .bf img { width: 120px; height: 120px; filter: drop-shadow(0 6px 16px rgba(0,0,0,.6)) drop-shadow(0 0 14px rgba(226,194,122,.2)); }
   .bf > span { display: grid; gap: 2px; line-height: 1.3; }
   .bf b { font-family: var(--f-head); font-size: 1.7rem; background: var(--grad-rg-v); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-  .bf small { font-size: .82rem; color: var(--cream-3); }
+  .bf .sub { font-family: var(--f-head); font-size: 1.25rem; font-weight: 700; color: var(--rg-hi); letter-spacing: .02em; }
+  .bf small { font-size: .7rem; letter-spacing: .2em; color: var(--rg-lo); margin-top: 2px; }
   .fdesc { max-width: 44ch; color: var(--cream-2); line-height: 1.9; }
   .fcta { max-width: 420px; }
   .fcta .btn { height: 48px; }

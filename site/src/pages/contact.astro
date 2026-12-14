@@ -8,7 +8,7 @@ import { CONTACT } from '../data/home';
 import { U, HOME_CRUMB, crumbsLd, waMsg } from '../lib/routes';
 import { SITE, waLink, telLink } from '../lib/site';
 const crumbs = [HOME_CRUMB, { name: 'تواصل', href: U.contact }];
-const ld = [crumbsLd(crumbs), { '@type': 'ContactPage', name: 'تواصل مع كيف الشيوخ', mainEntity: { '@id': `${SITE.url}/#business` } }];
+const ld = [crumbsLd(crumbs), { '@type': 'ContactPage', name: 'تواصل مع شركة ميقاف للمناسبات', mainEntity: { '@id': `${SITE.url}/#business` } }];
 const A = SITE.address;
 const map = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${A.street} ${A.district} ${A.city}`)}`;
 ---
@@ -20,7 +20,7 @@ const map = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponen
         <a class="ch rv" href={waLink()} target="_blank" rel="noopener" data-ev="wa_contact"><span class="ic wa"><Icon name="wa" class="w-7 h-7" /></span><b>واتساب</b><small dir="ltr">{SITE.phone}</small></a>
         <a class="ch rv" href={telLink} data-ev="call_contact"><span class="ic"><Icon name="phone" class="w-7 h-7" /></span><b>اتصال مباشر</b><small dir="ltr">{SITE.phone}</small></a>
       </div>
-      <h2 class="soc-h">حساباتنا — باسم واحد <span class="latin">@keifshuyukh</span></h2>
+      <h2 class="soc-h">حساباتنا الرسمية</h2>
       <ul class="socs">
         {SITE.socials.map((x) => <li><a href={x.url} target="_blank" rel="noopener me" data-ev={`social_${x.id}`}><span class="si"><Icon name={x.id as 'insta'} /></span><b>{x.name}</b></a></li>)}
         <li><a href="/"><span class="si"><Icon name="pin" /></span><b>الموقع</b></a></li>
@@ -28,7 +28,7 @@ const map = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponen
       <a class="addr rv" href={map} target="_blank" rel="noopener"><span class="ic"><Icon name="pin" class="w-6 h-6" /></span><span><b>المقر الرئيسي — جدة</b><small>{A.street}، {A.district}، {A.city} {A.postal}</small></span></a>
       <p class="note-s" style="margin:-8px 0 20px">{CONTACT.hoursNote}</p>
       <OrderForm id="order" ev="wa_form" title="احجز طلبك في 15 ثانية" />
-      <p class="note-s">{SITE.fullName} — إحدى علامات {SITE.parent} · س.ت <span dir="ltr">{SITE.cr}</span> · <a href={U.cities} class="rg-text">المدن التي نخدمها</a></p>
+      <p class="note-s">{SITE.legalName} · س.ت <span dir="ltr">{SITE.cr}</span> · <a href={U.cities} class="rg-text">المدن التي نخدمها</a></p>
     </div>
   </section>
 </Inner>

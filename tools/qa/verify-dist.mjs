@@ -5,11 +5,12 @@ import { join, relative } from 'node:path';
 import { createHash } from 'node:crypto';
 
 const DIST = new URL('../../site/dist/', import.meta.url).pathname;
-const PHONE = '966555449674';                 // رقم الحجز المعتمد (ADR-0008)
-// الرقم الثاني للعميل لا يُكتب في المستودع؛ نقارن بصمته (sha256 لآخر 9 أرقام بلا 0/966).
-const FORBIDDEN_SHA = 'caa7e3b9c5fdabdf7dd05de7ea8d414b1d590f5e2b1d4f6fa6f84a6ad6a4f993';
-const hasForbidden = (text) => [...text.matchAll(/(?:\+?966|0)?\s?(5\d{8})/g)]
-  .some((m) => createHash('sha256').update(m[1]).digest('hex') === FORBIDDEN_SHA);
+const PHONE = '966555449674';                 // رقم الحجز المعتمد — كل الأزرار (ADR-0016)
+// رقم الشركة (ميقاف): مسموح نصاً في كتلة بيانات الشركة وعقدة Organization فقط (ADR-0016، يلغي جزئياً ADR-0008).
+// ممنوع في أي زر/رابط اتصال أو واتساب — نقارن بصمته (sha256 لآخر 9 أرقام) داخل روابط tel: و wa.me فقط.
+const COMPANY_SHA = 'caa7e3b9c5fdabdf7dd05de7ea8d414b1d590f5e2b1d4f6fa6f84a6ad6a4f993';
+const hasForbidden = (text) => [...text.matchAll(/(?:tel:|wa\.me\/|api\.whatsapp\.com\/send\?phone=)\+?(?:966|0)?(5\d{8})/g)]
+  .some((m) => createHash('sha256').update(m[1]).digest('hex') === COMPANY_SHA);
 // روابط مخطط لها في docs/requirements/04-plan-sitemap-ux.md §3 ولم تُبنَ بعد (تحذير لا خطأ).
 // احذف المسار من هنا عند بناء صفحته.
 const PLANNED = []; // كل صفحات الخريطة مبنية (2026-12-03)
@@ -43,7 +44,7 @@ for (const file of pages) {
   if (!rel.startsWith('404') && !/<link rel="canonical"/.test(html)) errors.push(`${rel}: canonical مفقود`);
   const h1 = (html.match(/<h1[\s>]/g) || []).length;
   if (h1 !== 1) errors.push(`${rel}: عدد H1 = ${h1} (المطلوب 1)`);
-  if (hasForbidden(html)) errors.push(`${rel}: يحتوي الرقم الثاني الممنوع نشره`);
+  if (hasForbidden(html)) errors.push(`${rel}: رقم الشركة مستخدم في زر اتصال/واتساب (ADR-0016: الأزرار لرقم الحجز فقط)`);
   const t = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || '';
   const d = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '';
   if (t.length > 65) errors.push(`${rel}: العنوان أطول من 65 حرفاً (${t.length})`);
@@ -72,7 +73,7 @@ for (const file of pages) {
 const home = readFileSync(join(DIST, 'index.html'), 'utf8');
 if (!home.includes(`wa.me/${PHONE}`)) errors.push('index.html: رابط واتساب على رقم الحجز مفقود');
 if (!home.includes(`tel:+${PHONE}`)) errors.push('index.html: رابط الاتصال على رقم الحجز مفقود');
-for (const f of ['robots.txt', 'sitemap-index.xml', 'favicon.svg']) {
+for (const f of ['robots.txt', 'llms.txt', 'sitemap-index.xml', 'favicon.ico']) {
   if (!existsSync(join(DIST, f))) errors.push(`${f} مفقود`);
 }
 for (const [arr, name] of [[titles, 'العنوان'], [descs, 'الوصف']]) {

@@ -7,7 +7,8 @@
 //  • the old floating chip is gone — cities now roll inside a realistic wine-velvet pill with a brushed rose-gold rim
 //    and an embedded «احجز طلبك» button (14469534: opens the order popup in place; was «تواصل مباشر»), placed under the card;
 //  • sizes derive from both width and height (svh) so short phones compress instead of overflowing.
-// Video frame 448×640 (padded): cup centre x≈.234, cup bottom y≈.973; pot right edge x≈.962.
+// Round 3 (2026-12-14): the pouring video is removed (no new .mp4 — owner rule); the dallah stays as a still poster.
+// Poster frame 448×640 (padded): cup centre x≈.234, cup bottom y≈.973; pot right edge x≈.962.
 import { Picture } from 'astro:assets';
 import Icon from './Icon.astro';
 import Wordmark from './Wordmark.astro';
@@ -40,19 +41,17 @@ const groups = [
     <div class="card">
       <div class="glass rim" aria-hidden="true"><span class="spec"></span><span class="sweep"></span><span class="band"></span></div>
       <span class="contact" aria-hidden="true"></span>
-      <div class="pour" data-alpha-video>
+      <div class="pour">
         <picture>
           <source srcset="/video/dallah-poster.avif" type="image/avif" />
           <img class="poster" src="/video/dallah-poster.webp" width="448" height="640" alt="دلة ذهبية تصب القهوة السعودية الشقراء في فنجال" fetchpriority="high" />
         </picture>
-        <canvas width="448" height="640" aria-hidden="true"></canvas>
-        <video data-src="/video/dallah-pour.mp4" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" disableremoteplayback></video>
       </div>
 
       <div class="head">
         <p class="kicker latin">Since {SITE.since}</p>
         <Wordmark class="wm" id="wm-hero" />
-        <p class="latin en">Keif Alshuyukh</p>
+        <p class="latin en">{SITE.nameEn}</p>
       </div>
       {local
         ? <h1 id="hero-title" class="tag">{P.h1}</h1>
@@ -91,7 +90,6 @@ const groups = [
 </section>
 
 <script>
-  import '../scripts/alpha-video';
   const hero = document.querySelector<HTMLElement>('[data-hero]')!;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // pause decorative motion when the hero is off-screen (battery, smooth scrolling)
@@ -154,10 +152,6 @@ const groups = [
   .pour { position: absolute; z-index: 3; right: 4px; width: var(--dw); aspect-ratio: 448 / 640; top: calc(var(--hh) + 12px - var(--dw) * 1.39); display: grid; pointer-events: none; animation: pourIn 1s var(--ease) .15s both; }
   @keyframes pourIn { from { opacity: 0; transform: translate(8px, -14px) rotate(4deg); } }
   .pour > * { grid-area: 1 / 1; width: 100%; height: 100%; }
-  .pour canvas { opacity: 0; transition: opacity .6s var(--ease); }
-  .pour[data-ready='true'] canvas { opacity: 1; }
-  .pour[data-ready='true'] .poster { opacity: 0; transition: opacity .6s .1s; }
-  .pour video { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
   .contact { position: absolute; z-index: 2; right: calc(4px + var(--dw) * .58); top: calc(var(--hh) + 6px); width: calc(var(--dw) * .32); height: 9px;
     background: radial-gradient(closest-side, rgba(0,0,0,.65), transparent); filter: blur(2px); }
 
@@ -166,7 +160,7 @@ const groups = [
   .kicker { display: flex; align-items: center; gap: 8px; font-size: .62rem; letter-spacing: .3em; color: var(--rg); }
   .kicker::before, .kicker::after { content: ""; width: 22px; height: 1px; background: linear-gradient(90deg, transparent, #c9a24a); }
   .kicker::after { background: linear-gradient(90deg, #c9a24a, transparent); }
-  .head :global(.wm) { width: min(100%, 210px); height: auto; margin-top: 4px; filter: drop-shadow(0 1px 0 rgba(0,0,0,.55)) drop-shadow(0 0 14px rgba(226,194,122,.2)); }
+  .head :global(.wm) { margin-top: 6px; font-size: clamp(.95rem, 4.4vw, 1.12rem); max-width: 100%; }
   .en { font-size: .6rem; color: var(--rg); margin-top: 2px; letter-spacing: .34em; }
 
   .tag { grid-area: tag; margin-top: 8px; font-size: clamp(1.06rem, .9rem + 1.3vw, 1.3rem); line-height: 1.5; color: var(--rg-hi); text-shadow: 0 1px 3px rgba(0,0,0,.6); text-wrap: balance; }
@@ -262,7 +256,7 @@ const groups = [
       grid-template-columns: calc(var(--dw) * 1.15) 1fr; grid-template-areas: 'dal head' 'dal tag' 'dal lede' 'dal pts'; padding: 44px 20px 30px 34px; }
     .card { --hh: calc(var(--dw) * 1.12); }
     .head { --hh: auto; min-height: 0; }
-    .head :global(.wm) { width: 250px; }
+    .head :global(.wm) { font-size: 1.3rem; }
     .kicker { font-size: .7rem; } .en { font-size: .68rem; }
     .tag { font-size: clamp(1.35rem, 1.8vw, 1.7rem); margin-top: 10px; }
     .lede { max-width: 46ch; margin-inline: auto; font-size: 1.02rem; }

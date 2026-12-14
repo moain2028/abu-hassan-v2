@@ -65,14 +65,6 @@ PHOTOS = [
          focal=(0.5, 0.55)),
 
     # ── rasmi: جهات وشركات ومعارض ──
-    dict(key='t136', name='qahwajiin-paisley-zaboon-savola-office-reception-jeddah', cat='rasmi',
-         title='ضيافة في مقر صافولا',
-         alt='قهوجيان بزبون بني منقوش وشماغ أحمر يحملان دلة وصينية تمر في استقبال صافولا للأغذية',
-         focal=(0.5, 0.42), place='مقر صافولا للأغذية'),
-    dict(key='t162', name='qahwaji-red-zaboon-serving-coffee-casablanca-reception-jeddah', cat='rasmi',
-         title='ضيافة في الدار البيضاء',
-         alt='قهوجي بزبون أحمر منقوش يقدم فنجال قهوة لموظف في استقبال شركة الدار البيضاء',
-         focal=(0.5, 0.45), place='شركة الدار البيضاء للخدمات الفندقية'),
     dict(key='t173', name='qahwajiin-black-daglah-effat-university-jeddah', cat='rasmi',
          title='طاقمنا في جامعة عفت',
          alt='قهوجيان بدقلة سوداء مطرزة يحملان صينية تمر ودلة ذهبية أمام خلفية جامعة عفت',
@@ -80,10 +72,6 @@ PHOTOS = [
     dict(key='t179', name='qahwaji-red-zaboon-dallah-hajj-expo-innovation-hall-jeddah', cat='rasmi',
          title='في مؤتمر ومعرض الحج',
          alt='قهوجي بزبون أحمر منقوش يحمل دلة فضية في قاعة المشاريع والمبادرات المبتكرة بجانب روبوت',
-         focal=(0.5, 0.42), place='مؤتمر ومعرض الحج'),
-    dict(key='t180', name='qahwaji-red-zaboon-rehlat-wa-manafe-booth-hajj-expo-jeddah', cat='rasmi',
-         title='جناح رحلات ومنافع',
-         alt='قهوجي بزبون أحمر منقوش يحمل ترمس قهوة ذهبي أمام جناح شركة رحلات ومنافع للسياحة',
          focal=(0.5, 0.42), place='مؤتمر ومعرض الحج'),
     dict(key='t181', name='qahwaji-red-zaboon-saudia-hajj-umrah-booth-jeddah', cat='rasmi',
          title='جناح السعودية للحج والعمرة',
@@ -311,7 +299,7 @@ PHOTOS = [
 
     # ── taqm: صور الطاقم الجماعية ──
     dict(key='t166', name='hospitality-team-red-zaboon-group-photo-hotel-hall-jeddah', cat='taqm',
-         title='فريق كيف الشيوخ',
+         title='فريق شركة ميقاف',
          alt='صورة جماعية لستة قهوجيين بزبون أحمر منقوش وحمالات سوداء مع رجل بثوب أبيض في قاعة ثريات',
          focal=(0.5, 0.45), hero=True),
     dict(key='t169', name='team-selfie-black-vest-red-shemagh-jeddah', cat='taqm',

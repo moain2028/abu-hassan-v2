@@ -28,8 +28,14 @@ const ld = {
     {
       '@type': 'Organization',
       '@id': `${SITE.url}/#miqaf`,
-      name: SITE.parent,
-      alternateName: 'Miqaf',
+      name: SITE.legalName,
+      legalName: SITE.legalName,
+      alternateName: [SITE.name, 'Migaaf'],
+      url: SITE.url,
+      logo: logoUrl,
+      telephone: `+${SITE.companyPhoneIntl}`,
+      foundingDate: String(SITE.since),
+      sameAs: SITE.socials.map((s) => s.url),
       taxID: SITE.vat,
       identifier: { '@type': 'PropertyValue', propertyID: 'CR', value: SITE.cr },
       address: { '@type': 'PostalAddress', streetAddress: A.street, addressLocality: A.city, addressRegion: A.region, postalCode: A.postal, addressCountry: A.country },
@@ -39,7 +45,7 @@ const ld = {
       '@type': ['LocalBusiness', 'EventPlanner'],
       '@id': `${SITE.url}/#business`,
       name: SITE.fullName,
-      alternateName: [SITE.name, SITE.nameEn],
+      alternateName: [SITE.name, SITE.sub, SITE.nameEn],
       url: SITE.url,
       telephone: `+${SITE.phoneIntl}`,
       image: Array.from(new Set([ogImage, `${SITE.url}/og/og-default.jpg`, logoUrl])),
@@ -55,7 +61,7 @@ const ld = {
       knowsLanguage: ['ar'],
       sameAs: SITE.socials.map((s) => s.url),
     },
-    { '@type': 'WebSite', '@id': `${SITE.url}/#site`, url: SITE.url, name: SITE.fullName, alternateName: [SITE.name, SITE.nameEn], inLanguage: 'ar-SA', publisher: { '@id': `${SITE.url}/#business` } },
+    { '@type': 'WebSite', '@id': `${SITE.url}/#site`, url: SITE.url, name: SITE.fullName, alternateName: [SITE.name, SITE.sub, SITE.nameEn], inLanguage: 'ar-SA', publisher: { '@id': `${SITE.url}/#business` } },
     primaryImage,
     { '@type': 'WebPage', '@id': `${canonical}#webpage`, url: canonical, name: title, description: desc, inLanguage: 'ar-SA',
       isPartOf: { '@id': `${SITE.url}/#site` }, about: { '@id': `${SITE.url}/#business` }, primaryImageOfPage: { '@id': `${canonical}#primaryimage` }, thumbnailUrl: ogImage },
@@ -83,7 +89,8 @@ const ld = {
   <meta name="color-scheme" content="dark" />
   <meta name="format-detection" content="telephone=no" />
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="icon" href="/favicon-16.png" type="image/png" sizes="16x16" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/fonts/naskh.woff2" as="font" type="font/woff2" crossorigin />
@@ -100,6 +107,7 @@ const ld = {
   <meta property="og:image:height" content={String(imageHeight)} />
   <meta property="og:image:alt" content={caption} />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content={SITE.xHandle} />
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={desc} />
   <meta name="twitter:image" content={ogImage} />

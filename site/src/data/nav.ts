@@ -18,14 +18,14 @@ export const SERVICE_GROUPS = GROUPS.map((g) => ({
 
 /** الشريط العلوي = كل الصفحات الأساسية (ملاحظة super.moain 14437606 #16): على الكمبيوتر صف أفقي كامل، وعلى الجوال
  *  نفس الترتيب في درج 50%. المدن وخدمة×مدينة صفحات فهرسة ثانوية: الفوتر + روابط سياقية فقط. (ADR-0015) */
+// round 3 (2026-12-14, Tayf structure): six core pages, visible as a pill on EVERY screen (phone included).
+// «حفل كامل» lives in the home page + footer; «من نحن» lives in the side sheet + footer.
 export const TOP_NAV = [
   { href: U.home, label: 'الرئيسية' },
-  { href: U.services, label: 'خدماتنا' },
+  { href: U.services, label: 'الخدمات' },
   { href: U.uniforms, label: 'الأزياء' },
   { href: U.offerings, label: 'التقديمات' },
-  { href: U.hafl, label: 'حفل كامل' },
   { href: U.works, label: 'أعمالنا' },
-  { href: U.about, label: 'من نحن' },
   { href: U.contact, label: 'تواصل' },
 ];
 

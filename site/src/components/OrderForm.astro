@@ -32,7 +32,7 @@ const OCCASIONS = ['زواج', 'ملكة وخطوبة', 'فعالية رسمية
     f.addEventListener('submit', (e) => {
       e.preventDefault();
       const d = new FormData(f);
-      const msg = `السلام عليكم، أبي أحجز ضيافة من كيف الشيوخ:\n• المناسبة: ${d.get('occasion')}\n• المدينة: ${d.get('city')}\n• التاريخ: ${d.get('date') || 'لم يحدد بعد'}\n• عدد الضيوف: ${d.get('guests')}\n• الخدمات: ${d.getAll('svc').join('، ') || 'حسب اقتراحكم'}`;
+      const msg = `السلام عليكم، أبي أحجز ضيافة من شركة ميقاف للمناسبات:\n• المناسبة: ${d.get('occasion')}\n• المدينة: ${d.get('city')}\n• التاريخ: ${d.get('date') || 'لم يحدد بعد'}\n• عدد الضيوف: ${d.get('guests')}\n• الخدمات: ${d.getAll('svc').join('، ') || 'حسب اقتراحكم'}`;
       (window as unknown as { dataLayer?: unknown[] }).dataLayer?.push({ event: 'whatsapp_click', cta_place: f.querySelector<HTMLElement>('[data-ev]')?.dataset.ev || 'form', page_path: location.pathname });
       window.open(waLink(msg), '_blank', 'noopener');
     });

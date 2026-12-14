@@ -13,7 +13,7 @@ const ld = [crumbsLd(crumbs), { '@type': 'AboutPage', name: ABOUT.seo.h1, about:
 const A = SITE.address;
 ---
 <Inner title={ABOUT.seo.title} desc={ABOUT.seo.desc} ld={ld} og={IMG.t166}>
-  <PageHero crumbs={crumbs} kicker={`منذ ${SITE.since}`} h1={ABOUT.seo.h1} lede={ABOUT.lede} img={IMG.t166} pos="50% 40%" facts={[{ pre: 'منذ ', b: String(SITE.since) }, { t: 'رجال ونساء' }, { t: 'إحدى علامات ميقاف' }]} wa={waMsg('استفسار عن كيف الشيوخ')} />
+  <PageHero crumbs={crumbs} kicker={`منذ ${SITE.since}`} h1={ABOUT.seo.h1} lede={ABOUT.lede} img={IMG.t166} pos="50% 40%" facts={[{ pre: 'منذ ', b: String(SITE.since) }, { t: 'رجال ونساء' }, { t: 'إحدى علامات ميقاف' }]} wa={waMsg('استفسار عن شركة ميقاف للمناسبات')} />
 
   <section class="blk on-ink" aria-labelledby="story-h">
     <div class="wrap">
@@ -30,7 +30,7 @@ const A = SITE.address;
     <div class="wrap">
       <h2 class="blk-h" id="vals-h">ما نلتزم به في كل مناسبة</h2>
       <ol class="steps cols blk-body">{ABOUT.values.map((v) => <li class="rv"><b>{v.t}</b><p>{v.d}</p></li>)}</ol>
-      <details class="readmore blk-body"><summary>قصة كيف الشيوخ كاملة</summary><div class="prose">{ABOUT.body.map((p) => <p>{p}</p>)}</div></details>
+      <details class="readmore blk-body"><summary>قصتنا كاملة</summary><div class="prose">{ABOUT.body.map((p) => <p>{p}</p>)}</div></details>
     </div>
   </section>
 
@@ -39,7 +39,7 @@ const A = SITE.address;
       <h2 class="blk-h" id="legal-h">جهة رسمية تصدر لك فاتورة ضريبية</h2>
       <dl class="legal blk-body rv">
         <div><dt>الاسم التجاري</dt><dd>{SITE.fullName}</dd></div>
-        <div><dt>الشركة الأم</dt><dd>{SITE.parent}</dd></div>
+        <div><dt>الكيان القانوني</dt><dd>{SITE.legalName}</dd></div>
         <div><dt>السجل التجاري</dt><dd dir="ltr">{SITE.cr}</dd></div>
         <div><dt>الرقم الضريبي</dt><dd dir="ltr">{SITE.vat}</dd></div>
         <div><dt>العنوان</dt><dd>{A.street}، {A.district}، {A.city} {A.postal}</dd></div>
@@ -50,7 +50,7 @@ const A = SITE.address;
 
   <Uniforms bg="on-deep" />
   <Works />
-  <CtaBand title="حيّاك.. والباقي علينا" wa={waMsg('استفسار عن كيف الشيوخ')} />
+  <CtaBand title="حيّاك.. والباقي علينا" wa={waMsg('استفسار عن شركة ميقاف للمناسبات')} />
 </Inner>
 <style>
   .tl { position: relative; display: grid; gap: 14px; max-width: 760px; margin-inline: auto; padding-inline-start: 26px; }

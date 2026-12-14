@@ -11,7 +11,7 @@ import { IMG, ALT, POS, type ImgKey } from '../../lib/images';
 import { U, HOME_CRUMB, crumbsLd, km, waMsg, abs } from '../../lib/routes';
 import { SITE, waLink } from '../../lib/site';
 const crumbs = [HOME_CRUMB, { name: 'المدن', href: U.cities }];
-const ld = [crumbsLd(crumbs), { '@type': 'ItemList', name: 'المدن التي يخدمها كيف الشيوخ', itemListElement: CITIES.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, ...(hasPage(c.slug) ? { url: abs(U.cityPage(c.slug)) } : {}) })) }];
+const ld = [crumbsLd(crumbs), { '@type': 'ItemList', name: 'المدن التي يخدمها شركة ميقاف للمناسبات', itemListElement: CITIES.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, ...(hasPage(c.slug) ? { url: abs(U.cityPage(c.slug)) } : {}) })) }];
 ---
 <Inner title={CITIES_INDEX.seo.title} desc={CITIES_INDEX.seo.desc} ld={ld}>
   <HubHero crumbs={crumbs} kicker="نطاق الخدمة" h1={CITIES_INDEX.seo.h1} lede={CITIES_INDEX.lede} wa={waMsg('ضيافة خارج جدة')} />

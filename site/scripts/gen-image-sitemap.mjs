@@ -2,9 +2,10 @@
 // Ported from tayfaldiafa-v3 (round 12). Skips noindex pages, decorative images (aria-hidden / empty alt).
 import fs from 'node:fs';
 import path from 'node:path';
+import { SITE_URL } from '../site.config.mjs';
 
 const DIST = path.resolve('dist');
-const ORIGIN = 'https://keifshuyukh.com';
+const ORIGIN = SITE_URL;
 const EXCLUDED = /^\/(links|404)\/?$/;
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
 

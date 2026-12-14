@@ -14,11 +14,8 @@ import p_t201 from '../assets/photos/sabbabah-pouring-coffee-hostess-chocolate-t
 import p_t199 from '../assets/photos/three-hostesses-white-uniform-tea-trays-sweets.jpg';
 import p_t137 from '../assets/photos/hostess-beige-dress-silver-star-chocolate-stand.jpg';
 import p_t146 from '../assets/photos/ladies-hospitality-team-palace-majlis-jeddah.jpg';
-import p_t136 from '../assets/photos/qahwajiin-paisley-zaboon-savola-office-reception-jeddah.jpg';
-import p_t162 from '../assets/photos/qahwaji-red-zaboon-serving-coffee-casablanca-reception-jeddah.jpg';
 import p_t173 from '../assets/photos/qahwajiin-black-daglah-effat-university-jeddah.jpg';
 import p_t179 from '../assets/photos/qahwaji-red-zaboon-dallah-hajj-expo-innovation-hall-jeddah.jpg';
-import p_t180 from '../assets/photos/qahwaji-red-zaboon-rehlat-wa-manafe-booth-hajj-expo-jeddah.jpg';
 import p_t181 from '../assets/photos/qahwaji-red-zaboon-saudia-hajj-umrah-booth-jeddah.jpg';
 import p_t011 from '../assets/photos/conference-hall-crystal-chandeliers-white-armchairs-rows-jeddah.jpg';
 import p_t009 from '../assets/photos/conference-white-sofa-row-glass-tables-water-flowers-jeddah.jpg';
@@ -100,11 +97,8 @@ export const PHOTOS = {
   t199: { src: p_t199, alt: 'ثلاث مضيفات بلبس أبيض منقوش وشال أسود يقدمن صواني شاي وليمون وصينية حلا', cat: 'qahwajiyat', title: 'ثلاث مضيفات بصواني الشاي', focal: '50% 50%', orient: 'h', score: 3.8, hero: false },
   t137: { src: p_t137, alt: 'مضيفة بفستان بيج تحمل ستانداً فضياً على شكل نجمة فيه شوكولاته مغلفة', cat: 'qahwajiyat', title: 'ستاند الشوكولاته', focal: '42% 45%', orient: 'h', score: 3.5, hero: false },
   t146: { src: p_t146, alt: 'صبابات بعباءات بيضاء ومضيفات بفساتين زيتية يحملن الدلال والمباخر في مجلس قصر فخم', cat: 'qahwajiyat', title: 'طاقم الضيافة النسائية في مجلس', focal: '50% 55%', orient: 'h', score: 3.5, hero: false },
-  t136: { src: p_t136, alt: 'قهوجيان بزبون بني منقوش وشماغ أحمر يحملان دلة وصينية تمر في استقبال صافولا للأغذية', cat: 'rasmi', title: 'ضيافة في مقر صافولا', focal: '50% 42%', orient: 'v', score: 4.0, hero: false, place: 'مقر صافولا للأغذية' },
-  t162: { src: p_t162, alt: 'قهوجي بزبون أحمر منقوش يقدم فنجال قهوة لموظف في استقبال شركة الدار البيضاء', cat: 'rasmi', title: 'ضيافة في الدار البيضاء', focal: '50% 45%', orient: 'v', score: 4.0, hero: false, place: 'شركة الدار البيضاء للخدمات الفندقية' },
   t173: { src: p_t173, alt: 'قهوجيان بدقلة سوداء مطرزة يحملان صينية تمر ودلة ذهبية أمام خلفية جامعة عفت', cat: 'rasmi', title: 'طاقمنا في جامعة عفت', focal: '50% 40%', orient: 'v', score: 4.0, hero: false, place: 'جامعة عفت' },
   t179: { src: p_t179, alt: 'قهوجي بزبون أحمر منقوش يحمل دلة فضية في قاعة المشاريع والمبادرات المبتكرة بجانب روبوت', cat: 'rasmi', title: 'في مؤتمر ومعرض الحج', focal: '50% 42%', orient: 'v', score: 3.8, hero: false, place: 'مؤتمر ومعرض الحج' },
-  t180: { src: p_t180, alt: 'قهوجي بزبون أحمر منقوش يحمل ترمس قهوة ذهبي أمام جناح شركة رحلات ومنافع للسياحة', cat: 'rasmi', title: 'جناح رحلات ومنافع', focal: '50% 42%', orient: 'v', score: 3.8, hero: false, place: 'مؤتمر ومعرض الحج' },
   t181: { src: p_t181, alt: 'قهوجي بزبون أحمر منقوش وبطاقة معرض يحمل دلة أمام طاولة جناح السعودية للحج والعمرة', cat: 'rasmi', title: 'جناح السعودية للحج والعمرة', focal: '50% 42%', orient: 'v', score: 3.8, hero: false, place: 'مؤتمر ومعرض الحج' },
   t011: { src: p_t011, alt: 'قاعة مؤتمر فندقية بثريات كريستال وإضاءة زرقاء وصفوف طويلة من الكنب الأبيض المرتب', cat: 'rasmi', title: 'قاعة مؤتمر بمئات المقاعد', focal: '50% 45%', orient: 'v', score: 4.0, hero: false },
   t009: { src: p_t009, alt: 'صف كنب أبيض جلدي أمامه طاولات زجاجية عليها مياه وورد أبيض في قاعة مؤتمرات', cat: 'rasmi', title: 'صف كبار الضيوف', focal: '50% 50%', orient: 'v', score: 4.0, hero: false },
@@ -156,7 +150,7 @@ export const PHOTOS = {
   t067: { src: p_t067, alt: 'صواني ذهبية فيها فناجين وبيالات ودلتان ذهبيتان ومبخرتان وتمر مغلف على رخامة', cat: 'idda', title: 'تجهيز عدة القهوة', focal: '50% 50%', orient: 'v', score: 3.5, hero: false },
   t122: { src: p_t122, alt: 'جرة ماء فخارية منقوشة ومبخرتان ذهبيتان وصينية بيالات شاي مذهبة', cat: 'idda', title: 'جرة الماء والمباخر', focal: '50% 50%', orient: 'v', score: 3.5, hero: false },
   t119: { src: p_t119, alt: 'ترمس فضي لامع على شكل دلة بمقبض وحزام ذهبي على رخامة رمادية في مطبخ التجهيز', cat: 'idda', title: 'ترمس على شكل دلة', focal: '50% 50%', orient: 'v', score: 3.2, hero: false },
-  t166: { src: p_t166, alt: 'صورة جماعية لستة قهوجيين بزبون أحمر منقوش وحمالات سوداء مع رجل بثوب أبيض في قاعة ثريات', cat: 'taqm', title: 'فريق كيف الشيوخ', focal: '50% 45%', orient: 'h', score: 4.0, hero: true },
+  t166: { src: p_t166, alt: 'صورة جماعية لستة قهوجيين بزبون أحمر منقوش وحمالات سوداء مع رجل بثوب أبيض في قاعة ثريات', cat: 'taqm', title: 'فريق شركة ميقاف', focal: '50% 45%', orient: 'h', score: 4.0, hero: true },
   t169: { src: p_t169, alt: 'ثلاثة شباب من الطاقم بثوب أبيض وصديري أسود وشماغ أحمر يلتقطون صورة سيلفي', cat: 'taqm', title: 'سيلفي الطاقم', focal: '50% 45%', orient: 'h', score: 3.8, hero: false },
   t176: { src: p_t176, alt: 'خمسة رجال بثوب أبيض وشماغ أحمر وقفازات يحملون دلالاً ومباخر ذهبية في غرفة التجهيز', cat: 'taqm', title: 'الطاقم قبل المناسبة', focal: '50% 40%', orient: 'h', score: 3.8, hero: false },
   v096a: { src: p_v096a, alt: 'سخانات طعام ذهبية مزخرفة بتاج على طاولة زجاجية في بوفيه بقاعة بيضاء', cat: 'buffet', title: 'سخانات ذهبية ملكية', focal: '50% 50%', orient: 'v', score: 4.0, hero: false, video: true },

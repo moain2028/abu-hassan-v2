@@ -2,9 +2,10 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
+import { SITE_URL } from './site.config.mjs';
 
 export default defineConfig({
-  site: 'https://keifshuyukh.com',
+  site: SITE_URL,
   trailingSlash: 'ignore',
   build: { inlineStylesheets: 'always', format: 'directory' },
   compressHTML: true,

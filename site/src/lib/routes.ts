@@ -34,7 +34,7 @@ export const abs = (p: string) => new URL(p, SITE.url).href;
 
 /** Licensable-image fields (Google Search Central) — same values are embedded as XMP in built photos (scripts/embed-image-rights.mjs). */
 export const IMAGE_RIGHTS = {
-  creator: { '@type': 'Organization', name: SITE.fullName },
+  creator: { '@type': 'Organization', name: SITE.fullName, legalName: SITE.legalName },
   creditText: `${SITE.fullName} — جدة`,
   copyrightNotice: `© ${SITE.fullName}. جميع الحقوق محفوظة.`,
   license: `${SITE.url}/privacy/#image-rights`,
@@ -86,4 +86,4 @@ export const km = (a: string, b: string = SITE.hq) => {
 
 /** WhatsApp message prefilled with the page topic. */
 export const waMsg = (topic: string, city?: string) =>
-  `السلام عليكم، أبي عرض سعر لـ«${topic}» من كيف الشيوخ.\nالمدينة/الحي: ${city ?? ''}\nالتاريخ: \nعدد الضيوف التقريبي: \nرجال / نساء: `;
+  `السلام عليكم، أبي عرض سعر لـ«${topic}» من شركة ميقاف للمناسبات.\nالمدينة/الحي: ${city ?? ''}\nالتاريخ: \nعدد الضيوف التقريبي: \nرجال / نساء: `;

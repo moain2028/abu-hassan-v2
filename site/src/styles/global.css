@@ -10,7 +10,7 @@
 /* Design tokens — sampled from docs/design/approved/hero-approved-mobile.jpg
    Structure/rhythm — adapted from the proven Keif v7 system (sizes, spacing, strips). */
 :root {
-  --hdr-h: calc(62px + env(safe-area-inset-top)); /* fixed header height (Header.astro) — 76px on ≥1000px */
+  --hdr-h: calc(108px + env(safe-area-inset-top)); /* fixed header: 62px bar + 46px nav pill on phone (Header.astro) — 76px on ≥1000px */
   --ink: #0a0c11;          /* page (approved: 14,17,24 → 21,12,15) */
   --deep: #0d1118;
   --elev: #141a25;         /* header panel 32,30,33 */

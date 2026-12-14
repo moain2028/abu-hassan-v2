@@ -14,7 +14,7 @@ const used = [...new Set(SHOTS.map((s) => s.cat))];
 const SVC_OF: Record<string, string> = { qahwajiin: 'qahwajiin', qahwajiyat: 'qahwajiyat', rasmi: 'taqm-rasmi', taqm: 'qahwajiin', kosha: 'kosha-qaat', makatib: 'makatib-mukhayamat', shaabi: 'rukn-shaabi', tumur: 'tumur-shokolata', buffet: 'buffet-muqabbilat', idda: 'idda-dalal' };
 const cats = used.map((c) => ({ id: c, t: CATS[c] }));
 const items = SHOTS.map((s) => ({ k: s.k, t: s.b, s: s.s, cat: s.cat, href: U.service(SVC_OF[s.cat]), hrefT: CATS[s.cat] }));
-const ld = [crumbsLd(crumbs), { '@type': 'ImageGallery', name: 'معرض أعمال كيف الشيوخ', author: { '@id': `${SITE.url}/#business` }, image: SHOTS.map((s) => ({ '@type': 'ImageObject', contentUrl: new URL(s.img.src, SITE.url).href, name: s.b, description: ALT(s.k) })) }];
+const ld = [crumbsLd(crumbs), { '@type': 'ImageGallery', name: 'معرض أعمال شركة ميقاف للمناسبات', author: { '@id': `${SITE.url}/#business` }, image: SHOTS.map((s) => ({ '@type': 'ImageObject', contentUrl: new URL(s.img.src, SITE.url).href, name: s.b, description: ALT(s.k) })) }];
 ---
 <Inner title={PORTFOLIO.seo.title} desc={PORTFOLIO.seo.desc} ld={ld} og={SHOTS[0].img}>
   <PageHero crumbs={crumbs} kicker="أعمالنا" h1={PORTFOLIO.seo.h1} lede={PORTFOLIO.lede} img={IMG.t013} pos="50% 45%" wa={waMsg('معرض الأعمال')} compact facts={[{ b: String(SHOTS.length), t: ' صورة حقيقية' }, { t: 'من مناسباتنا' }]} />

@@ -224,15 +224,10 @@ def process(spec, im, original_rel):
 
 # ───────────────────────── الشعارات ─────────────────────────
 PARTNER_SRC = {
-    'savola': 'صافولا للأغذية - رسمي',
     'roshn': 'مجموعة روشن - رسمي',
     'effat-university': 'جامعة عفت - رسمي',
-    'casablanca': 'الدار البيضاء للخدمات الفندقية - رسمي',
-    'ashraqat': 'أشرقت - رسمي',
     'ministry-hajj-umrah': 'وزارة الحج والعمرة - رسمي',
     'saudia-hajj-umrah': 'السعودية للحج والعمرة - شعار السعودية الأم - رسمي',
-    'rehlat-wa-manafe': 'رحلات ومنافع للسياحة - رسمي',
-    'gadreen': 'قادرين Gadreen - رسمي',
     'perfection': 'بيرفكشن PERFECTION - رسمي',
 }
 CREAM = '#EDE3D3'

@@ -14,7 +14,7 @@ import { IMG, ALT, POS, type ImgKey } from '../../lib/images';
 import { U, HOME_CRUMB, crumbsLd, waMsg, abs } from '../../lib/routes';
 const cats = GROUPS.map((g) => ({ k: g.id, label: g.t, n: SERVICES.filter((s) => s.group === g.id).length }));
 const crumbs = [HOME_CRUMB, { name: 'خدماتنا', href: U.services }];
-const ld = [crumbsLd(crumbs), { '@type': 'ItemList', name: 'خدمات كيف الشيوخ', itemListElement: SERVICES.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.name, url: abs(U.service(s.slug)) })) }];
+const ld = [crumbsLd(crumbs), { '@type': 'ItemList', name: 'خدمات شركة ميقاف للمناسبات', itemListElement: SERVICES.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.name, url: abs(U.service(s.slug)) })) }];
 ---
 <Inner title={SERVICES_INDEX.seo.title} desc={SERVICES_INDEX.seo.desc} ld={ld} og={IMG.t166}>
   <PageHero crumbs={crumbs} kicker="خدماتنا" h1={SERVICES_INDEX.seo.h1} lede="تسع خدمات من جهة واحدة — اختر الخدمة لتعرف تفاصيلها وصورها، أو اجمعها في حفل كامل." img={IMG.t166} pos="50% 35%" wa={waMsg('خدمات الضيافة')} compact facts={[{ b: String(SERVICES.length), t: ' خدمات' }, { t: 'رجال ونساء' }, { t: 'عرض مكتوب' }]} />

@@ -12,6 +12,8 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { SITE_URL } from '../site.config.mjs';
+const OWNER = 'شركة ميقاف للمناسبات — ضيافة الشيوخ';
 
 const DIST = path.resolve('dist');
 const ASTRO_DIR = path.join(DIST, '_astro');
@@ -25,24 +27,24 @@ const XMP_PACKET = `<?xpacket begin="\uFEFF" id="W5M0MpCehiHzreSzNTczkc9d"?>
       xmlns:photoshop="http://ns.adobe.com/photoshop/1.0/"
       xmlns:xmpRights="http://ns.adobe.com/xap/1.0/rights/"
       xmlns:plus="http://ns.useplus.org/ldf/xmp/1.0/"
-      photoshop:Credit="كيف الشيوخ للضيافة والمناسبات — جدة"
+      photoshop:Credit="${OWNER} — جدة"
       xmpRights:Marked="True"
-      xmpRights:WebStatement="https://keifshuyukh.com/privacy/#image-rights">
+      xmpRights:WebStatement="${SITE_URL}/privacy/#image-rights">
       <dc:creator>
         <rdf:Seq>
-          <rdf:li>كيف الشيوخ للضيافة والمناسبات</rdf:li>
+          <rdf:li>${OWNER}</rdf:li>
         </rdf:Seq>
       </dc:creator>
       <dc:rights>
         <rdf:Alt>
-          <rdf:li xml:lang="x-default">© كيف الشيوخ للضيافة والمناسبات. جميع الحقوق محفوظة.</rdf:li>
+          <rdf:li xml:lang="x-default">© ${OWNER}. جميع الحقوق محفوظة.</rdf:li>
         </rdf:Alt>
       </dc:rights>
       <plus:Licensor>
         <rdf:Seq>
           <rdf:li rdf:parseType="Resource">
-            <plus:LicensorName>كيف الشيوخ للضيافة والمناسبات</plus:LicensorName>
-            <plus:LicensorURL>https://keifshuyukh.com/contact/</plus:LicensorURL>
+            <plus:LicensorName>${OWNER}</plus:LicensorName>
+            <plus:LicensorURL>${SITE_URL}/contact/</plus:LicensorURL>
           </rdf:li>
         </rdf:Seq>
       </plus:Licensor>

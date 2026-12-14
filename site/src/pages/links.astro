@@ -1,13 +1,13 @@
 ---
 // /links — round 1 (#17), Keif's link-in-bio pattern: one screen for the QR on staff cards and social bios.
-// Logo + every channel as a card (WhatsApp, call, the four accounts — all @keifshuyukh — the website, the HQ map)
+// Seal + every channel as a card (WhatsApp, call, the four official accounts, the website, the HQ map)
 // and the four core sections. No header/footer/FAB. WhatsApp | call side by side. noindex (contact hub, not a search page).
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { SITE, waLink, telLink } from '../lib/site';
 import { U } from '../lib/routes';
 import { LINKS } from '../data/home';
-const wa = waLink('السلام عليكم، وصلتكم من صفحة الروابط. أبي عرض سعر من كيف الشيوخ.\nنوع المناسبة: \nالمدينة: \nالتاريخ: ');
+const wa = waLink('السلام عليكم، وصلتكم من صفحة الروابط. أبي عرض سعر من شركة ميقاف للمناسبات.\nنوع المناسبة: \nالمدينة: \nالتاريخ: ');
 const A = SITE.address;
 const map = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${A.street} ${A.district} ${A.city}`)}`;
 const sub: Record<string, string> = { insta: 'صور وفيديو من مناسباتنا', x: 'أخبارنا وأعمالنا', snap: 'يومياتنا في المناسبات', tiktok: 'مقاطع قصيرة من الصب والتجهيز' };
@@ -18,10 +18,9 @@ const sections = [
 <Base title={LINKS.seo.title} desc={LINKS.seo.desc} noindex>
   <main id="main" class="lk">
     <div class="lk-card rim">
-      <picture><source srcset="/brand/emblem-192.avif" type="image/avif" /><img src="/brand/emblem-192.webp" width="104" height="104" alt="شعار كيف الشيوخ" /></picture>
-      <h1>كيف الشيوخ</h1>
-      <p class="sub">للضيافة والمناسبات — منذ <span class="num">{SITE.since}</span></p>
-      <p class="hd latin">@keifshuyukh</p>
+      <picture><source srcset="/brand/seal-192.avif 1x, /brand/seal-320.avif 2x" type="image/avif" /><img src="/brand/seal-192.webp" srcset="/brand/seal-192.webp 1x, /brand/seal-320.webp 2x" width="128" height="128" alt="ختم شركة ميقاف للمناسبات" /></picture>
+      <h1>{SITE.name}<span class="h1-sub">{SITE.sub}</span></h1>
+      <p class="hd latin">{SITE.nameEn} · Since <span class="num">{SITE.since}</span></p>
 
       <div class="duo big">
         <a href={wa} class="btn btn-rg" target="_blank" rel="noopener" data-ev="wa_links"><Icon name="wa" /> واتساب</a>
@@ -31,17 +30,17 @@ const sections = [
       <ul class="ch-list">
         {SITE.socials.map((x) => (
           <li><a href={x.url} target="_blank" rel="noopener me" data-ev={`social_${x.id}_links`}>
-            <span class="ci"><Icon name={x.id as 'insta'} /></span><span class="ct"><b>{x.name}</b><small>{sub[x.id]}</small></span><span class="go" aria-hidden="true">‹</span>
+            <span class="ci"><Icon name={x.id as 'insta'} /></span><span class="ct"><b>{x.name}</b><small>{sub[x.id]} · <span class="latin" dir="ltr">{x.handle}</span></small></span><span class="go" aria-hidden="true">‹</span>
           </a></li>
         ))}
-        <li><a href="/"><span class="ci"><Icon name="plus" /></span><span class="ct"><b>الموقع</b><small class="latin">keifshuyukh.com</small></span><span class="go" aria-hidden="true">‹</span></a></li>
+        <li><a href="/"><span class="ci"><Icon name="plus" /></span><span class="ct"><b>الموقع</b><small class="latin">{new URL(SITE.url).host}</small></span><span class="go" aria-hidden="true">‹</span></a></li>
         <li><a href={map} target="_blank" rel="noopener"><span class="ci"><Icon name="pin" /></span><span class="ct"><b>موقعنا على الخريطة</b><small>{A.district}، {A.city}</small></span><span class="go" aria-hidden="true">‹</span></a></li>
       </ul>
 
       <nav class="secs" aria-label="أقسام الموقع">{sections.map((s) => <a href={s.href}>{s.t}</a>)}</nav>
 
       <figure class="qr"><img src="/brand/links-qr.svg" width="132" height="132" alt="رمز QR لصفحة الروابط" loading="lazy" /><figcaption>صوّر الرمز وشارك الصفحة</figcaption></figure>
-      <p class="foot">{SITE.fullName} — إحدى علامات {SITE.parent}</p>
+      <p class="foot">{SITE.legalName} · س.ت {SITE.cr}</p>
     </div>
   </main>
 </Base>
@@ -53,7 +52,8 @@ const sections = [
   .lk-card > picture img { filter: drop-shadow(0 0 18px rgba(226,194,122,.3)); }
   h1 { font-family: var(--f-head); font-size: 1.9rem; line-height: 1.3; background: var(--grad-rg-v); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
   .num { font-family: var(--f-num); }
-  .sub { font-size: var(--fs-sm); color: var(--cream-2); margin-top: -6px; }
+  h1 { color: var(--cream); -webkit-text-fill-color: currentColor; background: none; font-size: 1.5rem; display: grid; }
+  .h1-sub { font-size: 1.9rem; background: var(--grad-rg-v); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
   .hd { font-size: .7rem; color: var(--rg); letter-spacing: .22em; text-transform: none; }
   .big { margin-top: 4px; }
   .big .btn { height: 52px; font-size: 1.02rem; }
