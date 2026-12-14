@@ -36,21 +36,21 @@ const current = Astro.url.pathname;
   </nav>
 </header>
 
-<dialog class="sheet" id="site-menu" aria-label="المزيد">
+<dialog class="sheet" id="site-menu" aria-label="معلومات التواصل">
   <div class="sh-in">
     <div class="sh-top">
-      <a href="/" class="sh-brand" aria-label={`${SITE.name} — الرئيسية`}><img src="/brand/mark-88.webp" width="36" height="36" alt="" loading="lazy" /><span><b>شركة ميقاف</b><small>{SITE.sub}</small></span></a>
-      <button type="button" class="sh-x" data-menu-close aria-label="إغلاق القائمة"><Icon name="close" class="w-5 h-5" /></button>
+      <a href="/" class="sh-brand" aria-label={`${SITE.name} — الرئيسية`}><img src="/brand/mark-88.webp" width="48" height="48" alt="" aria-hidden="true" /><b>شركة ميقاف</b></a>
+      <button type="button" class="sh-x" data-menu-close aria-label="إغلاق القائمة"><Icon name="close" class="w-6 h-6" /></button>
     </div>
+    <p class="sh-lede">ضيافة المناسبات من جدة منذ {SITE.since}. للحجز والاستفسار:</p>
     <div class="sh-cta">
-      <a href={waLink()} class="sh-c" target="_blank" rel="noopener" data-ev="wa_menu"><Icon name="wa" /> واتساب</a>
-      <a href={telLink} class="sh-c" data-ev="call_menu"><Icon name="phone" /> <span dir="ltr">{SITE.phone}</span></a>
+      <a href={waLink()} class="btn btn-rg" target="_blank" rel="noopener" data-ev="wa_menu"><Icon name="wa" /> واتساب</a>
+      <a href={telLink} class="btn btn-wine" data-ev="call_menu"><Icon name="phone" /> <span dir="ltr">{SITE.phone}</span></a>
     </div>
-    <a href="/about/#contact" class="btn btn-rg sh-order" data-order-open aria-haspopup="dialog" data-ev="order_menu"><Icon name="book" /> جهّز طلبك</a>
-    <nav class="sh-links" aria-label="روابط فرعية">
-      <a href={U.partners}>جهات ورعاية خدمناها</a><a href={U.hafl}>حفل كامل</a><a href={U.cities}>المدن التي نخدمها</a><a href={U.faq}>الأسئلة الشائعة</a><a href={U.links}>صفحة الروابط</a><a href={U.privacy}>الخصوصية</a>
+    <nav class="sh-links" aria-label="عن الموقع">
+      <a href="/about/#contact" data-order-open>نموذج الطلب</a><a href={U.partners}>جهات ورعاية خدمناها</a><a href={U.hafl}>حفل كامل</a><a href={U.cities}>المدن التي نخدمها</a><a href={U.faq}>الأسئلة الشائعة</a><a href={U.links}>صفحة الروابط</a><a href={U.privacy}>الخصوصية</a>
     </nav>
-    <a class="sh-dev" href="https://alabbasi.uk" target="_blank" rel="noopener" data-ev="dev_menu">إعداد وتطوير <b>شركة العباسي تك</b></a>
+    <a class="sh-dev" href="https://alabbasi.uk" target="_blank" rel="noopener" data-ev="dev_menu">إعداد وتطوير <b>شركة العباسي تك</b><span class="latin">Alabbasi Tech · alabbasi.uk</span></a>
   </div>
 </dialog>
 
@@ -171,33 +171,28 @@ const current = Astro.url.pathname;
   /* pressed metal: gold plate on navy (our identity, not Tayf's wine) */
   .link[aria-current] { color: #0e1421; background: var(--brush), var(--metal-btn); box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 0 0 1px #2b406a, 0 0 14px rgba(226,194,122,.25); }
 
-  /* 3 — side sheet (round 4): sub-items only, narrow, crisp solid-colour brand (no gradient text = no smudge) */
+  /* 3 — side sheet: copied from Tayf (same size, layout and spacing) — colours in Migaaf navy/gold */
   .sheet { position: fixed; inset: 0 0 0 auto; margin: 0; width: max(50vw, 200px); max-width: 360px; height: 100dvh; max-height: none; padding: 0; border: 0; color: var(--cream);
-    background: var(--brush), radial-gradient(120% 40% at 80% 0%, rgba(226,194,122,.1), transparent 60%), linear-gradient(180deg, #0f203c, #0a1222); box-shadow: -1px 0 0 rgba(201,162,74,.5), -30px 0 60px rgba(0,0,0,.6);
-    overflow-y: auto; overscroll-behavior: contain; transform: translateX(100%); transition: transform .4s var(--ease), display .4s allow-discrete, overlay .4s allow-discrete; }
+    background: var(--brush), linear-gradient(180deg, #0f203c, #0a1222); box-shadow: -1px 0 0 rgba(201,162,74,.5), -30px 0 60px rgba(0,0,0,.6);
+    overflow-y: auto; overscroll-behavior: contain; transform: translateX(100%); transition: transform .45s var(--ease), display .45s allow-discrete, overlay .45s allow-discrete; }
   .sheet[open] { transform: none; }
   @starting-style { .sheet[open] { transform: translateX(100%); } }
-  .sheet::backdrop { background: rgba(5,6,9,.55); backdrop-filter: blur(2px); }
+  .sheet::backdrop { background: rgba(5,6,9,.6); backdrop-filter: blur(3px); }
   :global(html.sheet-open) { overflow: hidden; }
-  .sh-in { padding: calc(12px + env(safe-area-inset-top)) 14px calc(20px + env(safe-area-inset-bottom)); display: grid; gap: 12px; }
-  .sh-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid rgba(201,162,74,.2); }
+  .sh-in { padding: calc(14px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom)); display: grid; gap: 14px; }
+  .sh-top { display: flex; align-items: center; justify-content: space-between; }
   .sh-brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
-  .sh-brand img { flex: none; width: 36px; height: 36px; }
-  .sh-brand span { display: grid; line-height: 1.25; }
-  .sh-brand b { font-family: var(--f-head); font-size: .92rem; font-weight: 700; color: var(--cream); }
-  .sh-brand small { font-family: var(--f-head); font-size: .8rem; font-weight: 700; color: #e2c27a; }
+  .sh-brand img { width: 48px; height: 48px; flex: none; filter: brightness(1.08) drop-shadow(0 2px 6px rgba(0,0,0,.6)) drop-shadow(0 0 12px rgba(226,194,122,.34)); }
+  .sh-top b { font-family: var(--f-head); font-size: 1.12rem; white-space: nowrap; background: var(--grad-rg-v); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
   .sh-x { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; color: var(--rg-hi); box-shadow: 0 0 0 1px rgba(201,162,74,.45); }
-  .sh-cta { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-  .sh-c { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 40px; border-radius: 999px; font-size: .82rem; color: var(--rg-hi); box-shadow: 0 0 0 1px rgba(201,162,74,.4); background: rgba(10,16,28,.55); }
-  .sh-c :global(svg) { width: 16px; height: 16px; flex: none; }
-  .sh-c span { font-family: var(--f-num); letter-spacing: .03em; }
-  .sh-order { height: 46px; font-size: .92rem; }
-  .sh-links { display: grid; margin-top: 2px; }
-  .sh-links a { display: flex; align-items: center; min-height: 46px; padding-inline: 4px; font-size: var(--fs-sm); color: var(--cream-2); border-bottom: 1px solid rgba(201,162,74,.14); transition: color .2s; }
-  .sh-links a::before { content: ""; width: 5px; height: 5px; margin-inline-end: 10px; border-radius: 50%; background: var(--rg); opacity: .7; }
-  .sh-links a:hover { color: var(--rg-hi); }
-  .sh-dev { margin-top: 6px; text-align: center; font-size: .74rem; color: var(--cream-3); }
+  .sh-lede { font-size: var(--fs-sm); line-height: 1.9; color: var(--cream-2); }
+  .sh-links { display: grid; gap: 6px; margin-top: 6px; }
+  .sh-links a { display: flex; align-items: center; justify-content: center; min-height: 46px; border-radius: 12px; font-size: var(--fs-sm); color: var(--rg-hi); box-shadow: 0 0 0 1px rgba(201,162,74,.25); }
+  .sh-dev { display: grid; justify-items: center; gap: 2px; margin-top: 10px; padding: 14px; border-radius: 14px; text-align: center; font-size: var(--fs-sm); color: var(--cream-3); background: rgba(10,16,28,.6); box-shadow: 0 0 0 1px rgba(201,162,74,.2); }
   .sh-dev b { color: var(--rg); font-weight: 600; }
+  .sh-dev .latin { font-size: .7rem; letter-spacing: .12em; color: var(--rg-lo); }
+  .sh-cta { display: grid; gap: 8px; margin-top: 4px; }
+  .sh-cta .btn { height: 46px; padding: 0 8px; font-size: .9rem; }
   @media (prefers-reduced-motion: reduce) { .sheet, .nav { transition: none; } }
 
   @media (max-width: 389px) { .link { padding: 0 8px; font-size: .84rem; } .cta { padding: 0 10px; font-size: .82rem; } .word b { font-size: .95rem; } .word small { font-size: .86rem; } }
