@@ -18,3 +18,9 @@
   Cache-Control: public, max-age=2592000
 /brand/*
   Cache-Control: public, max-age=2592000
+
+# نسخة pages.dev ونسخ المعاينة لا تُفهرس — النسخة الرسمية https://migaaf.com (منع المحتوى المكرر في جوجل)
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex

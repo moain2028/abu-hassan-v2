@@ -1,8 +1,12 @@
 # Changelog
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
+## 2026-12-14 — الدومين الرسمي migaaf.com
+- `site/site.config.mjs`: `SITE_URL = https://migaaf.com` — canonical وخرائط الموقع وrobots وllms وSchema وحقوق الصور كلها على الدومين الجديد.
+- `_headers`: نسخة `*.pages.dev` ونسخ المعاينة `X-Robots-Tag: noindex` حتى لا تنافس الدومين الرسمي في جوجل.
+
 ## 2026-12-14 — الجولة 3، المرحلة 2: هوية «شركة ميقاف للمناسبات — ضيافة الشيوخ»
 ### الهوية
-- مصدر واحد: `site/src/lib/site.ts` (`name` «شركة ميقاف للمناسبات»، `sub` «ضيافة الشيوخ»، `legalName` «شركة ميقاف للأفراح والمناسبات»، `nameEn` «Migaaf Events»، `companyPhone`، الحسابات الأربعة الجديدة). رابط الموقع في `site/site.config.mjs` وحده (مؤقت `migaafevents.com` — لا دومين بعد)، ويقرأ منه `astro.config.mjs` وسكربتات ما بعد البناء.
+- مصدر واحد: `site/src/lib/site.ts` (`name` «شركة ميقاف للمناسبات»، `sub` «ضيافة الشيوخ»، `legalName` «شركة ميقاف للأفراح والمناسبات»، `nameEn` «Migaaf Events»، `companyPhone`، الحسابات الأربعة الجديدة). رابط الموقع في `site/site.config.mjs` وحده (كان مؤقتاً `migaafevents.com`؛ صار `migaaf.com` بعد شراء المالك للدومين)، ويقرأ منه `astro.config.mjs` وسكربتات ما بعد البناء.
 - الشعار من حزمة المالك: Micro-Mark في الهيدر والقائمة، الختم الكامل في الفوتر وصفحة الروابط، favicon/apple-touch/icon-192/512 + maskable جديد، `og-default.jpg` من صورة OG المعتمدة، و`site.webmanifest` بألوان الكحلي. حُذف `favicon.svg` وملفات lockup القديمة.
 - `Wordmark` صار نصاً حياً: الاسم + «ضيافة الشيوخ» بارزة بالذهبي (بدل SVG «كيف الشيوخ»).
 - كل نصوص الموقع والعناوين والوصف وJSON-LD (`Organization` باسم الكيان القانوني + هاتف الشركة، `LocalBusiness`/`WebSite` بالاسم الجديد، `twitter:site`).
