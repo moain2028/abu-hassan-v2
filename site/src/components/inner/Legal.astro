@@ -2,7 +2,7 @@
 import Inner from '../../layouts/Inner.astro';
 import HubHero from './HubHero.astro';
 import { HOME_CRUMB, crumbsLd, waMsg } from '../../lib/routes';
-interface Props { doc: { seo: { title: string; desc: string; h1: string }; updated: string; sections: { h: string; p: string[] }[] }; path: string }
+interface Props { doc: { seo: { title: string; desc: string; h1: string }; updated: string; sections: { h: string; p: string[]; id?: string }[] }; path: string }
 const { doc, path } = Astro.props;
 const crumbs = [HOME_CRUMB, { name: doc.seo.h1, href: path }];
 ---
@@ -11,7 +11,7 @@ const crumbs = [HOME_CRUMB, { name: doc.seo.h1, href: path }];
   <section class="blk on-ink">
     <div class="wrap prose">
       {doc.sections.map((s, i) => (
-        <section class="lg"><h2 class="blk-h" style={`font-size:var(--fs-h3);text-align:start${i ? '' : ''}`}>{s.h}</h2>{s.p.map((p) => <p>{p}</p>)}</section>
+        <section class="lg" id={s.id}><h2 class="blk-h" style={`font-size:var(--fs-h3);text-align:start${i ? '' : ''}`}>{s.h}</h2>{s.p.map((p) => <p>{p}</p>)}</section>
       ))}
     </div>
   </section>

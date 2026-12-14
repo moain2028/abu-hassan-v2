@@ -1,11 +1,10 @@
 ---
 import Inner from '../layouts/Inner.astro';
 import PageHero from '../components/inner/PageHero.astro';
-import Packages from '../components/sec/Packages.astro';
 import Faq from '../components/inner/Faq.astro';
 import CtaBand from '../components/inner/CtaBand.astro';
 import Works from '../components/sec/Works.astro';
-import { HAFL, PACKAGES } from '../data/home';
+import { HAFL } from '../data/home';
 import { CITIES } from '../data/cities';
 import { IMG } from '../lib/images';
 import { MIX } from '../lib/gallery';
@@ -14,17 +13,16 @@ const crumbs = [HOME_CRUMB, { name: 'حفل كامل', href: U.hafl }];
 const ld = [
   crumbsLd(crumbs),
   { ...serviceLd({ name: 'حفل كامل — ضيافة وكوش وبوفيه وتجهيز', desc: HAFL.seo.desc, path: U.hafl, areas: CITIES.map((c) => c.name), image: IMG.t013.src }),
-    hasOfferCatalog: { '@type': 'OfferCatalog', name: 'باقات الحفل الكامل', itemListElement: PACKAGES.map((p) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: p.name, description: p.fit } })) } },
+    hasOfferCatalog: { '@type': 'OfferCatalog', name: 'إضافات الحفل الكامل', itemListElement: HAFL.addons.map((a) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: a.t, description: a.d } })) } },
   faqLd(HAFL.faqs),
 ].filter(Boolean) as Record<string, unknown>[];
 ---
 <Inner title={HAFL.seo.title} desc={HAFL.seo.desc} ld={ld} og={IMG.t013}>
-  <PageHero crumbs={crumbs} kicker="الباقات" h1={HAFL.seo.h1} lede={HAFL.lede} img={IMG.t013} pos="50% 40%" facts={[{ t: 'منسق واحد' }, { t: 'عرض مكتوب واحد' }, { t: 'فاتورة ضريبية واحدة' }]} wa={waMsg('حفل كامل')} />
-    <Packages bg="on-deep" more={false} full />
+  <PageHero crumbs={crumbs} kicker="حفل كامل" h1={HAFL.seo.h1} lede={HAFL.lede} img={IMG.t013} pos="50% 40%" facts={[{ t: 'منسق واحد' }, { t: 'عرض مكتوب واحد' }, { t: 'فاتورة ضريبية واحدة' }]} wa={waMsg('حفل كامل')} />
   <section class="blk on-ink"><div class="wrap"><h2 class="blk-h">كيف نرتّب حفلك خطوة بخطوة</h2><ol class="steps cols blk-body">{HAFL.steps.map((s) => <li class="rv"><b>{s.t}</b><p>{s.d}</p></li>)}</ol></div></section>
   <section class="blk on-deep"><div class="wrap"><h2 class="blk-h">إضافات تختارها</h2><ol class="steps cols3 blk-body">{HAFL.addons.map((s) => <li class="rv"><b>{s.t}</b><p>{s.d}</p></li>)}</ol></div></section>
   <Works title="من حفلات جهّزناها كاملة" shots={MIX(10, ['kosha', 'buffet', 'qahwajiyat', 'tumur', 'shaabi'])} />
   <Faq faqs={HAFL.faqs} title="أسئلة عن الحفل الكامل" />
   <section class="blk on-deep"><div class="wrap"><details class="readmore"><summary>لماذا حفل كامل من جهة واحدة؟</summary><div class="prose">{HAFL.intro.map((p) => <p>{p}</p>)}</div></details></div></section>
-  <CtaBand title="أخبرنا عن حفلك ونرسل لك الباقة المناسبة" wa={waMsg('حفل كامل')} />
+  <CtaBand title="أخبرنا عن حفلك ونرسل لك عرضاً مكتوباً يناسبه" wa={waMsg('حفل كامل')} />
 </Inner>

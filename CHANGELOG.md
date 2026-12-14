@@ -1,5 +1,21 @@
 # Changelog
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
+## 2026-12-14 — هيكلية وسيو من طيف الضيافة (بدون تغيير التصميم)
+### أُزيل
+- قسم «باقات جاهزة — تعدّل فيها ما تريد» من الرئيسية وصفحات المدن وصفحة حفل كامل (بطلب المالك)، مع كل الروابط والنصوص التي تشير للباقات. صفحة «حفل كامل» باقية بخطواتها وإضافاتها.
+### الجوال
+- بطاقة الخدمة الأولى (البارزة) كانت تملأ شاشة الجوال كلها: 380px على الجوال، 460px من 600px، والكمبيوتر كما هو (560px). نفس الإطار والألوان.
+### سيو (منقول من طيف — الجولات 11–14)
+- `robots`/`googlebot`: `max-image-preview:large, max-snippet:-1, max-video-preview:-1`.
+- `og:image:height` و`og:image:alt` و`twitter:title/description/image`.
+- JSON-LD لكل صفحة: `WebPage` + `ImageObject` (`primaryImageOfPage`) بحقول حقوق الصور، و`contactPoint` و`openingHoursSpecification` و`logo` كـ ImageObject في `LocalBusiness`.
+- `sitemap-images.xml` (23 صفحة، 334 صورة) مربوطة في `sitemap-index.xml` و`robots.txt` — `site/scripts/gen-image-sitemap.mjs`.
+- حقوق الصور XMP/IPTC داخل صور الموقع المبنية — `site/scripts/embed-image-rights.mjs` + قسم «حقوق الصور» في الخصوصية (`/privacy/#image-rights`).
+- `llms.txt` و`robots.txt` يرحب بزواحف البحث بالذكاء الاصطناعي.
+- `tools/qa/site_audit.py`: فحص العنوان/الوصف/H1/canonical/hreflang/og/JSON-LD/alt/الروابط المكسورة/تكرار الصور داخل الصفحة.
+### معروف
+- الفحص يجد صوراً مكررة داخل 10 صفحات (الرئيسية وجدة وغيرها) — تُعالج مع دفعة الصور الجديدة من المالك.
+
 ## [Unreleased]
 ## [0.6.1] - 2026-12-03 — «احجز طلبك» + طريقة الكتالوجات (super.moain 14469534) + إصلاح التراكب (14472096)
 ### Added

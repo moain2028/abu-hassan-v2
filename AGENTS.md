@@ -2,9 +2,9 @@
 موقع «كيف الشيوخ للضيافة والمناسبات» — إحدى علامات شركة ميقاف، جدة. العميل: أبو محسن (حسن سبعان).
 ## ابدأ هنا
 1. STATUS.md ← ما تم وما بقي. 2. docs/design/architecture.md ← كيف يعمل الموقع. 3. docs/requirements/04-plan-sitemap-ux.md §3 ← خريطة الصفحات المعتمدة.
-## الأوامر (من جذر المستودع، Node ≥ 22.23.4 — مختبر على 24.23.0)
-- تثبيت: `npm ci` · تطوير: `npm run dev` (http://localhost:4321)
-- بناء: `npm run build` ← `site/dist` (~1 دقيقة، معالجة الصور) · فحص: `npm run verify` · الاثنان: `npm test`
+## الأوامر (من مجلد `site/`، Node ≥ 22.23.4)
+- تثبيت: `cd site && npm install --legacy-peer-deps` · تطوير: `npm run dev` (http://localhost:4321)
+- بناء: `npm run build` ← `site/dist` (+ sitemap-images + حقوق الصور) · فحص: `node ../tools/qa/verify-dist.mjs` و`python3 ../tools/qa/site_audit.py dist`
 - قبل كل push: `npm run secrets:scan`
 ## الخريطة
 `site/` الكود · `docs/` المتطلبات والتصميم والقرارات والتشغيل · `brand/` الشعار والهوية · `refs/` المراجع البصرية · `content/media/` صور العميل المصنفة

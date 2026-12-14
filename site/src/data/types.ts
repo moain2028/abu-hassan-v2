@@ -47,11 +47,6 @@ export type City = {
   image: string;
 };
 
-export type Package = {
-  id: string; name: string; fit: string; featured?: boolean;
-  items: string[]; services: ServiceSlug[]; image: string;
-};
-
 /** صفحة خدمة×مدينة (round 1) — محتوى محلي حقيقي فقط؛ draft = noindex حتى الاعتماد. */
 export type CityService = {
   city: CitySlug; service: ServiceSlug; draft?: boolean;

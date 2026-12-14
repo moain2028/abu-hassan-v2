@@ -1,7 +1,7 @@
 ---
 // Homepage body — Keif v7 structure (owner 14411689: «حلل كيف الضيافة… وطوّره»), developed:
 //   who we serve → nine services (photo + short + includes + «اطلب» WhatsApp prefilled + «التفاصيل» → its page)
-//   → works (real photos) → partners (official logos) → uniforms → offerings → packages → why + steps → map → faq → order.
+//   → works (real photos) → partners (official logos) → uniforms → offerings → why + steps → map → faq → order.
 // Keif flaws fixed (docs/research/reference-sites/00-keif-structure-luxury-analysis.md §5): no keyword cloud, no
 // repeated phone blocks, one floating WhatsApp, services grouped (staff / setup / offerings) instead of a flat wall.
 // Visual system = tayfaldiafa-v2 (brushed metal, frames, drifting strips, lightbox) re-skinned in the logo's gold.
@@ -12,7 +12,6 @@ import Coverage from './Coverage.astro';
 import Works from './sec/Works.astro';
 import Uniforms from './sec/Uniforms.astro';
 import Offerings from './sec/Offerings.astro';
-import Packages from './sec/Packages.astro';
 import { IMG, ALT, POS } from '../lib/images';
 import { waLink, SITE } from '../lib/site';
 import { U, waMsg } from '../lib/routes';
@@ -39,7 +38,7 @@ const { place = '', cityName, topic, first = [], svcHref = U.service, shots, faq
 const rank = (slug: string) => (first.includes(slug) ? first.indexOf(slug) : 99);
 const groups = GROUPS.map((g) => ({ ...g, items: SERVICES.filter((s) => s.group === g.id).sort((a, b) => rank(a.slug) - rank(b.slug)) }));
 // button contract (structure-analysis §4): every audience card opens the place its words promise
-const whoHref = [`${U.hafl}#pk-wedding`, U.service('taqm-rasmi'), `${U.hafl}#pk-formal`];
+const whoHref = [U.hafl, U.service('taqm-rasmi'), U.service('makatib-mukhayamat')];
 ---
 
 <!-- لمن نخدم (كيف §2) -->
@@ -121,8 +120,6 @@ const whoHref = [`${U.hafl}#pk-wedding`, U.service('taqm-rasmi'), `${U.hafl}#pk-
 <!-- التقديمات والعُدّة -->
 <Offerings />
 
-<!-- الباقات (حفل كامل) -->
-<Packages />
 
 <!-- لماذا كيف الشيوخ + كيف نعمل -->
 <section class="sec on-deep" id="why" aria-labelledby="why-title">
@@ -210,10 +207,13 @@ const whoHref = [`${U.hafl}#pk-wedding`, U.service('taqm-rasmi'), `${U.hafl}#pk-
   .inc { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
   .inc li { display: inline-flex; align-items: center; min-height: 30px; padding: 0 10px; border-radius: 999px; font-size: var(--fs-xs); color: var(--rg-hi); background: rgba(17,32,60,.55); box-shadow: inset 0 0 0 1px rgba(201,162,74,.3); }
   .feat { position: relative; }
-  .grp .feat { min-height: 520px; padding-top: 110px; }
+  /* phones: the featured card used to fill the whole screen (owner screenshot) — shorter photo, same frame/style */
+  .grp .feat { min-height: 380px; padding-top: 78px; }
+  .grp .feat .seal { top: 18px; width: 46px; height: 46px; }
+  @media (min-width: 600px) { .grp .feat { min-height: 460px; padding-top: 100px; } }
   .grp .feat .svc-duo { margin-top: 12px; }
   .grp .feat .inc { display: none; }
-  @media (min-width: 900px) { .grp .feat .inc { display: flex; } .grp .feat { min-height: 560px; } }
+  @media (min-width: 900px) { .grp .feat .inc { display: flex; } .grp .feat { min-height: 560px; padding-top: 110px; } .grp .feat .seal { top: 26px; width: 54px; height: 54px; } }
   .jump-bar { margin-bottom: 14px; }
   .feat .cover { position: absolute; inset: 0; z-index: 0; border-radius: inherit; }
   .feat > :not(.fimg):not(.cover) { position: relative; z-index: 1; }

@@ -2,17 +2,24 @@
 import '../styles/global.css';
 import { SITE } from '../lib/site';
 import { CITIES } from '../data/cities';
+import { imageObjectLd } from '../lib/routes';
 
 interface Props {
   title: string; desc: string; path?: string;
   preload?: { href: string; as: string; type?: string; media?: string }[];
   ld?: Record<string, unknown>[];   // extra JSON-LD nodes for this page (BreadcrumbList, Service, FAQPage…)
   image?: string;                   // absolute or root-relative OG image
+  imageWidth?: number; imageHeight?: number;
+  imageCaption?: string;            // og:image:alt + ImageObject caption
   noindex?: boolean;
 }
-const { title, desc, path = Astro.url.pathname, preload = [], ld: extra = [], image = '/og/og-default.jpg', noindex = false } = Astro.props;
+const { title, desc, path = Astro.url.pathname, preload = [], ld: extra = [], image = '/og/og-default.jpg', imageWidth = 1200, imageHeight = 630, imageCaption, noindex = false } = Astro.props;
 const ogImage = new URL(image, SITE.url).href;
 const canonical = new URL(path, SITE.url).href;
+const logoUrl = `${SITE.url}/brand/emblem-512.png`;
+const caption = imageCaption ?? title;
+// SEO round from tayfaldiafa (rounds 12–14): WebPage + primaryImageOfPage ImageObject with rights fields on every page.
+const primaryImage = imageObjectLd({ id: `${canonical}#primaryimage`, url: ogImage, width: imageWidth, height: imageHeight, caption });
 
 const A = SITE.address;
 const ld = {
@@ -35,18 +42,23 @@ const ld = {
       alternateName: [SITE.name, SITE.nameEn],
       url: SITE.url,
       telephone: `+${SITE.phoneIntl}`,
-      image: `${SITE.url}/brand/emblem-512.png`,
-      logo: `${SITE.url}/brand/emblem-512.png`,
+      image: Array.from(new Set([ogImage, `${SITE.url}/og/og-default.jpg`, logoUrl])),
+      logo: imageObjectLd({ id: `${SITE.url}/#logo`, url: logoUrl, width: 512, height: 512, caption: SITE.fullName }),
       foundingDate: String(SITE.since),
       priceRange: '$$',
       parentOrganization: { '@id': `${SITE.url}/#miqaf` },
       address: { '@type': 'PostalAddress', streetAddress: A.street, addressLocality: A.city, addressRegion: A.region, postalCode: A.postal, addressCountry: A.country },
       geo: { '@type': 'GeoCoordinates', latitude: SITE.geo.lat, longitude: SITE.geo.lng },
       areaServed: CITIES.map((c) => ({ '@type': 'City', name: c.name })),
+      contactPoint: { '@type': 'ContactPoint', telephone: `+${SITE.phoneIntl}`, contactType: 'customer service', areaServed: 'SA', availableLanguage: ['Arabic'] },
+      openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: '00:00', closes: '23:59' }],
       knowsLanguage: ['ar'],
       sameAs: SITE.socials.map((s) => s.url),
     },
-    { '@type': 'WebSite', '@id': `${SITE.url}/#site`, url: SITE.url, name: SITE.fullName, inLanguage: 'ar-SA', publisher: { '@id': `${SITE.url}/#business` } },
+    { '@type': 'WebSite', '@id': `${SITE.url}/#site`, url: SITE.url, name: SITE.fullName, alternateName: [SITE.name, SITE.nameEn], inLanguage: 'ar-SA', publisher: { '@id': `${SITE.url}/#business` } },
+    primaryImage,
+    { '@type': 'WebPage', '@id': `${canonical}#webpage`, url: canonical, name: title, description: desc, inLanguage: 'ar-SA',
+      isPartOf: { '@id': `${SITE.url}/#site` }, about: { '@id': `${SITE.url}/#business` }, primaryImageOfPage: { '@id': `${canonical}#primaryimage` }, thumbnailUrl: ogImage },
     ...extra,
   ],
 };
@@ -61,7 +73,12 @@ const ld = {
   <link rel="canonical" href={canonical} />
   <link rel="alternate" hreflang="ar-SA" href={canonical} />
   <link rel="alternate" hreflang="x-default" href={canonical} />
-  {noindex ? <meta name="robots" content="noindex, follow" /> : <meta name="robots" content="index, follow, max-image-preview:large" />}
+  {noindex ? <meta name="robots" content="noindex, follow" /> : (
+    <>
+      <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+      <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    </>
+  )}
   <meta name="theme-color" content="#0a0c11" />
   <meta name="color-scheme" content="dark" />
   <meta name="format-detection" content="telephone=no" />
@@ -79,8 +96,13 @@ const ld = {
   <meta property="og:description" content={desc} />
   <meta property="og:url" content={canonical} />
   <meta property="og:image" content={ogImage} />
-  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:width" content={String(imageWidth)} />
+  <meta property="og:image:height" content={String(imageHeight)} />
+  <meta property="og:image:alt" content={caption} />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={desc} />
+  <meta name="twitter:image" content={ogImage} />
   <script is:inline>document.documentElement.classList.add('js')</script>
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
 </head>

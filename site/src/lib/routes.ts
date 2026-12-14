@@ -32,6 +32,28 @@ export const HOME_CRUMB: Crumb = { name: 'الرئيسية', href: '/' };
 
 export const abs = (p: string) => new URL(p, SITE.url).href;
 
+/** Licensable-image fields (Google Search Central) — same values are embedded as XMP in built photos (scripts/embed-image-rights.mjs). */
+export const IMAGE_RIGHTS = {
+  creator: { '@type': 'Organization', name: SITE.fullName },
+  creditText: `${SITE.fullName} — جدة`,
+  copyrightNotice: `© ${SITE.fullName}. جميع الحقوق محفوظة.`,
+  license: `${SITE.url}/privacy/#image-rights`,
+  acquireLicensePage: `${SITE.url}/contact/`,
+} as const;
+
+export const imageObjectLd = (o: { url: string; id?: string; caption?: string; width?: number; height?: number }) => {
+  const u = abs(o.url);
+  return {
+    '@type': 'ImageObject',
+    ...(o.id ? { '@id': o.id } : {}),
+    url: u, contentUrl: u,
+    ...(o.caption ? { caption: o.caption } : {}),
+    ...(o.width ? { width: o.width } : {}),
+    ...(o.height ? { height: o.height } : {}),
+    ...IMAGE_RIGHTS,
+  };
+};
+
 export const crumbsLd = (c: Crumb[]) => ({
   '@type': 'BreadcrumbList',
   itemListElement: c.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, item: abs(x.href) })),
