@@ -5,7 +5,7 @@ updated: 2026-12-14
 ## المتبقي بالتفصيل
 - انظر `REMAINING.md` (آخر تحديث 2026-12-03).
 ## قيد العمل
-- **[2026-12-14] ✅ النشر التلقائي:** كل push على `main` ← `deploy-pages.yml` ← مشروع Cloudflare Pages `migaaf` ← https://migaaf.com (مثل طيف). المشروع القديم `abu-hassan-v2` محذوف.
+- **[2026-12-14] ✅ النشر التلقائي:** كل push على `main` ← `deploy-pages.yml` ← مشروع Cloudflare Pages `migaaf` ← https://migaaf.com (مثل طيف). ⚠ يتطلب أن يحمل توكن GitHub (`CLOUDFLARE_API_TOKEN`) صلاحية Cloudflare Pages: Edit — مفقودة حالياً. المشروع القديم `abu-hassan-v2` بلا دومين، يُحذف بعد نجاح أول نشر تلقائي. البريد: info@migaaf.com ← migaafevent@gmail.com (Email Routing) + SPF يشمل Google + DMARC p=none.
 - **[2026-12-14] خطة المرحلة 3 مكتوبة** (`docs/plan/round-3-phase3-plan.md`): 155 صورة جديدة (100 معتمدة)، الشركاء الكبار فقط، حماية الصور، الهيكلية. ⚠ نتيجة Gemini 02 (السيو) لم تصل — المجلد فاضي.
 - **الجولة 3 — المرحلة 2 ✅ (2026-12-14):** الهوية الجديدة، الهيدر/القائمة بهيكل طيف، الفوتر، الشعارات، إزالة الممنوعات والفيديو. **التالي — المرحلة 3:** صور أجزاء 01–10 (بانتظار نتائج Gemini 01)، 15 مشروباً، 8 مجموعات أزياء، 16 شريكاً + قسم كبار الشخصيات، صفحات جديدة (Gemini 02/03). ⚠ الدومين غير محجوز: `site/site.config.mjs` مؤقت.
 - [2026-12-14] **النشر التلقائي + صندوق المطوّر يعملان:** كل push على main ينشر `abu-hassan-v2.pages.dev`، والمطوّر بدون GitHub يرفع باتش إلى `incoming` فيُطبّق ويُنشر خلال دورة 5 دقائق (`docs/runbooks/developer-inbox.md`)
