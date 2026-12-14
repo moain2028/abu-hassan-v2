@@ -14,7 +14,7 @@
 """
 import csv, hashlib, re, sys, json
 from pathlib import Path
-from PIL import Image, ImageOps, ImageFilter
+from PIL import ImageEnhance, Image, ImageOps, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[2]
 SRC = Path(sys.argv[1] if len(sys.argv) > 1 else '/tmp/parts/x')
@@ -107,6 +107,11 @@ def main():
         if cat in ('vip', 'tawthiq') or 'dark' in issues:
             im = ImageOps.autocontrast(im, cutoff=1, preserve_tone=True)
             im = im.filter(ImageFilter.UnsharpMask(radius=1.2, percent=60, threshold=3))
+        else:
+            # تحسين خفيف وطبيعي لكل الصور (قرار المالك 2026-12-14: «حسّنها شي بسيط، أهم شي واقعي») — بلا ذكاء اصطناعي
+            im = ImageOps.autocontrast(im, cutoff=0.4, preserve_tone=True)
+            im = ImageEnhance.Color(im).enhance(1.04)
+            im = im.filter(ImageFilter.UnsharpMask(radius=1.0, percent=40, threshold=3))
         w, hh = im.size
         if max(w, hh) > MAXSIDE:
             k = MAXSIDE / max(w, hh); im = im.resize((round(w * k), round(hh * k)), Image.LANCZOS); w, hh = im.size
