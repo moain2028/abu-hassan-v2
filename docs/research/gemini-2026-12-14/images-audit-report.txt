@@ -1,0 +1,1185 @@
+﻿التقرير الشامل للجرد والتدقيق البصري لصور الحزمة v2 (الأجزاء 01 إلى 10)
+ملخص تنفيذي وإحصائيات الفحص البصري
+* إجمالي ملفات الصور المفحوصة في الأجزاء (01–10): 619 ملف صورة (بالإضافة إلى 7 ملفات _MISSING_PHOTO_REQUEST.txt وملف partners-report.json غير صوري).
+
+
+* عدد الصور الفريدة فعلياً (بعد فحص البصمة MD5): 257 صورة فريدة (211 صورة فوتوغرافية + 21 ملف حزمة الهوية المعتمدة v2 + 25 شعار شريك رسمي).
+
+
+* نتيجة التصفية (keep): 195 ملف معتمد للنشر (yes) · 38 ملف للمراجعة (review) · 386 ملف مستبعد (no، أغلبها نسخ مكررة بين المجلدات بواقع 373 نسخة مكررة + صور بها شعار قديم أو لافتات جهات مستبعدة أو شرائط جوال).
+
+
+* الصور الصالحة كغلاف/هيرو أفقي 16:9 (hero_ok=yes): 48 صورة فريدة عالية الجودة.
+(أ) أفضل 3 صور لكل مجلد فرعي (مرتّبة تنازلياً)
+01-uniforms/01-men-daglah-black (إجمالي الملفات: 10)
+1. 01-uniforms/01-men-daglah-black/msg_270-host-black-daglah-pouring-herbal-tea-cart.webp — صب الشاي بالدقلة السوداء (تقييم: 5/5 · صالحة للهيرو)
+
+
+2. 01-uniforms/01-men-daglah-black/msg_97-host-black-daglah-drinks-cart.webp — عربة الضيافة بالدقلة السوداء (تقييم: 5/5 · صالحة للهيرو)
+
+
+3. 01-uniforms/01-men-daglah-black/men-daglah-sky-blue-fifa.webp — ضيافة كأس العالم للأندية 2023 (تقييم: 4/5)
+01-uniforms/02-men-zaboon-hijazi (إجمالي الملفات: 11)
+1. 01-uniforms/02-men-zaboon-hijazi/men-zaboon-gold-saudi-flag.webp — الزبون الحجازي الذهبي الرسمي (تقييم: 5/5 · صالحة للهيرو)
+
+
+2. 01-uniforms/02-men-zaboon-hijazi/msg_202-large-team-traditional-zaboon-night-event.webp — طاقم الزبون في مؤتمر مسائي (تقييم: 4/5 · صالحة للهيرو)
+
+
+3. 01-uniforms/02-men-zaboon-hijazi/msg_183-photo-of-framed-screen-team-zaboon.webp — طاقم الزبون الحجازي العنابي (تقييم: 4/5 · صالحة للهيرو)
+01-uniforms/03-men-thobe-vest (إجمالي الملفات: 9)
+1. 01-uniforms/03-men-thobe-vest/msg_202-large-team-traditional-zaboon-night-event.webp — طاقم الزبون في مؤتمر مسائي (تقييم: 4/5 · صالحة للهيرو · (النسخة الأصلية في 01-uniforms/02-men-zaboon-hijazi))
+
+
+2. 01-uniforms/03-men-thobe-vest/msg_103-host-burgundy-zaboon-service-robot-expo.webp — ضيافة المعارض بالزبون العنابي (تقييم: 4/5 · (النسخة الأصلية في 01-uniforms/02-men-zaboon-hijazi))
+
+
+3. 01-uniforms/03-men-thobe-vest/msg_105-host-burgundy-zaboon-ministry-of-hajj-4x5.webp — الزبون العنابي بفعالية الحج (تقييم: 4/5 · (النسخة الأصلية في 01-uniforms/02-men-zaboon-hijazi))
+01-uniforms/04-men-formal-bisht (إجمالي الملفات: 2)
+1. 01-uniforms/04-men-formal-bisht/msg_199-official-team-cream-bisht.webp — الطاقم الرسمي حول عربة الدلال (تقييم: 4/5)
+
+
+2. 01-uniforms/04-men-formal-bisht/men-formal-black-bisht-office-01.webp — البشت الأسود الرسمي للمكاتب (تقييم: 3/5)
+01-uniforms/05-women-sage-green (إجمالي الملفات: 5)
+1. 01-uniforms/05-women-sage-green/msg_82-hostess-sage-dress-gold-tea-tray.webp — بيالات الشاي بالزي الزيتي (تقييم: 5/5)
+
+
+2. 01-uniforms/05-women-sage-green/msg_115-hostess-sage-dress-tea-tray-badge-4x5.webp — صينية الشاي بالزي الزيتي (تقييم: 5/5)
+
+
+3. 01-uniforms/05-women-sage-green/msg_112-hostesses-cream-sage-dresses-hall-wide.webp — الزي النسائي الزيتي والسكرّي (تقييم: 4/5 · صالحة للهيرو)
+01-uniforms/06-women-cream-beige-gold (إجمالي الملفات: 14)
+1. 01-uniforms/06-women-cream-beige-gold/women-beige-gold-dress-juices.webp — تقديم العصائر بالزي البيج الذهبي (تقييم: 5/5 · صالحة للهيرو)
+
+
+2. 01-uniforms/06-women-cream-beige-gold/msg_88-three-hostesses-cream-uniforms-trays.webp — ثلاث قهوجيات بالزي السكرّي (تقييم: 5/5 · صالحة للهيرو)
+
+
+3. 01-uniforms/06-women-cream-beige-gold/msg_82-hostess-sage-dress-gold-tea-tray.webp — بيالات الشاي بالزي الزيتي (تقييم: 5/5 · (النسخة الأصلية في 01-uniforms/05-women-sage-green))
+01-uniforms/07-women-white-black-shawl (إجمالي الملفات: 3)
+1. 01-uniforms/07-women-white-black-shawl/women-white-dress-black-shawl-juices.webp — تقديم العصائر بالفستان الأبيض (تقييم: 4/5)
+
+
+2. 01-uniforms/07-women-white-black-shawl/msg_311-two-female-servers-black-vests-white-shirts.webp — مضيفتان بالسديري الأسود الرسمي (تقييم: 3/5 · (تحتاج مراجعة) · (النسخة الأصلية في 01-uniforms/08-women-formal-pantsuits))
+
+
+3. 01-uniforms/07-women-white-black-shawl/msg_312-five-female-servers-uniform-black-vests.webp — طاقم المضيفات بالبدلة الرسمية (تقييم: 2/5 · (تحتاج مراجعة))
+01-uniforms/08-women-formal-pantsuits (إجمالي الملفات: 7)
+1. 01-uniforms/08-women-formal-pantsuits/women-black-suit-red-polo-real-01.webp — تقديم العصائر بالبدلة الرسمية (تقييم: 4/5)
+
+
+2. 01-uniforms/08-women-formal-pantsuits/women-black-suit-red-polo-real-02.webp — مضيفة بالبدلة السوداء الرسمية (تقييم: 3/5)
+
+
+3. 01-uniforms/08-women-formal-pantsuits/catalog-suit-01-black-vest-white-shirt-scarf.webp — نموذج بدلة رسمية بسديري أسود (تقييم: 2/5 · (تحتاج مراجعة))
+02-men-services/01-qahwaji-sababeen-mubashireen (إجمالي الملفات: 20)
+1. 02-men-services/01-qahwaji-sababeen-mubashireen/msg_270-host-black-daglah-pouring-herbal-tea-cart.webp — صب الشاي بالدقلة السوداء (تقييم: 5/5 · صالحة للهيرو · (النسخة الأصلية في 01-uniforms/01-men-daglah-black))
+
+
+2. 02-men-services/01-qahwaji-sababeen-mubashireen/msg_97-host-black-daglah-drinks-cart.webp — عربة الضيافة بالدقلة السوداء (تقييم: 5/5 · صالحة للهيرو · (النسخة الأصلية في 01-uniforms/01-men-daglah-black))
+
+
+3. 02-men-services/01-qahwaji-sababeen-mubashireen/msg_82-hostess-sage-dress-gold-tea-tray.webp — بيالات الشاي بالزي الزيتي (تقييم: 5/5 · (النسخة الأصلية في 01-uniforms/05-women-sage-green))
+02-men-services/02-zamzam-water-service (إجمالي الملفات: 2)
+1. 02-men-services/02-zamzam-water-service/zamzam-server-hijazi-real-01.webp — سقّاء زمزم بالزي الحجازي (تقييم: 4/5)
+02-men-services/03-official-vip-protocol-team (إجمالي الملفات: 18)
+1. 02-men-services/03-official-vip-protocol-team/msg_289-grand-ballroom-vip-rows-chandeliers.webp — قاعة مؤتمرات بكراسي كبار الشخصيات (تقييم: 5/5 · (النسخة الأصلية في 05-equipment-and-setups/05-offices-camps-conferences-setup))
+
+
+2. 02-men-services/03-official-vip-protocol-team/msg_102-five-hosts-white-thobe-red-shumagh-dallahs.webp — خمسة قهوجيين بالدلال الذهبية (تقييم: 4/5 · صالحة للهيرو · (النسخة الأصلية في 02-men-services/01-qahwaji-sababeen-mubashireen))
+
+
+3. 02-men-services/03-official-vip-protocol-team/msg_185-king-abdullah-medical-complex-award-handover.webp — استلام درع مجمع الملك عبدالله الطبي (تقييم: 4/5 · صالحة للهيرو · (النسخة الأصلية في 07-partners-and-proof/02-event-proof-awards-guinness))
+02-men-services/04-safarjia-food-servers (إجمالي الملفات: 1)
+1. 02-men-services/04-safarjia-food-servers/formal-vest-host-mabkhara-real.webp — مباشر بالسديري الأسود الرسمي (تقييم: 3/5 · (النسخة الأصلية في 01-uniforms/03-men-thobe-vest))
+03-women-services/01-qahwajiyat-sababat-team (إجمالي الملفات: 17)
+1. 03-women-services/01-qahwajiyat-sababat-team/msg_123-two-hostesses-beige-uniform-dallah-chocolate.webp — ضيافة القهوة والشوكولاتة بالزي البيج (تقييم: 5/5 · صالحة للهيرو)
+
+
+2. 03-women-services/01-qahwajiyat-sababat-team/msg_88-three-hostesses-cream-uniforms-trays.webp — ثلاث قهوجيات بالزي السكرّي (تقييم: 5/5 · صالحة للهيرو · (النسخة الأصلية في 01-uniforms/06-women-cream-beige-gold))
+
+
+3. 03-women-services/01-qahwajiyat-sababat-team/msg_82-hostess-sage-dress-gold-tea-tray.webp — بيالات الشاي بالزي الزيتي (تقييم: 5/5 · (النسخة الأصلية في 01-uniforms/05-women-sage-green))
+03-women-services/02-women-coffee-tea-juices (إجمالي الملفات: 14)
+1. 03-women-services/02-women-coffee-tea-juices/women-juice-service-team.webp — تقديم العصائر بالزي البيج الذهبي (تقييم: 5/5 · صالحة للهيرو · (النسخة الأصلية في 01-uniforms/06-women-cream-beige-gold))
+
+
+2. 03-women-services/02-women-coffee-tea-juices/msg_88-three-hostesses-cream-uniforms-trays.webp — ثلاث قهوجيات بالزي السكرّي (تقييم: 5/5 · صالحة للهيرو · (النسخة الأصلية في 01-uniforms/06-women-cream-beige-gold))
+
+
+3. 03-women-services/02-women-coffee-tea-juices/msg_123-two-hostesses-beige-uniform-dallah-chocolate.webp — ضيافة القهوة والشوكولاتة بالزي البيج (تقييم: 5/5 · صالحة للهيرو · (النسخة الأصلية في 01-uniforms/06-women-cream-beige-gold))
+03-women-services/03-abaya-corner (إجمالي الملفات: 1)
+1. 03-women-services/03-abaya-corner/abaya-corner-luxury-rack-cards.webp — ركن العبايات وتنسيق الاستقبال (تقييم: 4/5)
+03-women-services/04-phone-check-privacy (إجمالي الملفات: 1)
+1. 03-women-services/04-phone-check-privacy/phone-check-scanner-bags-real.webp — تفتيش وحفظ الجوالات للخصوصية (تقييم: 4/5)
+03-women-services/05-reception-mabkhara-oud (إجمالي الملفات: 14)
+1. 03-women-services/05-reception-mabkhara-oud/msg_298-burgundy-sadu-floor-majlis-large-incense-burner.webp — ركن السدو وبيت الشعر التراثي (تقييم: 5/5 · صالحة للهيرو · (النسخة الأصلية في 05-equipment-and-setups/03-popular-corner-sadu-tents))
+
+
+2. 03-women-services/05-reception-mabkhara-oud/msg_297-indoor-black-tent-red-sadu-majlis-incense.webp — بيت شعر وجلسة سدو شعبية (تقييم: 5/5 · (النسخة الأصلية في 05-equipment-and-setups/03-popular-corner-sadu-tents))
+
+
+3. 03-women-services/05-reception-mabkhara-oud/msg_239-golden-dallahs-row-white-coffee-cups.webp — تجهيز الدلال الذهبية والفناجيل والمباخر (تقييم: 4/5 · صالحة للهيرو · (النسخة الأصلية في 05-equipment-and-setups/01-dallahs-finjans-trays-rental))
+03-women-services/06-post-event-cleaning (إجمالي الملفات: 1)
+1. 03-women-services/06-post-event-cleaning/client-organized-hall-msg_110-hostess-silver-stand-sweets-hall.webp — حامل شوكولاتة فضي بالقاعة (تقييم: 4/5 · صالحة للهيرو · (النسخة الأصلية في 04-offerings-food-drinks/05-chocolate-sweets-maamoul))
+04-offerings-food-drinks/01-saudi-coffee (إجمالي الملفات: 53)
+1. 04-offerings-food-drinks/01-saudi-coffee/msg_327-row-traditional-silver-gold-arabic-dallahs-bokeh.webp — دلال القهوة السعودية الذهبية والفضية (تقييم: 5/5 · صالحة للهيرو)
+
+
+2. 04-offerings-food-drinks/01-saudi-coffee/msg_255-silver-serving-cart-four-dallahs-trays.webp — عربة تقديم فضية بأربع دلال (تقييم: 5/5 · صالحة للهيرو · (النسخة الأصلية في 05-equipment-and-setups/02-serving-trolleys-mobile-tables))
+
+
+3. 04-offerings-food-drinks/01-saudi-coffee/msg_293-grand-wedding-hall-black-aisle-crystal-chandelier-wide.webp — قاعة أفراح بثريات كريستال فاخرة (تقييم: 5/5 · صالحة للهيرو · (النسخة الأصلية في 05-equipment-and-setups/04-kosha-and-wedding-halls))
+04-offerings-food-drinks/02-hot-drinks-tea-karak-turkish (إجمالي الملفات: 34)
+1. 04-offerings-food-drinks/02-hot-drinks-tea-karak-turkish/msg_85-gold-tray-amber-yellow-tea-glasses.webp — بيالات الشاي الأحمر والزنجبيل (تقييم: 5/5 · صالحة للهيرو)
+
+
+2. 04-offerings-food-drinks/02-hot-drinks-tea-karak-turkish/msg_255-silver-serving-cart-four-dallahs-trays.webp — عربة تقديم فضية بأربع دلال (تقييم: 5/5 · صالحة للهيرو · (النسخة الأصلية في 05-equipment-and-setups/02-serving-trolleys-mobile-tables))
+
+
+3. 04-offerings-food-drinks/02-hot-drinks-tea-karak-turkish/msg_88-three-hostesses-cream-uniforms-trays.webp — ثلاث قهوجيات بالزي السكرّي (تقييم: 5/5 · صالحة للهيرو · (النسخة الأصلية في 01-uniforms/06-women-cream-beige-gold))
+04-offerings-food-drinks/03-cold-drinks-juices-karkadeh (إجمالي الملفات: 11)
+1. 04-offerings-food-drinks/03-cold-drinks-juices-karkadeh/karkadeh-ahlan-wide-hd.webp — كؤوس الكركديه الترحيبية بالورد (تقييم: 5/5 · صالحة للهيرو)
+
+
+2. 04-offerings-food-drinks/03-cold-drinks-juices-karkadeh/fresh-mango-orange-juices-hostesses.webp — تقديم العصائر بالزي البيج الذهبي (تقييم: 5/5 · صالحة للهيرو · (النسخة الأصلية في 01-uniforms/06-women-cream-beige-gold))
+
+
+3. 04-offerings-food-drinks/03-cold-drinks-juices-karkadeh/msg_111-three-hosts-white-gold-thobes-dispensers.webp — ركن المشروبات بالثوب والدقلة الذهبية (تقييم: 4/5 · صالحة للهيرو · (النسخة الأصلية في 02-men-services/01-qahwaji-sababeen-mubashireen))
+04-offerings-food-drinks/04-dates-stuffed-and-plain (إجمالي الملفات: 23)
+1. 04-offerings-food-drinks/04-dates-stuffed-and-plain/msg_313-royal-ballroom-ivory-blue-vip-seating-chandeliers.webp — قاعة مؤتمرات ملكية بثريات فخمة (تقييم: 5/5 · صالحة للهيرو · (النسخة الأصلية في 05-equipment-and-setups/05-offices-camps-conferences-setup))
+
+
+2. 04-offerings-food-drinks/04-dates-stuffed-and-plain/msg_269-traditional-sadu-popular-corner-copper-dallahs.webp — الركن الشعبي بالسدو والدلال النحاسية (تقييم: 5/5 · صالحة للهيرو · (النسخة الأصلية في 05-equipment-and-setups/03-popular-corner-sadu-tents))
+
+
+3. 04-offerings-food-drinks/04-dates-stuffed-and-plain/msg_288-conference-hall-ivory-vip-seating-wide.webp — مقاعد كبار الشخصيات للمؤتمرات (تقييم: 5/5 · صالحة للهيرو · (النسخة الأصلية في 05-equipment-and-setups/05-offices-camps-conferences-setup))
+04-offerings-food-drinks/05-chocolate-sweets-maamoul (إجمالي الملفات: 21)
+1. 04-offerings-food-drinks/05-chocolate-sweets-maamoul/tiered-silver-sweets-tray-clean.webp — حامل تمور ومكسرات وشاي أعشاب (تقييم: 5/5 · صالحة للهيرو)
+
+
+2. 04-offerings-food-drinks/05-chocolate-sweets-maamoul/msg_274-long-popular-corner-buffet-sadu-table.webp — بوفيه الركن الشعبي بالسدو الأحمر (تقييم: 5/5 · صالحة للهيرو)
+
+
+3. 04-offerings-food-drinks/05-chocolate-sweets-maamoul/msg_269-traditional-sadu-popular-corner-copper-dallahs.webp — الركن الشعبي بالسدو والدلال النحاسية (تقييم: 5/5 · صالحة للهيرو · (النسخة الأصلية في 05-equipment-and-setups/03-popular-corner-sadu-tents))
+04-offerings-food-drinks/06-popular-traditional-food (إجمالي الملفات: 6)
+1. 04-offerings-food-drinks/06-popular-traditional-food/msg_273-traditional-saudi-bread-ghee-sadu-platter.webp — خبز شعبي بالسمن البري والعسل (تقييم: 4/5 · صالحة للهيرو)
+
+
+2. 04-offerings-food-drinks/06-popular-traditional-food/msg_258-white-thermal-food-pots-traditional-dishes.webp — أطباق الجريش والأكلات الشعبية الساخنة (تقييم: 4/5 · صالحة للهيرو)
+
+
+3. 04-offerings-food-drinks/06-popular-traditional-food/sadu-traditional-food-buffet-01.webp — ركن الأكلات الشعبية بالسدو (تقييم: 3/5)
+04-offerings-food-drinks/07-buffet-appetizers-banquets (إجمالي الملفات: 9)
+1. 04-offerings-food-drinks/07-buffet-appetizers-banquets/gold-chafing-buffet-clean-01.webp — بوفيه فاخر بمجسم الحصان الذهبي (تقييم: 5/5 · صالحة للهيرو)
+
+
+2. 04-offerings-food-drinks/07-buffet-appetizers-banquets/gold-chafing-buffet-clean-02.webp — طاولة البوفيه الملكي والضيافة (تقييم: 5/5 · صالحة للهيرو)
+
+
+3. 04-offerings-food-drinks/07-buffet-appetizers-banquets/msg_88-three-hostesses-cream-uniforms-trays.webp — ثلاث قهوجيات بالزي السكرّي (تقييم: 5/5 · صالحة للهيرو · (النسخة الأصلية في 01-uniforms/06-women-cream-beige-gold))
+04-offerings-food-drinks/08-corporate-coffee-break (إجمالي الملفات: 5)
+1. 04-offerings-food-drinks/08-corporate-coffee-break/msg_288-conference-hall-ivory-vip-seating-wide.webp — مقاعد كبار الشخصيات للمؤتمرات (تقييم: 5/5 · صالحة للهيرو · (النسخة الأصلية في 05-equipment-and-setups/05-offices-camps-conferences-setup))
+
+
+2. 04-offerings-food-drinks/08-corporate-coffee-break/msg_202-large-team-traditional-zaboon-night-event.webp — طاقم الزبون في مؤتمر مسائي (تقييم: 4/5 · صالحة للهيرو · (النسخة الأصلية في 01-uniforms/02-men-zaboon-hijazi))
+
+
+3. 04-offerings-food-drinks/08-corporate-coffee-break/corporate-bisht-coffee-service.webp — البشت الأسود الرسمي للمكاتب (تقييم: 3/5 · (النسخة الأصلية في 01-uniforms/04-men-formal-bisht))
+04-offerings-food-drinks/09-guest-gifts-and-florals (إجمالي الملفات: 14)
+1. 04-offerings-food-drinks/09-guest-gifts-and-florals/msg_292-luxury-wedding-hall-ivory-sofas-purple-florals.webp — تنسيق قاعة أفراح بالورد البنفسجي (تقييم: 5/5 · صالحة للهيرو · (النسخة الأصلية في 05-equipment-and-setups/04-kosha-and-wedding-halls))
+
+
+2. 04-offerings-food-drinks/09-guest-gifts-and-florals/msg_301-symmetrical-wedding-hall-ivory-dusty-rose-kosha.webp — تنسيق قاعة أفراح وردي وعاجي (تقييم: 5/5 · صالحة للهيرو · (النسخة الأصلية في 05-equipment-and-setups/04-kosha-and-wedding-halls))
+
+
+3. 04-offerings-food-drinks/09-guest-gifts-and-florals/msg_309-wedding-hall-white-drapes-chandeliers-floral-arch.webp — تنسيق سقف وكوشة قاعة أفراح (تقييم: 4/5 · صالحة للهيرو · (النسخة الأصلية في 05-equipment-and-setups/04-kosha-and-wedding-halls))
+05-equipment-and-setups/01-dallahs-finjans-trays-rental (إجمالي الملفات: 55)
+1. 05-equipment-and-setups/01-dallahs-finjans-trays-rental/gold-dallah-finjan-trays-clean-02.webp — تجهيز الدلال والفناجيل والبيالات الذهبية (تقييم: 5/5 · صالحة للهيرو)
+
+
+2. 05-equipment-and-setups/01-dallahs-finjans-trays-rental/msg_255-silver-serving-cart-four-dallahs-trays.webp — عربة تقديم فضية بأربع دلال (تقييم: 5/5 · صالحة للهيرو · (النسخة الأصلية في 05-equipment-and-setups/02-serving-trolleys-mobile-tables))
+
+
+3. 05-equipment-and-setups/01-dallahs-finjans-trays-rental/msg_298-burgundy-sadu-floor-majlis-large-incense-burner.webp — ركن السدو وبيت الشعر التراثي (تقييم: 5/5 · صالحة للهيرو · (النسخة الأصلية في 05-equipment-and-setups/03-popular-corner-sadu-tents))
+05-equipment-and-setups/02-serving-trolleys-mobile-tables (إجمالي الملفات: 6)
+1. 05-equipment-and-setups/02-serving-trolleys-mobile-tables/msg_255-silver-serving-cart-four-dallahs-trays.webp — عربة تقديم فضية بأربع دلال (تقييم: 5/5 · صالحة للهيرو)
+
+
+2. 05-equipment-and-setups/02-serving-trolleys-mobile-tables/msg_270-host-black-daglah-pouring-herbal-tea-cart.webp — صب الشاي بالدقلة السوداء (تقييم: 5/5 · صالحة للهيرو · (النسخة الأصلية في 01-uniforms/01-men-daglah-black))
+
+
+3. 05-equipment-and-setups/02-serving-trolleys-mobile-tables/msg_97-host-black-daglah-drinks-cart.webp — عربة الضيافة بالدقلة السوداء (تقييم: 5/5 · صالحة للهيرو · (النسخة الأصلية في 01-uniforms/01-men-daglah-black))
+05-equipment-and-setups/03-popular-corner-sadu-tents (إجمالي الملفات: 16)
+1. 05-equipment-and-setups/03-popular-corner-sadu-tents/msg_298-burgundy-sadu-floor-majlis-large-incense-burner.webp — ركن السدو وبيت الشعر التراثي (تقييم: 5/5 · صالحة للهيرو)
+
+
+2. 05-equipment-and-setups/03-popular-corner-sadu-tents/msg_269-traditional-sadu-popular-corner-copper-dallahs.webp — الركن الشعبي بالسدو والدلال النحاسية (تقييم: 5/5 · صالحة للهيرو)
+
+
+3. 05-equipment-and-setups/03-popular-corner-sadu-tents/msg_271-sadu-popular-corner-wide-copper-vessels.webp — واجهة الركن الشعبي التراثي (تقييم: 5/5 · صالحة للهيرو)
+05-equipment-and-setups/04-kosha-and-wedding-halls (إجمالي الملفات: 30)
+1. 05-equipment-and-setups/04-kosha-and-wedding-halls/msg_292-luxury-wedding-hall-ivory-sofas-purple-florals.webp — تنسيق قاعة أفراح بالورد البنفسجي (تقييم: 5/5 · صالحة للهيرو)
+
+
+2. 05-equipment-and-setups/04-kosha-and-wedding-halls/msg_293-grand-wedding-hall-black-aisle-crystal-chandelier-wide.webp — قاعة أفراح بثريات كريستال فاخرة (تقييم: 5/5 · صالحة للهيرو)
+
+
+3. 05-equipment-and-setups/04-kosha-and-wedding-halls/msg_301-symmetrical-wedding-hall-ivory-dusty-rose-kosha.webp — تنسيق قاعة أفراح وردي وعاجي (تقييم: 5/5 · صالحة للهيرو)
+05-equipment-and-setups/05-offices-camps-conferences-setup (إجمالي الملفات: 14)
+1. 05-equipment-and-setups/05-offices-camps-conferences-setup/msg_313-royal-ballroom-ivory-blue-vip-seating-chandeliers.webp — قاعة مؤتمرات ملكية بثريات فخمة (تقييم: 5/5 · صالحة للهيرو)
+
+
+2. 05-equipment-and-setups/05-offices-camps-conferences-setup/msg_288-conference-hall-ivory-vip-seating-wide.webp — مقاعد كبار الشخصيات للمؤتمرات (تقييم: 5/5 · صالحة للهيرو)
+
+
+3. 05-equipment-and-setups/05-offices-camps-conferences-setup/msg_298-burgundy-sadu-floor-majlis-large-incense-burner.webp — ركن السدو وبيت الشعر التراثي (تقييم: 5/5 · صالحة للهيرو · (النسخة الأصلية في 05-equipment-and-setups/03-popular-corner-sadu-tents))
+05-equipment-and-setups/06-hospitality-corners-counters (إجمالي الملفات: 11)
+1. 05-equipment-and-setups/06-hospitality-corners-counters/gold-horse-hospitality-table-clean-01.webp — بوفيه فاخر بمجسم الحصان الذهبي (تقييم: 5/5 · صالحة للهيرو · (النسخة الأصلية في 04-offerings-food-drinks/07-buffet-appetizers-banquets))
+
+
+2. 05-equipment-and-setups/06-hospitality-corners-counters/gold-horse-hospitality-table-clean-02.webp — طاولة البوفيه الملكي والضيافة (تقييم: 5/5 · صالحة للهيرو · (النسخة الأصلية في 04-offerings-food-drinks/07-buffet-appetizers-banquets))
+
+
+3. 05-equipment-and-setups/06-hospitality-corners-counters/gold-hospitality-display-closeup.webp — حامل تمور ومكسرات وشاي أعشاب (تقييم: 5/5 · صالحة للهيرو · (النسخة الأصلية في 04-offerings-food-drinks/04-dates-stuffed-and-plain))
+06-occasions-and-events/01-weddings-and-milkah (إجمالي الملفات: 25)
+1. 06-occasions-and-events/01-weddings-and-milkah/msg_292-luxury-wedding-hall-ivory-sofas-purple-florals.webp — تنسيق قاعة أفراح بالورد البنفسجي (تقييم: 5/5 · صالحة للهيرو · (النسخة الأصلية في 05-equipment-and-setups/04-kosha-and-wedding-halls))
+
+
+2. 06-occasions-and-events/01-weddings-and-milkah/msg_293-grand-wedding-hall-black-aisle-crystal-chandelier-wide.webp — قاعة أفراح بثريات كريستال فاخرة (تقييم: 5/5 · صالحة للهيرو · (النسخة الأصلية في 05-equipment-and-setups/04-kosha-and-wedding-halls))
+
+
+3. 06-occasions-and-events/01-weddings-and-milkah/msg_301-symmetrical-wedding-hall-ivory-dusty-rose-kosha.webp — تنسيق قاعة أفراح وردي وعاجي (تقييم: 5/5 · صالحة للهيرو · (النسخة الأصلية في 05-equipment-and-setups/04-kosha-and-wedding-halls))
+06-occasions-and-events/02-condolences-aza-hospitality (إجمالي الملفات: 1)
+1. 06-occasions-and-events/02-condolences-aza-hospitality/formal-black-bisht-respectful-service.webp — البشت الأسود الرسمي للمكاتب (تقييم: 3/5 · (النسخة الأصلية في 01-uniforms/04-men-formal-bisht))
+06-occasions-and-events/03-corporate-meetings-conferences (إجمالي الملفات: 13)
+1. 06-occasions-and-events/03-corporate-meetings-conferences/msg_313-royal-ballroom-ivory-blue-vip-seating-chandeliers.webp — قاعة مؤتمرات ملكية بثريات فخمة (تقييم: 5/5 · صالحة للهيرو · (النسخة الأصلية في 05-equipment-and-setups/05-offices-camps-conferences-setup))
+
+
+2. 06-occasions-and-events/03-corporate-meetings-conferences/msg_288-conference-hall-ivory-vip-seating-wide.webp — مقاعد كبار الشخصيات للمؤتمرات (تقييم: 5/5 · صالحة للهيرو · (النسخة الأصلية في 05-equipment-and-setups/05-offices-camps-conferences-setup))
+
+
+3. 06-occasions-and-events/03-corporate-meetings-conferences/msg_289-grand-ballroom-vip-rows-chandeliers.webp — قاعة مؤتمرات بكراسي كبار الشخصيات (تقييم: 5/5 · (النسخة الأصلية في 05-equipment-and-setups/05-offices-camps-conferences-setup))
+06-occasions-and-events/04-government-and-national-days (إجمالي الملفات: 3)
+1. 06-occasions-and-events/04-government-and-national-days/hosts-zaboon-saudi-flag.webp — الزبون الحجازي الذهبي الرسمي (تقييم: 5/5 · صالحة للهيرو · (النسخة الأصلية في 01-uniforms/02-men-zaboon-hijazi))
+
+
+2. 06-occasions-and-events/04-government-and-national-days/msg_105-host-burgundy-zaboon-ministry-of-hajj.webp — ضيافة وزارة الحج والعمرة (تقييم: 4/5 · (النسخة الأصلية في 01-uniforms/02-men-zaboon-hijazi))
+06-occasions-and-events/05-exhibitions-festivals-sports (إجمالي الملفات: 22)
+1. 06-occasions-and-events/05-exhibitions-festivals-sports/msg_181-roshn-saudi-league-ittihad-trophies.webp — توثيق تتويج دوري روشن ونادي الاتحاد (تقييم: 5/5 · (النسخة الأصلية في 07-partners-and-proof/02-event-proof-awards-guinness))
+
+
+2. 06-occasions-and-events/05-exhibitions-festivals-sports/msg_91-round-white-gold-dates-sweets-tray.webp — صينية تمور محشوة بشريط ذهبي (تقييم: 4/5 · صالحة للهيرو · (النسخة الأصلية في 04-offerings-food-drinks/04-dates-stuffed-and-plain))
+
+
+3. 06-occasions-and-events/05-exhibitions-festivals-sports/msg_102-five-hosts-white-thobe-red-shumagh-dallahs.webp — خمسة قهوجيين بالدلال الذهبية (تقييم: 4/5 · صالحة للهيرو · (النسخة الأصلية في 02-men-services/01-qahwaji-sababeen-mubashireen))
+06-occasions-and-events/06-private-gatherings-newborn (إجمالي الملفات: 17)
+1. 06-occasions-and-events/06-private-gatherings-newborn/msg_298-burgundy-sadu-floor-majlis-large-incense-burner.webp — ركن السدو وبيت الشعر التراثي (تقييم: 5/5 · صالحة للهيرو · (النسخة الأصلية في 05-equipment-and-setups/03-popular-corner-sadu-tents))
+
+
+2. 06-occasions-and-events/06-private-gatherings-newborn/msg_269-traditional-sadu-popular-corner-copper-dallahs.webp — الركن الشعبي بالسدو والدلال النحاسية (تقييم: 5/5 · صالحة للهيرو · (النسخة الأصلية في 05-equipment-and-setups/03-popular-corner-sadu-tents))
+
+
+3. 06-occasions-and-events/06-private-gatherings-newborn/msg_270-host-black-daglah-pouring-herbal-tea-cart.webp — صب الشاي بالدقلة السوداء (تقييم: 5/5 · صالحة للهيرو · (النسخة الأصلية في 01-uniforms/01-men-daglah-black))
+07-partners-and-proof/00-brand-logo-kit (إجمالي الملفات: 23)
+1. 07-partners-and-proof/00-brand-logo-kit/og-image-1200x630.png — بطاقة المشاركة الاجتماعية PNG (تقييم: 5/5 · صالحة للهيرو)
+
+
+2. 07-partners-and-proof/00-brand-logo-kit/og-image-1200x630.webp — بطاقة المشاركة الاجتماعية WebP (تقييم: 5/5 · صالحة للهيرو)
+
+
+3. 07-partners-and-proof/00-brand-logo-kit/migaaf-emblem-micromark-master.png — الأصل المعتمد للرمز المصغّر (تقييم: 5/5)
+07-partners-and-proof/01-official-clean-logos (إجمالي الملفات: 25)
+1. 07-partners-and-proof/01-official-clean-logos/leylaty-group.webp — شعار مجموعة ليلتي الرسمي (تقييم: 5/5)
+
+
+2. 07-partners-and-proof/01-official-clean-logos/ministry-of-sport.png — شعار وزارة الرياضة الرسمي (تقييم: 5/5)
+
+
+3. 07-partners-and-proof/01-official-clean-logos/saudi-binladin-group.png — شعار مجموعة بن لادن السعودية (تقييم: 5/5)
+07-partners-and-proof/02-event-proof-awards-guinness (إجمالي الملفات: 13)
+1. 07-partners-and-proof/02-event-proof-awards-guinness/msg_181-roshn-saudi-league-ittihad-trophies.webp — توثيق تتويج دوري روشن ونادي الاتحاد (تقييم: 5/5)
+
+
+2. 07-partners-and-proof/02-event-proof-awards-guinness/msg_164-abu-mohsen-guinness-world-record-certificate.webp — شهادة موسوعة غينيس لأطول مائدة (تقييم: 5/5)
+
+
+3. 07-partners-and-proof/02-event-proof-awards-guinness/msg_185-king-abdullah-medical-complex-award-handover.webp — استلام درع مجمع الملك عبدالله الطبي (تقييم: 4/5 · صالحة للهيرو)
+07-partners-and-proof/03-vip-celebrities-and-leaders (إجمالي الملفات: 19)
+1. 07-partners-and-proof/03-vip-celebrities-and-leaders/msg_168-manager-selfie-vip-celebrity-01.webp — مع رئيس الفيفا جياني إنفانتينو (تقييم: 5/5)
+
+
+2. 07-partners-and-proof/03-vip-celebrities-and-leaders/msg_314-manager-selfie-ittihad-player-fabinho.webp — مع نجم الاتحاد فابينيو (تقييم: 5/5)
+
+
+3. 07-partners-and-proof/03-vip-celebrities-and-leaders/msg_316-manager-selfie-ittihad-player-02.webp — مع نجم الاتحاد موسى ديابي (تقييم: 5/5)
+(ب) الصور المكررة (المتطابقة بالبصمة MD5 والقريبة بصرياً)
+1. التكرارات القريبة والمقصوصة بصرياً (بصمات مختلفة لنفس المشهد)
+النسخة المفضلة للإبقاء
+	النسخة المكررة المستبعدة
+	السبب
+	01-uniforms/03-men-thobe-vest/men-thobe-black-vest-hijazi-turban.webp
+	01-uniforms/03-men-thobe-vest/msg_101-two-hosts-hijazi-vest-yellow-imamah.webp
+	نفس اللقطة تماماً بحواف سوداء؛ تُبقى الأولى (review بعد قص الشريط الأسود) وتُحذف الثانية.
+	02-men-services/03-official-vip-protocol-team/msg_199-three-hosts-manager-cart-sports-city.webp
+	01-uniforms/04-men-formal-bisht/msg_199-official-team-cream-bisht.webp
+	نفس الصورة؛ تُبقى النسخة الأعلى دقة (960×1280 في 01-uniforms/04-men-formal-bisht مع نقلها منطقياً إلى 02-men-services/03-official-vip-protocol-team) وتُستبعد النسخة المقصوصة 816×1088.
+	02-men-services/03-official-vip-protocol-team/msg_197-two-hosts-fifa-club-world-cup-saudi-2023.webp
+	01-uniforms/01-men-daglah-black/men-daglah-sky-blue-fifa.webp
+	نفس صورة مضيفي كأس العالم للأندية 2023؛ تُبقى نسخة واحدة فقط في 02-men-services/03-official-vip-protocol-team (فالثوب سماوي رسمي وليس دقلة سوداء).
+	01-uniforms/06-women-cream-beige-gold/women-beige-gold-dress-juices.webp
+	03-women-services/01-qahwajiyat-sababat-team/msg_86-hostesses-serving-fresh-juices-trays.webp
+	نفس مشهد تقديم العصائر؛ تُبقى النسخة الأعلى دقة (1280×721 — women-beige-gold-dress-juices.webp) وتُستبعد 1024×577.
+	01-uniforms/05-women-sage-green/women-sage-dress-tea-tray-badge-4x5.webp
+	03-women-services/01-qahwajiyat-sababat-team/msg_79-hostess-sage-dress-tea-tray-badge.webp
+	نفس صورة صينية الشاي بالزي الزيتي؛ تُبقى 800×1000 الأنظف وتُستبعد النسخة المكررة.
+	04-offerings-food-drinks/06-popular-traditional-food/msg_272-popular-corner-buffet-sadu-table.webp
+	04-offerings-food-drinks/06-popular-traditional-food/msg_273-popular-corner-sweets-chafing-dishes.webp
+	زاويتان شبه متطابقتين لنفس طاولة البوفيه الشعبي؛ تُبقى msg_272 لأنها أوسع وأوضح وتُستبعد msg_273.
+	04-offerings-food-drinks/07-buffet-appetizers-banquets/gold-horse-chafing-buffet-clean-01.webp و02
+	04-offerings-food-drinks/07-buffet-appetizers-banquets/msg_254-gold-horse-dates-chafers-old-logo.webp وmsg_255
+	النسختان clean-01 وclean-02 نظيفتان تماماً بدقة 1280×854؛ تُحذف msg_254 وmsg_255 لوجود الشعار القديم والعلامة المائية.
+	05-equipment-and-setups/03-popular-corner-sadu-tents/msg_280-traditional-kiosk-woven-baskets-dates.webp
+	04-offerings-food-drinks/06-popular-traditional-food/msg_279-popular-corner-baskets-lowres-dup.webp
+	نفس الصورة؛ تُبقى msg_280 (480×640) وتُحذف msg_279 منخفضة الدقة (240×320).
+	05-equipment-and-setups/04-kosha-and-wedding-halls/msg_294-grand-wedding-hall-crystal-chandelier-vertical.webp
+	05-equipment-and-setups/04-kosha-and-wedding-halls/msg_291-luxury-hall-crystal-chandelier-black-aisle-dup.webp
+	صورتان متطابقتان لنفس القاعة والممر الأسود؛ تُبقى msg_294 وتُستبعد msg_291.
+	02-men-services/02-zamzam-water-service/zamzam-hijazi-server-hijazi-real-02.webp
+	01-uniforms/02-men-zaboon-hijazi/men-hijazi-zamzam-vest-real.webp
+	نفس صورة سقّاء زمزم؛ تُبقى men-hijazi-zamzam-vest-real.webp النظيفة (وتُنقل لـ 02-men-services/02-zamzam-water-service) وتُحذف real-02 لأنها بشريطي جوال وعبارة ذكاء اصطناعي.
+	2. التكرارات المتطابقة تماماً (نفس البصمة MD5 موزعة عبر مجلدات متعددة)
+يوجد 158 صورة فريدة مكررة حرفياً (نفس البصمة MD5) عبر مجلدات متعددة بإجمالي 373 نسخة إضافية. القاعدة المعتمدة في ملف CSV: الإبقاء على النسخة الأصلية الواحدة في المجلد الأنسب (keep=yes) ووسم النسخ الأخرى بـ issues=duplicate وkeep=no لمنع تضخم الموقع أو تكرار نفس الصورة في الصفحات:
+
+
+البصمة
+	النسخة الأصلية المعتمدة (تُبقى)
+	عدد النسخ المكررة المستبعدة
+	المجلدات المكررة فيها
+	U007
+	01-uniforms/01-men-daglah-black/msg_270-host-black-daglah-pouring-herbal-tea-cart.webp
+	6
+	02-men-services/01-qahwaji-sababeen-mubashireen, 04-offerings-food-drinks/01-saudi-coffee, 05-equipment-and-setups/01-dallahs-finjans-trays-rental, 05-equipment-and-setups/02-serving-trolleys-mobile-tables, 05-equipment-and-setups/03-popular-corner-sadu-tents, 06-occasions-and-events/06-private-gatherings-newborn
+	U037
+	01-uniforms/06-women-cream-beige-gold/msg_122-two-hostesses-dallah-chocolates-cream-dress.webp
+	6
+	02-men-services/01-qahwaji-sababeen-mubashireen, 03-women-services/01-qahwajiyat-sababat-team, 03-women-services/02-women-coffee-tea-juices, 04-offerings-food-drinks/01-saudi-coffee, 04-offerings-food-drinks/05-chocolate-sweets-maamoul, 05-equipment-and-setups/01-dallahs-finjans-trays-rental
+	U056
+	04-offerings-food-drinks/05-chocolate-sweets-maamoul/msg_110-hostess-silver-stand-sweets-hall.webp
+	6
+	02-men-services/01-qahwaji-sababeen-mubashireen, 03-women-services/01-qahwajiyat-sababat-team, 03-women-services/06-post-event-cleaning, 05-equipment-and-setups/04-kosha-and-wedding-halls, 06-occasions-and-events/01-weddings-and-milkah, 06-occasions-and-events/05-exhibitions-festivals-sports
+	U067
+	05-equipment-and-setups/05-offices-camps-conferences-setup/msg_285-executive-boardroom-long-conference-table.webp
+	6
+	02-men-services/03-official-vip-protocol-team, 04-offerings-food-drinks/04-dates-stuffed-and-plain, 05-equipment-and-setups/04-kosha-and-wedding-halls, 06-occasions-and-events/01-weddings-and-milkah, 06-occasions-and-events/03-corporate-meetings-conferences, 06-occasions-and-events/06-private-gatherings-newborn
+	U109
+	05-equipment-and-setups/03-popular-corner-sadu-tents/msg_269-traditional-sadu-popular-corner-copper-dallahs.webp
+	6
+	04-offerings-food-drinks/01-saudi-coffee, 04-offerings-food-drinks/04-dates-stuffed-and-plain, 04-offerings-food-drinks/05-chocolate-sweets-maamoul, 05-equipment-and-setups/01-dallahs-finjans-trays-rental, 05-equipment-and-setups/06-hospitality-corners-counters, 06-occasions-and-events/06-private-gatherings-newborn
+	U009
+	01-uniforms/01-men-daglah-black/msg_97-host-black-daglah-drinks-cart.webp
+	5
+	02-men-services/01-qahwaji-sababeen-mubashireen, 04-offerings-food-drinks/01-saudi-coffee, 05-equipment-and-setups/01-dallahs-finjans-trays-rental, 05-equipment-and-setups/02-serving-trolleys-mobile-tables, 05-equipment-and-setups/06-hospitality-corners-counters
+	U010
+	01-uniforms/01-men-daglah-black/msg_99-two-hosts-black-daglah-dallah-tray.webp
+	5
+	01-uniforms/06-women-cream-beige-gold, 02-men-services/01-qahwaji-sababeen-mubashireen, 04-offerings-food-drinks/01-saudi-coffee, 04-offerings-food-drinks/04-dates-stuffed-and-plain, 05-equipment-and-setups/01-dallahs-finjans-trays-rental
+	U015
+	01-uniforms/02-men-zaboon-hijazi/msg_103-host-burgundy-zaboon-service-robot-expo.webp
+	5
+	01-uniforms/03-men-thobe-vest, 02-men-services/01-qahwaji-sababeen-mubashireen, 04-offerings-food-drinks/01-saudi-coffee, 05-equipment-and-setups/01-dallahs-finjans-trays-rental, 06-occasions-and-events/05-exhibitions-festivals-sports
+	U030
+	01-uniforms/05-women-sage-green/msg_112-hostesses-cream-sage-dresses-hall-wide.webp
+	5
+	01-uniforms/06-women-cream-beige-gold, 02-men-services/03-official-vip-protocol-team, 03-women-services/01-qahwajiyat-sababat-team, 05-equipment-and-setups/04-kosha-and-wedding-halls, 06-occasions-and-events/01-weddings-and-milkah
+	U033
+	01-uniforms/05-women-sage-green/msg_82-hostess-sage-dress-gold-tea-tray.webp
+	5
+	01-uniforms/06-women-cream-beige-gold, 02-men-services/01-qahwaji-sababeen-mubashireen, 03-women-services/01-qahwajiyat-sababat-team, 03-women-services/02-women-coffee-tea-juices, 04-offerings-food-drinks/02-hot-drinks-tea-karak-turkish
+	U035
+	04-offerings-food-drinks/02-hot-drinks-tea-karak-turkish/msg_116-hostess-white-arabic-coffee-cups-tray.webp
+	5
+	01-uniforms/06-women-cream-beige-gold, 03-women-services/01-qahwajiyat-sababat-team, 03-women-services/02-women-coffee-tea-juices, 04-offerings-food-drinks/01-saudi-coffee, 05-equipment-and-setups/01-dallahs-finjans-trays-rental
+	U042
+	01-uniforms/06-women-cream-beige-gold/msg_88-three-hostesses-cream-uniforms-trays.webp
+	5
+	03-women-services/01-qahwajiyat-sababat-team, 03-women-services/02-women-coffee-tea-juices, 04-offerings-food-drinks/02-hot-drinks-tea-karak-turkish, 04-offerings-food-drinks/07-buffet-appetizers-banquets, 05-equipment-and-setups/01-dallahs-finjans-trays-rental
+	U068
+	05-equipment-and-setups/05-offices-camps-conferences-setup/msg_289-grand-ballroom-vip-rows-chandeliers.webp
+	5
+	02-men-services/03-official-vip-protocol-team, 04-offerings-food-drinks/04-dates-stuffed-and-plain, 05-equipment-and-setups/04-kosha-and-wedding-halls, 06-occasions-and-events/01-weddings-and-milkah, 06-occasions-and-events/03-corporate-meetings-conferences
+	U088
+	05-equipment-and-setups/03-popular-corner-sadu-tents/msg_298-burgundy-sadu-floor-majlis-large-incense-burner.webp
+	5
+	03-women-services/05-reception-mabkhara-oud, 04-offerings-food-drinks/01-saudi-coffee, 05-equipment-and-setups/01-dallahs-finjans-trays-rental, 05-equipment-and-setups/05-offices-camps-conferences-setup, 06-occasions-and-events/06-private-gatherings-newborn
+	U139
+	05-equipment-and-setups/05-offices-camps-conferences-setup/msg_288-conference-hall-ivory-vip-seating-wide.webp
+	5
+	04-offerings-food-drinks/04-dates-stuffed-and-plain, 04-offerings-food-drinks/08-corporate-coffee-break, 05-equipment-and-setups/04-kosha-and-wedding-halls, 06-occasions-and-events/01-weddings-and-milkah, 06-occasions-and-events/03-corporate-meetings-conferences
+	U040
+	01-uniforms/06-women-cream-beige-gold/msg_84-hostess-holding-wrapped-chocolates-tray.webp
+	4
+	03-women-services/01-qahwajiyat-sababat-team, 03-women-services/02-women-coffee-tea-juices, 04-offerings-food-drinks/04-dates-stuffed-and-plain, 04-offerings-food-drinks/05-chocolate-sweets-maamoul
+	U041
+	01-uniforms/06-women-cream-beige-gold/msg_87-hostess-gold-tray-tea-cups-carpet.webp
+	4
+	03-women-services/01-qahwajiyat-sababat-team, 03-women-services/02-women-coffee-tea-juices, 04-offerings-food-drinks/02-hot-drinks-tea-karak-turkish, 06-occasions-and-events/05-exhibitions-festivals-sports
+	U044
+	01-uniforms/07-women-white-black-shawl/msg_312-five-female-servers-uniform-black-vests.webp
+	4
+	02-men-services/03-official-vip-protocol-team, 03-women-services/01-qahwajiyat-sababat-team, 05-equipment-and-setups/04-kosha-and-wedding-halls, 06-occasions-and-events/01-weddings-and-milkah
+	U053
+	02-men-services/01-qahwaji-sababeen-mubashireen/msg_100-two-hosts-black-daglah-effat-university.webp
+	4
+	02-men-services/03-official-vip-protocol-team, 04-offerings-food-drinks/01-saudi-coffee, 05-equipment-and-setups/01-dallahs-finjans-trays-rental, 06-occasions-and-events/03-corporate-meetings-conferences
+	U054
+	02-men-services/01-qahwaji-sababeen-mubashireen/msg_102-five-hosts-white-thobe-red-shumagh-dallahs.webp
+	4
+	02-men-services/03-official-vip-protocol-team, 04-offerings-food-drinks/01-saudi-coffee, 05-equipment-and-setups/01-dallahs-finjans-trays-rental, 06-occasions-and-events/05-exhibitions-festivals-sports
+	U055
+	02-men-services/01-qahwaji-sababeen-mubashireen/msg_105-host-burgundy-zaboon-ministry-of-hajj.webp
+	4
+	02-men-services/03-official-vip-protocol-team, 04-offerings-food-drinks/01-saudi-coffee, 05-equipment-and-setups/01-dallahs-finjans-trays-rental, 06-occasions-and-events/04-government-and-national-days
+	U063
+	02-men-services/03-official-vip-protocol-team/msg_194-three-hosts-king-abdullah-sports-city-kings-cup.webp
+	4
+	04-offerings-food-drinks/01-saudi-coffee, 05-equipment-and-setups/01-dallahs-finjans-trays-rental, 05-equipment-and-setups/02-serving-trolleys-mobile-tables, 06-occasions-and-events/05-exhibitions-festivals-sports
+	U066
+	02-men-services/03-official-vip-protocol-team/msg_199-three-hosts-manager-cart-sports-city.webp
+	4
+	04-offerings-food-drinks/01-saudi-coffee, 05-equipment-and-setups/01-dallahs-finjans-trays-rental, 05-equipment-and-setups/02-serving-trolleys-mobile-tables, 06-occasions-and-events/05-exhibitions-festivals-sports
+	U071
+	03-women-services/01-qahwajiyat-sababat-team/msg_123-two-hostesses-beige-uniform-dallah-chocolate.webp
+	4
+	03-women-services/02-women-coffee-tea-juices, 04-offerings-food-drinks/01-saudi-coffee, 04-offerings-food-drinks/05-chocolate-sweets-maamoul, 05-equipment-and-setups/01-dallahs-finjans-trays-rental
+	U080
+	03-women-services/05-reception-mabkhara-oud/msg_251-gold-trays-two-dallahs-incense-burners-01.webp
+	4
+	04-offerings-food-drinks/01-saudi-coffee, 04-offerings-food-drinks/02-hot-drinks-tea-karak-turkish, 05-equipment-and-setups/01-dallahs-finjans-trays-rental, 06-occasions-and-events/05-exhibitions-festivals-sports
+	U089
+	03-women-services/05-reception-mabkhara-oud/msg_325-gold-tray-etched-tea-glasses-clay-dispenser-burners.webp
+	4
+	04-offerings-food-drinks/01-saudi-coffee, 04-offerings-food-drinks/02-hot-drinks-tea-karak-turkish, 05-equipment-and-setups/01-dallahs-finjans-trays-rental, 06-occasions-and-events/05-exhibitions-festivals-sports
+	U103
+	05-equipment-and-setups/01-dallahs-finjans-trays-rental/msg_248-gold-floral-cups-and-finjans-box.webp
+	4
+	04-offerings-food-drinks/01-saudi-coffee, 04-offerings-food-drinks/02-hot-drinks-tea-karak-turkish, 04-offerings-food-drinks/09-guest-gifts-and-florals, 06-occasions-and-events/05-exhibitions-festivals-sports
+	U112
+	05-equipment-and-setups/03-popular-corner-sadu-tents/msg_295-indoor-traditional-sadu-majlis-corner-old-logo.webp
+	4
+	04-offerings-food-drinks/01-saudi-coffee, 05-equipment-and-setups/01-dallahs-finjans-trays-rental, 05-equipment-and-setups/05-offices-camps-conferences-setup, 06-occasions-and-events/06-private-gatherings-newborn
+	U137
+	05-equipment-and-setups/05-offices-camps-conferences-setup/msg_286-circular-forum-seating-white-chairs.webp
+	4
+	04-offerings-food-drinks/04-dates-stuffed-and-plain, 05-equipment-and-setups/04-kosha-and-wedding-halls, 06-occasions-and-events/01-weddings-and-milkah, 06-occasions-and-events/03-corporate-meetings-conferences
+	U138
+	05-equipment-and-setups/05-offices-camps-conferences-setup/msg_287-vip-ivory-armchairs-glass-tables-aisle.webp
+	4
+	04-offerings-food-drinks/04-dates-stuffed-and-plain, 05-equipment-and-setups/04-kosha-and-wedding-halls, 06-occasions-and-events/01-weddings-and-milkah, 06-occasions-and-events/03-corporate-meetings-conferences
+	U141
+	05-equipment-and-setups/05-offices-camps-conferences-setup/msg_313-royal-ballroom-ivory-blue-vip-seating-chandeliers.webp
+	4
+	04-offerings-food-drinks/04-dates-stuffed-and-plain, 05-equipment-and-setups/04-kosha-and-wedding-halls, 06-occasions-and-events/01-weddings-and-milkah, 06-occasions-and-events/03-corporate-meetings-conferences
+	U146
+	04-offerings-food-drinks/06-popular-traditional-food/msg_275-popular-corner-buffet-sweets-chafing-dishes.webp
+	4
+	04-offerings-food-drinks/05-chocolate-sweets-maamoul, 04-offerings-food-drinks/07-buffet-appetizers-banquets, 05-equipment-and-setups/03-popular-corner-sadu-tents, 06-occasions-and-events/05-exhibitions-festivals-sports
+	U019
+	01-uniforms/02-men-zaboon-hijazi/msg_202-large-team-traditional-zaboon-night-event.webp
+	3
+	01-uniforms/03-men-thobe-vest, 04-offerings-food-drinks/08-corporate-coffee-break, 06-occasions-and-events/03-corporate-meetings-conferences
+	U025
+	01-uniforms/03-men-thobe-vest/msg_182-host-traditional-attire-modern-balcony.webp
+	3
+	05-equipment-and-setups/04-kosha-and-wedding-halls, 06-occasions-and-events/01-weddings-and-milkah, 06-occasions-and-events/05-exhibitions-festivals-sports
+	U026
+	01-uniforms/03-men-thobe-vest/msg_311-two-female-servers-black-vests-white-shirts.webp
+	3
+	01-uniforms/07-women-white-black-shawl, 02-men-services/03-official-vip-protocol-team, 03-women-services/01-qahwajiyat-sababat-team
+	U028
+	01-uniforms/04-men-formal-bisht/men-formal-black-bisht-office-01.webp
+	3
+	04-offerings-food-drinks/08-corporate-coffee-break, 06-occasions-and-events/02-condolences-aza-hospitality, 06-occasions-and-events/03-corporate-meetings-conferences
+	U036
+	01-uniforms/06-women-cream-beige-gold/msg_121-hostess-gold-tray-tea-mint-badge.webp
+	3
+	03-women-services/01-qahwajiyat-sababat-team, 03-women-services/02-women-coffee-tea-juices, 04-offerings-food-drinks/02-hot-drinks-tea-karak-turkish
+	U058
+	02-men-services/01-qahwaji-sababeen-mubashireen/msg_196-single-host-thobe-golden-dallah-lounge.webp
+	3
+	02-men-services/03-official-vip-protocol-team, 04-offerings-food-drinks/01-saudi-coffee, 05-equipment-and-setups/01-dallahs-finjans-trays-rental
+	U059
+	02-men-services/01-qahwaji-sababeen-mubashireen/msg_200-single-host-thobe-dallah-reception-lobby.webp
+	3
+	04-offerings-food-drinks/01-saudi-coffee, 05-equipment-and-setups/01-dallahs-finjans-trays-rental, 06-occasions-and-events/03-corporate-meetings-conferences
+	U064
+	02-men-services/03-official-vip-protocol-team/msg_195-two-hosts-thobe-king-abdullah-sports-city.webp
+	3
+	04-offerings-food-drinks/01-saudi-coffee, 05-equipment-and-setups/01-dallahs-finjans-trays-rental, 06-occasions-and-events/05-exhibitions-festivals-sports
+	U069
+	02-men-services/03-official-vip-protocol-team/msg_83-hostess-cream-black-uniform-tea-tray.webp
+	3
+	03-women-services/01-qahwajiyat-sababat-team, 03-women-services/02-women-coffee-tea-juices, 04-offerings-food-drinks/02-hot-drinks-tea-karak-turkish
+	U070
+	03-women-services/01-qahwajiyat-sababat-team/msg_115-hostess-sage-dress-tea-tray-badge.webp
+	3
+	03-women-services/02-women-coffee-tea-juices, 04-offerings-food-drinks/02-hot-drinks-tea-karak-turkish, 04-offerings-food-drinks/03-cold-drinks-juices-karkadeh
+	U072
+	03-women-services/01-qahwajiyat-sababat-team/msg_124-three-hostesses-sage-dress-dallah-stands.webp
+	3
+	03-women-services/02-women-coffee-tea-juices, 04-offerings-food-drinks/01-saudi-coffee, 05-equipment-and-setups/01-dallahs-finjans-trays-rental
+	U074
+	03-women-services/01-qahwajiyat-sababat-team/msg_86-hostesses-serving-fresh-juices-trays.webp
+	3
+	03-women-services/02-women-coffee-tea-juices, 04-offerings-food-drinks/03-cold-drinks-juices-karkadeh, 05-equipment-and-setups/01-dallahs-finjans-trays-rental
+	U078
+	03-women-services/05-reception-mabkhara-oud/msg_241-vertical-table-gold-trays-incense-burners.webp
+	3
+	04-offerings-food-drinks/01-saudi-coffee, 04-offerings-food-drinks/02-hot-drinks-tea-karak-turkish, 05-equipment-and-setups/01-dallahs-finjans-trays-rental
+	U079
+	03-women-services/05-reception-mabkhara-oud/msg_250-oval-gold-tray-incense-burner-cups.webp
+	3
+	04-offerings-food-drinks/01-saudi-coffee, 04-offerings-food-drinks/02-hot-drinks-tea-karak-turkish, 05-equipment-and-setups/01-dallahs-finjans-trays-rental
+	U081
+	05-equipment-and-setups/01-dallahs-finjans-trays-rental/msg_252-gold-trays-two-dallahs-incense-burners-02.webp
+	3
+	03-women-services/05-reception-mabkhara-oud, 04-offerings-food-drinks/01-saudi-coffee, 04-offerings-food-drinks/02-hot-drinks-tea-karak-turkish
+	U082
+	05-equipment-and-setups/01-dallahs-finjans-trays-rental/msg_253-gold-trays-dallahs-kitchen-prep-counter.webp
+	3
+	03-women-services/05-reception-mabkhara-oud, 04-offerings-food-drinks/01-saudi-coffee, 04-offerings-food-drinks/02-hot-drinks-tea-karak-turkish
+	U084
+	05-equipment-and-setups/01-dallahs-finjans-trays-rental/msg_259-silver-dallahs-incense-burners-trays-rotated.webp
+	3
+	03-women-services/05-reception-mabkhara-oud, 04-offerings-food-drinks/01-saudi-coffee, 04-offerings-food-drinks/02-hot-drinks-tea-karak-turkish
+	U086
+	05-equipment-and-setups/01-dallahs-finjans-trays-rental/msg_262-gold-incense-burners-dallah-tea-trays-prep.webp
+	3
+	03-women-services/05-reception-mabkhara-oud, 04-offerings-food-drinks/01-saudi-coffee, 04-offerings-food-drinks/02-hot-drinks-tea-karak-turkish
+	U087
+	05-equipment-and-setups/03-popular-corner-sadu-tents/msg_297-indoor-black-tent-red-sadu-majlis-incense.webp
+	3
+	03-women-services/05-reception-mabkhara-oud, 05-equipment-and-setups/05-offices-camps-conferences-setup, 06-occasions-and-events/06-private-gatherings-newborn
+	U099
+	05-equipment-and-setups/01-dallahs-finjans-trays-rental/msg_244-metal-rack-gold-patterned-tea-glasses.webp
+	3
+	04-offerings-food-drinks/01-saudi-coffee, 04-offerings-food-drinks/02-hot-drinks-tea-karak-turkish, 06-occasions-and-events/05-exhibitions-festivals-sports
+	U104
+	05-equipment-and-setups/02-serving-trolleys-mobile-tables/msg_249-wheeled-serving-cart-gold-trays-glasses.webp
+	3
+	04-offerings-food-drinks/01-saudi-coffee, 04-offerings-food-drinks/02-hot-drinks-tea-karak-turkish, 05-equipment-and-setups/01-dallahs-finjans-trays-rental
+	U106
+	05-equipment-and-setups/02-serving-trolleys-mobile-tables/msg_255-silver-serving-cart-four-dallahs-trays.webp
+	3
+	04-offerings-food-drinks/01-saudi-coffee, 04-offerings-food-drinks/02-hot-drinks-tea-karak-turkish, 05-equipment-and-setups/01-dallahs-finjans-trays-rental
+	U107
+	05-equipment-and-setups/01-dallahs-finjans-trays-rental/msg_256-silver-round-tray-crystal-glasses-petals.webp
+	3
+	04-offerings-food-drinks/01-saudi-coffee, 04-offerings-food-drinks/02-hot-drinks-tea-karak-turkish, 04-offerings-food-drinks/09-guest-gifts-and-florals
+	U110
+	05-equipment-and-setups/03-popular-corner-sadu-tents/msg_271-sadu-popular-corner-wide-copper-vessels.webp
+	3
+	04-offerings-food-drinks/01-saudi-coffee, 05-equipment-and-setups/01-dallahs-finjans-trays-rental, 06-occasions-and-events/06-private-gatherings-newborn
+	U113
+	04-offerings-food-drinks/01-saudi-coffee/msg_299-heritage-sitting-corner-sadu-dallah-shelf.webp
+	3
+	05-equipment-and-setups/01-dallahs-finjans-trays-rental, 05-equipment-and-setups/05-offices-camps-conferences-setup, 06-occasions-and-events/06-private-gatherings-newborn
+	U131
+	05-equipment-and-setups/03-popular-corner-sadu-tents/msg_272-popular-corner-date-palm-centerpiece-chafers.webp
+	3
+	04-offerings-food-drinks/04-dates-stuffed-and-plain, 04-offerings-food-drinks/07-buffet-appetizers-banquets, 06-occasions-and-events/06-private-gatherings-newborn
+	U135
+	05-equipment-and-setups/03-popular-corner-sadu-tents/msg_280-traditional-kiosk-woven-baskets-dates.webp
+	3
+	04-offerings-food-drinks/04-dates-stuffed-and-plain, 05-equipment-and-setups/06-hospitality-corners-counters, 06-occasions-and-events/06-private-gatherings-newborn
+	U140
+	05-equipment-and-setups/05-offices-camps-conferences-setup/msg_290-white-tufted-vip-armchairs-black-backdrop.webp
+	3
+	04-offerings-food-drinks/04-dates-stuffed-and-plain, 06-occasions-and-events/03-corporate-meetings-conferences, 06-occasions-and-events/06-private-gatherings-newborn
+	U145
+	04-offerings-food-drinks/05-chocolate-sweets-maamoul/msg_274-long-popular-corner-buffet-sadu-table.webp
+	3
+	04-offerings-food-drinks/07-buffet-appetizers-banquets, 05-equipment-and-setups/03-popular-corner-sadu-tents, 06-occasions-and-events/06-private-gatherings-newborn
+	U004
+	01-uniforms/01-men-daglah-black/men-daglah-sky-blue-fifa.webp
+	2
+	06-occasions-and-events/05-exhibitions-festivals-sports, 07-partners-and-proof/02-event-proof-awards-guinness
+	U024
+	01-uniforms/03-men-thobe-vest/msg_101-two-hosts-hijazi-vest-yellow-imamah.webp
+	2
+	01-uniforms/06-women-cream-beige-gold, 02-men-services/01-qahwaji-sababeen-mubashireen
+	U027
+	01-uniforms/03-men-thobe-vest/msg_98-three-hosts-vest-shumagh-selfie.webp
+	2
+	02-men-services/01-qahwaji-sababeen-mubashireen, 02-men-services/03-official-vip-protocol-team
+	U034
+	01-uniforms/05-women-sage-green/women-sage-green-dress-karkadeh.webp
+	2
+	03-women-services/02-women-coffee-tea-juices, 04-offerings-food-drinks/03-cold-drinks-juices-karkadeh
+	U043
+	01-uniforms/06-women-cream-beige-gold/women-beige-gold-dress-juices.webp
+	2
+	03-women-services/02-women-coffee-tea-juices, 04-offerings-food-drinks/03-cold-drinks-juices-karkadeh
+	U061
+	07-partners-and-proof/02-event-proof-awards-guinness/msg_184-roshn-saudi-league-trophy-backdrop.webp
+	2
+	02-men-services/03-official-vip-protocol-team, 06-occasions-and-events/05-exhibitions-festivals-sports
+	U065
+	02-men-services/03-official-vip-protocol-team/msg_197-two-hosts-fifa-club-world-cup-saudi-2023.webp
+	2
+	06-occasions-and-events/05-exhibitions-festivals-sports, 07-partners-and-proof/02-event-proof-awards-guinness
+	U077
+	05-equipment-and-setups/01-dallahs-finjans-trays-rental/msg_239-golden-dallahs-row-white-coffee-cups.webp
+	2
+	03-women-services/05-reception-mabkhara-oud, 04-offerings-food-drinks/01-saudi-coffee
+	U083
+	03-women-services/05-reception-mabkhara-oud/msg_257-gold-pedestal-stands-traditional-red-majlis.webp
+	2
+	05-equipment-and-setups/06-hospitality-corners-counters, 06-occasions-and-events/06-private-gatherings-newborn
+	U085
+	05-equipment-and-setups/01-dallahs-finjans-trays-rental/msg_261-silver-dallahs-trays-incense-burners-horizontal.webp
+	2
+	03-women-services/05-reception-mabkhara-oud, 04-offerings-food-drinks/01-saudi-coffee
+	U092
+	04-offerings-food-drinks/02-hot-drinks-tea-karak-turkish/msg_118-closeup-white-coffee-cups-gold-tray-logo.webp
+	2
+	04-offerings-food-drinks/01-saudi-coffee, 05-equipment-and-setups/01-dallahs-finjans-trays-rental
+	U094
+	05-equipment-and-setups/01-dallahs-finjans-trays-rental/msg_237-luxury-box-gold-rimmed-tea-coffee-set.webp
+	2
+	04-offerings-food-drinks/01-saudi-coffee, 04-offerings-food-drinks/02-hot-drinks-tea-karak-turkish
+	U095
+	05-equipment-and-setups/01-dallahs-finjans-trays-rental/msg_238-silver-tray-dallah-crystal-tea-cups.webp
+	2
+	04-offerings-food-drinks/01-saudi-coffee, 04-offerings-food-drinks/02-hot-drinks-tea-karak-turkish
+	U096
+	05-equipment-and-setups/01-dallahs-finjans-trays-rental/msg_240-long-white-table-gold-trays-cups-dallahs.webp
+	2
+	04-offerings-food-drinks/01-saudi-coffee, 05-equipment-and-setups/06-hospitality-corners-counters
+	U097
+	05-equipment-and-setups/01-dallahs-finjans-trays-rental/msg_242-aligned-gold-trays-tea-glasses-saucers.webp
+	2
+	04-offerings-food-drinks/01-saudi-coffee, 04-offerings-food-drinks/02-hot-drinks-tea-karak-turkish
+	U098
+	05-equipment-and-setups/01-dallahs-finjans-trays-rental/msg_243-gold-etched-tea-glasses-silver-tray.webp
+	2
+	04-offerings-food-drinks/01-saudi-coffee, 04-offerings-food-drinks/02-hot-drinks-tea-karak-turkish
+	U101
+	05-equipment-and-setups/01-dallahs-finjans-trays-rental/msg_246-crystal-fluted-tea-set-black-box.webp
+	2
+	04-offerings-food-drinks/01-saudi-coffee, 04-offerings-food-drinks/02-hot-drinks-tea-karak-turkish
+	U102
+	05-equipment-and-setups/01-dallahs-finjans-trays-rental/msg_247-gold-handle-tea-cups-packaging-tray.webp
+	2
+	04-offerings-food-drinks/01-saudi-coffee, 04-offerings-food-drinks/02-hot-drinks-tea-karak-turkish
+	U111
+	05-equipment-and-setups/04-kosha-and-wedding-halls/msg_293-grand-wedding-hall-black-aisle-crystal-chandelier-wide.webp
+	2
+	04-offerings-food-drinks/01-saudi-coffee, 06-occasions-and-events/01-weddings-and-milkah
+	U128
+	04-offerings-food-drinks/05-chocolate-sweets-maamoul/msg_107-glass-tray-assorted-chocolates-ribbon.webp
+	2
+	04-offerings-food-drinks/04-dates-stuffed-and-plain, 06-occasions-and-events/05-exhibitions-festivals-sports
+	U129
+	04-offerings-food-drinks/05-chocolate-sweets-maamoul/msg_108-round-wrapped-chocolate-tray-gold-bow.webp
+	2
+	04-offerings-food-drinks/04-dates-stuffed-and-plain, 06-occasions-and-events/05-exhibitions-festivals-sports
+	U133
+	04-offerings-food-drinks/04-dates-stuffed-and-plain/msg_277-elevated-dates-pastries-tray-green-ribbon.webp
+	2
+	04-offerings-food-drinks/05-chocolate-sweets-maamoul, 06-occasions-and-events/06-private-gatherings-newborn
+	U142
+	04-offerings-food-drinks/04-dates-stuffed-and-plain/msg_91-round-white-gold-dates-sweets-tray.webp
+	2
+	04-offerings-food-drinks/05-chocolate-sweets-maamoul, 06-occasions-and-events/05-exhibitions-festivals-sports
+	U151
+	04-offerings-food-drinks/06-popular-traditional-food/msg_273-traditional-saudi-bread-ghee-sadu-platter.webp
+	2
+	04-offerings-food-drinks/07-buffet-appetizers-banquets, 05-equipment-and-setups/03-popular-corner-sadu-tents
+	U160
+	05-equipment-and-setups/04-kosha-and-wedding-halls/msg_292-luxury-wedding-hall-ivory-sofas-purple-florals.webp
+	2
+	04-offerings-food-drinks/09-guest-gifts-and-florals, 06-occasions-and-events/01-weddings-and-milkah
+	U162
+	05-equipment-and-setups/04-kosha-and-wedding-halls/msg_301-symmetrical-wedding-hall-ivory-dusty-rose-kosha.webp
+	2
+	04-offerings-food-drinks/09-guest-gifts-and-florals, 06-occasions-and-events/01-weddings-and-milkah
+	U163
+	05-equipment-and-setups/04-kosha-and-wedding-halls/msg_309-wedding-hall-white-drapes-chandeliers-floral-arch.webp
+	2
+	04-offerings-food-drinks/09-guest-gifts-and-florals, 06-occasions-and-events/01-weddings-and-milkah
+	U173
+	05-equipment-and-setups/03-popular-corner-sadu-tents/msg_296-traditional-arabic-tent-majlis-setup-old-logo.webp
+	2
+	05-equipment-and-setups/05-offices-camps-conferences-setup, 06-occasions-and-events/06-private-gatherings-newborn
+	U176
+	05-equipment-and-setups/04-kosha-and-wedding-halls/msg_300-wedding-hall-curved-ivory-sofas-turquoise-accents.webp
+	2
+	06-occasions-and-events/01-weddings-and-milkah, 06-occasions-and-events/05-exhibitions-festivals-sports
+	U181
+	05-equipment-and-setups/04-kosha-and-wedding-halls/msg_306-wedding-hall-crimson-drapes-red-roses-aisle.webp
+	2
+	05-equipment-and-setups/05-offices-camps-conferences-setup, 06-occasions-and-events/01-weddings-and-milkah
+	U001
+	01-uniforms/01-men-daglah-black/men-black-daglah-pouring-gold-dallah.webp
+	1
+	04-offerings-food-drinks/01-saudi-coffee
+	U002
+	01-uniforms/01-men-daglah-black/men-daglah-brown-corporate-01.webp
+	1
+	05-equipment-and-setups/05-offices-camps-conferences-setup
+	U003
+	01-uniforms/01-men-daglah-black/men-daglah-brown-trio-hall.webp
+	1
+	02-men-services/03-official-vip-protocol-team
+	U006
+	01-uniforms/01-men-daglah-black/msg_193-two-hosts-black-daglah-saudi-flag-logo.webp
+	1
+	06-occasions-and-events/04-government-and-national-days
+	U008
+	01-uniforms/01-men-daglah-black/msg_322-four-hosts-black-gold-daglah.webp
+	1
+	02-men-services/01-qahwaji-sababeen-mubashireen
+	U011
+	02-men-services/02-zamzam-water-service/zamzam-server-hijazi-real-01.webp
+	1
+	01-uniforms/02-men-zaboon-hijazi
+	U013
+	01-uniforms/02-men-zaboon-hijazi/men-zaboon-gold-saudi-flag.webp
+	1
+	06-occasions-and-events/04-government-and-national-days
+	U016
+	01-uniforms/02-men-zaboon-hijazi/msg_105-host-burgundy-zaboon-ministry-of-hajj-4x5.webp
+	1
+	01-uniforms/03-men-thobe-vest
+	U017
+	01-uniforms/02-men-zaboon-hijazi/msg_183-photo-of-framed-screen-team-zaboon.webp
+	1
+	07-partners-and-proof/02-event-proof-awards-guinness
+	U018
+	01-uniforms/02-men-zaboon-hijazi/msg_201-host-zaboon-rehlat-manafea-logo.webp
+	1
+	02-men-services/01-qahwaji-sababeen-mubashireen
+	U020
+	01-uniforms/02-men-zaboon-hijazi/msg_323-two-hosts-brown-zaboon-savola-foods-logo.webp
+	1
+	02-men-services/01-qahwaji-sababeen-mubashireen
+	U021
+	01-uniforms/02-men-zaboon-hijazi/msg_95-coffee-serving-casablanca-sign.webp
+	1
+	02-men-services/01-qahwaji-sababeen-mubashireen
+	U022
+	01-uniforms/03-men-thobe-vest/men-black-vest-tie-server.webp
+	1
+	02-men-services/04-safarjia-food-servers
+	U023
+	01-uniforms/03-men-thobe-vest/men-thobe-black-vest-hijazi-turban.webp
+	1
+	02-men-services/01-qahwaji-sababeen-mubashireen
+	U031
+	01-uniforms/05-women-sage-green/msg_115-hostess-sage-dress-tea-tray-badge-4x5.webp
+	1
+	01-uniforms/06-women-cream-beige-gold
+	U045
+	01-uniforms/07-women-white-black-shawl/women-white-dress-black-shawl-juices.webp
+	1
+	04-offerings-food-drinks/03-cold-drinks-juices-karkadeh
+	U051
+	01-uniforms/08-women-formal-pantsuits/women-black-suit-red-polo-real-01.webp
+	1
+	04-offerings-food-drinks/03-cold-drinks-juices-karkadeh
+	U057
+	02-men-services/01-qahwaji-sababeen-mubashireen/msg_111-three-hosts-white-gold-thobes-dispensers.webp
+	1
+	04-offerings-food-drinks/03-cold-drinks-juices-karkadeh
+	U062
+	07-partners-and-proof/02-event-proof-awards-guinness/msg_185-king-abdullah-medical-complex-award-handover.webp
+	1
+	02-men-services/03-official-vip-protocol-team
+	U073
+	07-partners-and-proof/02-event-proof-awards-guinness/msg_170-alfaisaliah-womens-welfare-society-logo.webp
+	1
+	03-women-services/01-qahwajiyat-sababat-team
+	U090
+	03-women-services/05-reception-mabkhara-oud/msg_326-two-gold-incense-burners-foil-box-shelf.webp
+	1
+	05-equipment-and-setups/01-dallahs-finjans-trays-rental
+	U091
+	05-equipment-and-setups/01-dallahs-finjans-trays-rental/gold-dallah-finjan-trays-clean-01.webp
+	1
+	04-offerings-food-drinks/01-saudi-coffee
+	U093
+	05-equipment-and-setups/01-dallahs-finjans-trays-rental/msg_190-isolated-golden-arabic-dallah-white-bg.webp
+	1
+	04-offerings-food-drinks/01-saudi-coffee
+	U100
+	05-equipment-and-setups/01-dallahs-finjans-trays-rental/msg_245-luxury-gold-silver-dallahs-collection.webp
+	1
+	04-offerings-food-drinks/01-saudi-coffee
+	U105
+	05-equipment-and-setups/01-dallahs-finjans-trays-rental/msg_254-cut-crystal-tea-set-white-foam-box.webp
+	1
+	04-offerings-food-drinks/01-saudi-coffee
+	U108
+	05-equipment-and-setups/01-dallahs-finjans-trays-rental/msg_260-silver-ornate-rectangular-tray-crystal-cups.webp
+	1
+	04-offerings-food-drinks/01-saudi-coffee
+	U114
+	05-equipment-and-setups/01-dallahs-finjans-trays-rental/msg_324-silver-gold-thermal-arabic-dallah-closeup.webp
+	1
+	04-offerings-food-drinks/01-saudi-coffee
+	U115
+	04-offerings-food-drinks/01-saudi-coffee/msg_327-row-traditional-silver-gold-arabic-dallahs-bokeh.webp
+	1
+	05-equipment-and-setups/01-dallahs-finjans-trays-rental
+	U116
+	04-offerings-food-drinks/02-hot-drinks-tea-karak-turkish/cappuccino-cups-silver-tray-florals.webp
+	1
+	04-offerings-food-drinks/08-corporate-coffee-break
+	U126
+	04-offerings-food-drinks/03-cold-drinks-juices-karkadeh/mini-icecream-cold-treats-tray.webp
+	1
+	04-offerings-food-drinks/05-chocolate-sweets-maamoul
+	U127
+	04-offerings-food-drinks/05-chocolate-sweets-maamoul/msg_106-oval-silver-gold-tray-gourmet-chocolates.webp
+	1
+	04-offerings-food-drinks/04-dates-stuffed-and-plain
+	U130
+	04-offerings-food-drinks/05-chocolate-sweets-maamoul/msg_109-pedestal-glass-stand-wrapped-chocolates.webp
+	1
+	04-offerings-food-drinks/04-dates-stuffed-and-plain
+	U132
+	04-offerings-food-drinks/04-dates-stuffed-and-plain/msg_276-oval-dates-maamoul-tray-green-ribbon.webp
+	1
+	04-offerings-food-drinks/05-chocolate-sweets-maamoul
+	U134
+	04-offerings-food-drinks/04-dates-stuffed-and-plain/msg_278-rectangular-dates-maamoul-tray-horizontal.webp
+	1
+	04-offerings-food-drinks/05-chocolate-sweets-maamoul
+	U136
+	04-offerings-food-drinks/05-chocolate-sweets-maamoul/msg_282-closeup-luxury-chocolate-mousse-bites-gold-tray.webp
+	1
+	04-offerings-food-drinks/04-dates-stuffed-and-plain
+	U143
+	04-offerings-food-drinks/04-dates-stuffed-and-plain/msg_92-vip-gold-rimmed-dates-pistachio-tray.webp
+	1
+	04-offerings-food-drinks/05-chocolate-sweets-maamoul
+	U147
+	04-offerings-food-drinks/09-guest-gifts-and-florals/msg_37-floral-bouquet-white-roses-glass-jar.webp
+	1
+	04-offerings-food-drinks/05-chocolate-sweets-maamoul
+	U149
+	04-offerings-food-drinks/05-chocolate-sweets-maamoul/tiered-silver-sweets-tray-clean.webp
+	1
+	05-equipment-and-setups/06-hospitality-corners-counters
+	U152
+	05-equipment-and-setups/03-popular-corner-sadu-tents/msg_279-popular-corner-baskets-lowres-dup.webp
+	1
+	04-offerings-food-drinks/06-popular-traditional-food
+	U153
+	04-offerings-food-drinks/06-popular-traditional-food/sadu-traditional-food-buffet-01.webp
+	1
+	05-equipment-and-setups/03-popular-corner-sadu-tents
+	U154
+	04-offerings-food-drinks/06-popular-traditional-food/sadu-traditional-food-buffet-02.webp
+	1
+	05-equipment-and-setups/03-popular-corner-sadu-tents
+	U155
+	04-offerings-food-drinks/07-buffet-appetizers-banquets/gold-chafing-buffet-clean-01.webp
+	1
+	05-equipment-and-setups/06-hospitality-corners-counters
+	U156
+	04-offerings-food-drinks/07-buffet-appetizers-banquets/gold-chafing-buffet-clean-02.webp
+	1
+	05-equipment-and-setups/06-hospitality-corners-counters
+	U157
+	04-offerings-food-drinks/07-buffet-appetizers-banquets/msg_283-gold-hospitality-buffet-dates-chafers-old-logo.webp
+	1
+	05-equipment-and-setups/06-hospitality-corners-counters
+	U158
+	04-offerings-food-drinks/07-buffet-appetizers-banquets/msg_284-gold-horse-statue-hospitality-corner-old-logo.webp
+	1
+	05-equipment-and-setups/06-hospitality-corners-counters
+	U159
+	04-offerings-food-drinks/08-corporate-coffee-break/corporate-coffee-break-full-table.webp
+	1
+	06-occasions-and-events/03-corporate-meetings-conferences
+	U161
+	04-offerings-food-drinks/09-guest-gifts-and-florals/msg_30-floral-bouquet-white-pink-vase.webp
+	1
+	05-equipment-and-setups/04-kosha-and-wedding-halls
+	U164
+	04-offerings-food-drinks/09-guest-gifts-and-florals/msg_31-floral-bouquet-white-pink-shop-sign.webp
+	1
+	05-equipment-and-setups/04-kosha-and-wedding-halls
+	U166
+	04-offerings-food-drinks/09-guest-gifts-and-florals/msg_33-floral-bouquet-blue-hydrangea-shop.webp
+	1
+	05-equipment-and-setups/04-kosha-and-wedding-halls
+	U168
+	04-offerings-food-drinks/09-guest-gifts-and-florals/msg_35-floral-bouquet-yellow-white-vase.webp
+	1
+	05-equipment-and-setups/04-kosha-and-wedding-halls
+	U169
+	04-offerings-food-drinks/09-guest-gifts-and-florals/msg_36-floral-bouquet-red-roses-gift-box.webp
+	1
+	05-equipment-and-setups/04-kosha-and-wedding-halls
+	U170
+	04-offerings-food-drinks/09-guest-gifts-and-florals/newborn-gift-boxes-florals-table.webp
+	1
+	06-occasions-and-events/06-private-gatherings-newborn
+	U172
+	05-equipment-and-setups/03-popular-corner-sadu-tents/msg_281-wooden-heritage-kiosk-sadu-lantern.webp
+	1
+	06-occasions-and-events/06-private-gatherings-newborn
+	U174
+	05-equipment-and-setups/04-kosha-and-wedding-halls/msg_291-luxury-hall-crystal-chandelier-black-aisle-dup.webp
+	1
+	06-occasions-and-events/01-weddings-and-milkah
+	U175
+	05-equipment-and-setups/04-kosha-and-wedding-halls/msg_294-grand-wedding-hall-crystal-chandelier-vertical.webp
+	1
+	06-occasions-and-events/01-weddings-and-milkah
+	U177
+	05-equipment-and-setups/04-kosha-and-wedding-halls/msg_302-wedding-hall-white-aisle-drapes-screenshot.webp
+	1
+	06-occasions-and-events/01-weddings-and-milkah
+	U178
+	05-equipment-and-setups/04-kosha-and-wedding-halls/msg_303-wedding-stage-olive-drapes-dreams-screenshot.webp
+	1
+	06-occasions-and-events/01-weddings-and-milkah
+	U179
+	05-equipment-and-setups/04-kosha-and-wedding-halls/msg_304-ceiling-draping-white-sheer-layers-crystals.webp
+	1
+	06-occasions-and-events/01-weddings-and-milkah
+	U180
+	05-equipment-and-setups/04-kosha-and-wedding-halls/msg_305-wedding-hall-sage-ceiling-drapes-marble-aisle.webp
+	1
+	06-occasions-and-events/01-weddings-and-milkah
+	U182
+	05-equipment-and-setups/04-kosha-and-wedding-halls/msg_307-tiktok-screenshot-crimson-hall-amani-planner.webp
+	1
+	06-occasions-and-events/01-weddings-and-milkah
+	U183
+	05-equipment-and-setups/04-kosha-and-wedding-halls/msg_308-wedding-hall-crystal-chandelier-olive-gold-leaves.webp
+	1
+	06-occasions-and-events/01-weddings-and-milkah
+	U184
+	05-equipment-and-setups/04-kosha-and-wedding-halls/msg_310-wedding-hall-blue-white-aisle-redmagic-watermark.webp
+	1
+	06-occasions-and-events/01-weddings-and-milkah
+	U186
+	07-partners-and-proof/02-event-proof-awards-guinness/msg_164-abu-mohsen-guinness-world-record-certificate.webp
+	1
+	06-occasions-and-events/03-corporate-meetings-conferences
+	U187
+	07-partners-and-proof/02-event-proof-awards-guinness/msg_181-roshn-saudi-league-ittihad-trophies.webp
+	1
+	06-occasions-and-events/05-exhibitions-festivals-sports
+	U188
+	07-partners-and-proof/02-event-proof-awards-guinness/msg_188-formula1-jeddah-grand-prix-presence.webp
+	1
+	06-occasions-and-events/05-exhibitions-festivals-sports
+	U192
+	07-partners-and-proof/00-brand-logo-kit/emblem-192.png
+	1
+	07-partners-and-proof/00-brand-logo-kit
+	U196
+	07-partners-and-proof/00-brand-logo-kit/emblem-512.png
+	1
+	07-partners-and-proof/00-brand-logo-kit
+	(ج) ترتيب صور الشخصيات المهمة والدروع والجوائز (07-partners-and-proof)
+مرتّبة من الأعلى قيمةً إعلامية وبصرية إلى الأقل، مع تحديد من في الصورة والمناسبة والتعديل المطلوب (قص / إضاءة / توضيح / إزالة شريط جوال — دون أي مساس بالوجوه):
+أولاً: صور كبار الشخصيات والمشاهير (03-vip-celebrities-and-leaders)
+الترتيب
+	المسار
+	من في الصورة
+	المناسبة
+	التعديل المطلوب (دون المساس بالوجوه)
+	1
+	07-partners-and-proof/03-vip-celebrities-and-leaders/msg_168-manager-selfie-vip-celebrity-01.webp
+	أبو محسن مع جياني إنفانتينو (رئيس الاتحاد الدولي لكرة القدم FIFA)
+	كأس العالم للأندية السعودية 2023 (بطاقة الفعالية ظاهرة)
+	توازن إضاءة خفيف ورفع حدة بسيط للخلفية + قص عمودي متوازن 4:5 (دون المساس بالوجوه)
+	2
+	07-partners-and-proof/03-vip-celebrities-and-leaders/msg_318-manager-selfie-ittihad-player-benzema.webp
+	أبو محسن مع كريم بنزيما (قائد نادي الاتحاد والفائز بالكرة الذهبية)
+	فعالية وضيافة نادي الاتحاد (بقميص النادي وبطاقة التنظيم)
+	قص طفيف للأعلى وتعديل توازن الألوان لتقليل الوهج الخلفي (دون المساس بالوجوه)
+	3
+	07-partners-and-proof/03-vip-celebrities-and-leaders/msg_317-manager-selfie-ittihad-player-kante.webp
+	أبو محسن مع نغولو كانتي (نجم نادي الاتحاد والمنتخب الفرنسي)
+	فعالية وضيافة نادي الاتحاد بجدة
+	رفع إضاءة الظلال (Shadows) وتقليل السطوع الخلفي (Highlights) لإبراز الوضوح دون تغيير الملامح
+	4
+	07-partners-and-proof/03-vip-celebrities-and-leaders/msg_314-manager-selfie-ittihad-player-fabinho.webp
+	أبو محسن مع فابينيو (نجم نادي الاتحاد والمنتخب البرازيلي)
+	فعالية وضيافة نادي الاتحاد بجدة
+	ممتازة وواضحة؛ تحتاج فقط قصاً متناسقاً 4:5 لتوحيد مقاسات البطاقات
+	5
+	07-partners-and-proof/03-vip-celebrities-and-leaders/msg_316-manager-selfie-ittihad-player-02.webp
+	أبو محسن مع موسى ديابي (نجم نادي الاتحاد والمنتخب الفرنسي)
+	فعالية وضيافة نادي الاتحاد بجدة
+	واضحة جداً؛ قص خفيف 4:5 وتوحيد درجة الدفء اللوني
+	6
+	07-partners-and-proof/03-vip-celebrities-and-leaders/msg_169-manager-selfie-kaec-the-venue-rally.webp
+	أبو محسن مع يزيد الراجحي (بطل الراليات السعودي العالمي)
+	فعالية رالي في THE VENUE — مدينة الملك عبدالله الاقتصادية
+	إزالة النص الأبيض المطبوع أسفل الصورة + عكس أفقي إن لزم (الشعار معكوس ATOYOT) + معالجة وهج الشمس بالخلفية
+	7
+	07-partners-and-proof/03-vip-celebrities-and-leaders/msg_320-manager-with-ittihad-player-rajkovic-02.webp
+	أبو محسن مع بريدراغ رايكوفيتش (حارس نادي الاتحاد والمنتخب الصربي)
+	صالة كبار الشخصيات بملعب الجوهرة / فعالية نادي الاتحاد
+	قص الجوانب والطاولة السفلية بتركيز على الشخصيتين + تحسين تباين خفيف
+	8
+	07-partners-and-proof/03-vip-celebrities-and-leaders/msg_319-team-with-ittihad-player-rajkovic-01.webp
+	أحد أفراد فريق الضيافة مع بريدراغ رايكوفيتش (حارس نادي الاتحاد)
+	صالة كبار الشخصيات بفعالية نادي الاتحاد
+	قص الطاولة الأمامية وتخفيف سطوع النافذة الخلفية (تُستخدم كصورة ثانوية بعد msg_320)
+	9
+	07-partners-and-proof/03-vip-celebrities-and-leaders/msg_176-manager-selfie-vip-celebrity-07.webp
+	أبو محسن مع ضيف ومشهور عالمي (يلزم تأكيد الاسم من أبو محسن)
+	فعالية ضيافة داخل قاعة حديثة
+	إضاءة واضحة؛ قص 4:5 وتقليل التشويش الطفيف
+	10
+	07-partners-and-proof/03-vip-celebrities-and-leaders/msg_178-manager-selfie-vip-celebrity-09.webp
+	أبو محسن مع شخصية سعودية شابة بالثوب والشماغ (يلزم تأكيد الاسم)
+	فعالية ضيافة داخل قاعة حديثة
+	إضاءة ممتازة؛ قص 4:5 فقط
+	11
+	07-partners-and-proof/03-vip-celebrities-and-leaders/msg_171-manager-selfie-vip-celebrity-02.webp
+	أبو محسن مع شخصية عامة بالثوب الأبيض (يلزم تأكيد الاسم)
+	مناسبة مسائية داخل قاعة زجاجية
+	توضيح طفيف (Sharpening) وتوازن إضاءة
+	12
+	07-partners-and-proof/03-vip-celebrities-and-leaders/msg_173-manager-selfie-vip-celebrity-04.webp
+	أبو محسن مع ضيف مشهور (يلزم تأكيد الاسم)
+	ممر فعالية داخلية
+	قص 4:5 وتحسين التباين
+	13
+	07-partners-and-proof/03-vip-celebrities-and-leaders/msg_174-manager-selfie-vip-celebrity-05.webp
+	أبو محسن مع شخصية فنية/عامة بجاكيت بيج (يلزم تأكيد الاسم)
+	فعالية مسائية أمام واجهة مطعم/قاعة
+	تعديل توازن اللون الأبيض وتقليل الانعكاس الزجاجي خلفهما
+	14
+	07-partners-and-proof/03-vip-celebrities-and-leaders/msg_175-manager-selfie-vip-celebrity-06.webp
+	أبو محسن مع شخصية سعودية عامة (يلزم تأكيد الاسم)
+	قاعة استقبال داخلية
+	توضيح خفيف وقص 4:5
+	15
+	07-partners-and-proof/03-vip-celebrities-and-leaders/msg_179-manager-selfie-vip-celebrity-10.webp
+	أبو محسن مع شخصية عامة بالزي التراثي والشال الذهبي (يلزم تأكيد الاسم)
+	فعالية مسائية
+	رفع الإضاءة وتوضيح الحدة (بها نعومة/اهتزاز خفيف)
+	16
+	07-partners-and-proof/03-vip-celebrities-and-leaders/msg_180-manager-selfie-vip-celebrity-11.webp
+	أبو محسن مع ضيف مشهور بنظارات طبية (يلزم تأكيد الاسم)
+	فعالية داخلية مسائية
+	قص 4:5 وتوحيد الإضاءة
+	17
+	07-partners-and-proof/03-vip-celebrities-and-leaders/msg_189-manager-selfie-vip-celebrity-corridor-close.webp
+	أبو محسن مع شخصية سعودية عامة بالثوب والشماغ (يلزم تأكيد الاسم)
+	ممر فعالية/مطار
+	لقطة أفقية قريبة؛ تقليل التشويش وقص الشخص الظاهر في الطرف الأيمن
+	18
+	07-partners-and-proof/03-vip-celebrities-and-leaders/msg_172-manager-selfie-vip-celebrity-03.webp
+	أبو محسن مع شخصية إعلامية (يلزم تأكيد الاسم)
+	فعالية خارجية ليلاً
+	معالجة إضاءة ليلية وتقليل توهج الإضاءة الخلفية
+	19
+	07-partners-and-proof/03-vip-celebrities-and-leaders/msg_177-manager-selfie-vip-celebrity-08.webp
+	أبو محسن مع ضيف مشهور بالثوب الأبيض (يلزم تأكيد الاسم)
+	فعالية مسائية خارجية
+	رفع إضاءة الظلال ومعالجة الضوضاء الليلية
+	ثانياً: صور الجوائز والدروع والتوثيقات الرسمية (02-event-proof-awards-guinness)
+الترتيب
+	المسار
+	من/ماذا في الصورة
+	المناسبة
+	التعديل المطلوب (دون المساس بالوجوه)
+	1
+	07-partners-and-proof/02-event-proof-awards-guinness/msg_164-guinness-world-record-certificate.webp
+	أبو محسن بالبشت الأسود يحمل شهادة موسوعة غينيس للأرقام القياسية
+	الرقم القياسي لأطول مائدة إفطار في العالم — مهرجان رمضاننا كدا 2 بجدة (5 يوليو 2015)
+	رفع إضاءة الخلفية الداكنة قليلاً وتوضيح نص الشهادة دون المساس بالوجه
+	2
+	07-partners-and-proof/02-event-proof-awards-guinness/msg_181-roshn-saudi-league-ittihad-trophies.webp
+	أبو محسن وزميل بالزي السعودي خلف كأسي دوري روشن ونادي الاتحاد
+	احتفالية تتويج دوري روشن السعودي ونادي الاتحاد
+	ممتازة وجاهزة؛ قص خفيف للأطراف البيضاء فقط
+	3
+	07-partners-and-proof/02-event-proof-awards-guinness/msg_163-guinness-longest-iftar-table-aerial.webp
+	لقطة جوية (دون وجوه) لأطول مائدة إفطار في العالم
+	موسوعة غينيس — أطول مائدة إفطار بجدة
+	ضروري: إزالة أيقونات شاشة الجوال الأربع في الزوايا (X، ...، أيقونتا الأسفل يميناً) + تعزيز التباين
+	4
+	07-partners-and-proof/02-event-proof-awards-guinness/msg_197-two-hosts-fifa-club-world-cup-saudi-2023.webp
+	مضيفان من الطاقم الرسمي بالثوب السماوي ودلال القهوة
+	بطولة كأس العالم للأندية السعودية 2023 (FIFA Club World Cup)
+	قص خفيف على الطاقم والشعار وإخفاء الشخص المار يميناً بالقص إن أمكن
+	5
+	07-partners-and-proof/02-event-proof-awards-guinness/msg_188-formula-1-jeddah-grand-prix-presence.webp
+	أبو محسن بجانب كأس السباق أمام جدار أخضر رسمي
+	جائزة السعودية الكبرى للفورمولا 1 بجدة (Formula 1 STC Saudi Arabian Grand Prix)
+	رفع حدة خفيف وقص متوازن 4:5
+	6
+	07-partners-and-proof/02-event-proof-awards-guinness/msg_184-manager-roshn-league-trophy-backdrop.webp
+	أبو محسن بجانب كأس دوري روشن السعودي
+	فعالية دوري روشن السعودي
+	تعديل توازن الإضاءة وقص الأرضية الفارغة أسفل الصورة
+	7
+	07-partners-and-proof/02-event-proof-awards-guinness/msg_185-king-abdullah-medical-complex-award-handover.webp
+	أبو محسن يتسلم درع شكر وتقدير على المسرح
+	تكريم مجمع الملك عبدالله الطبي بجدة (KAMC J)
+	تخفيف سطوع شاشة العرض الخلفية وقص الطرف الأيسر قليلاً
+	8
+	07-partners-and-proof/02-event-proof-awards-guinness/msg_186-king-abdullah-medical-complex-appreciation-shield.webp
+	درع شكر وتقدير ذهبي (دون أشخاص)
+	إيدياثون 2023م — مجمع الملك عبدالله الطبي بجدة
+	تعديل الإضاءة لتقليل الانعكاس على اللوحة المعدنية وإزالة الشعار التجاري الصغير على القاعدة الخشبية يساراً
+	9
+	07-partners-and-proof/02-event-proof-awards-guinness/msg_165-guinness-certificate-handover-event.webp
+	أبو محسن وممثل الفعالية بالعمامة الحجازية يحملان شهادة غينيس
+	استلام شهادة موسوعة غينيس لأطول مائدة بجدة
+	تصحيح اللون الأزرق الليلي (White Balance) ورفع الإضاءة وتوضيح الحدة
+	10
+	07-partners-and-proof/02-event-proof-awards-guinness/msg_187-manager-studio-sbc-tv-interview-screenshot.webp
+	أبو محسن (حسن سبعان — مختص في القهوة) في استوديو تلفزيوني مع دلال القهوة
+	مقابلة تلفزيونية في برنامج Studio SBC
+	ضروري: قص الشريطين الأسودين الضخمين أعلى وأسفل الصورة لتحويلها إلى إطار أفقي 16:9 + رفع الدقة (Upscale)
+	11
+	07-partners-and-proof/02-event-proof-awards-guinness/msg_183-framed-screen-team-zaboon.webp
+	أبو محسن وستة مضيفين بالزبون الحجازي العنابي داخل قاعة بثريات فاخرة
+	توثيق طاقم الضيافة في قاعة كبرى
+	تعديل المنظور وقص الإطار الأسود العلوي والسفلي
+	12
+	07-partners-and-proof/02-event-proof-awards-guinness/msg_170-alfaisalya-womens-welfare-society-logo.webp
+	ستاند وشعار الجمعية الفيصلية الخيرية النسوية ومجلس الجمعيات الأهلية
+	مشاركة وتوثيق فعالية الجمعية الفيصلية الخيرية النسوية بمكة وجدة
+	قص الزاوية العلوية اليسرى وتصحيح توازن اللون الأبيض
+	ملاحظات حرجة ومشاكل مكتشفة أثناء الفحص البصري
+1. صور بها لافتات جهات مستبعدة (تُحذف فوراً — keep=no): U018 وU020 وU021 (تظهر في خلفياتها لافتات شركات مستبعدة صراحة من قائمة الشركاء).
+
+
+2. صور بها الشعار القديم أو علامة مائية قديمة (تُحذف — keep=no): U006، U144، U157، U158، U220 (مع توفر بدائل نظيفة ممتازة لـ U155 وU156).
+
+
+3. صور في مجلدات خاطئة تم تصحيح عمود section لها:
+
+
+   * U026 (مضيفتان) كانت داخل مجلد أزياء الرجال 01-uniforms/03-men-thobe-vest → صُححت إلى 01-uniforms/08-women-formal-pantsuits.
+
+
+   * U056 (مضيفة بحامل شوكولاتة) وU069 (مضيفة بفستان أبيض) كانتا داخل مجلدات خدمات الرجال → صُححتا إلى الأقسام النسائية والحلويات.
+
+
+   * U035، U036، U041 (فستان زيتي وقهوة تركية) كانت داخل مجلد الفستان السكري 06-women-cream-beige-gold → صُححت إلى 05-women-sage-green والقهوة التركية.
+
+
+   * U111، U137–U141، U160، U162، U163 (قاعات أفراح وكراسي مؤتمرات) كانت داخل مجلد الأطعمة والمشروبات 04-offerings-food-drinks → صُححت إلى 05-equipment-and-setups/04-kosha-and-wedding-halls و05-offices-camps-conferences-setup.
+
+
+4. صور مولّدة بالذكاء الاصطناعي أو صور كتالوج (ai_suspect / stock): وُسمت U046–U050 (مانيكانات بدلات)، U093، U116–U118، U120–U123، U159، U170 بـ review ليقرر فريق التصميم إن كان سيعرضها كمكملات بصرية أم يكتفي بالتصوير الميداني الحقيقي فقط؛ بينما رُفضت U060 (keep=no) لوجود شريطي جوال وعبارة ذكاء اصطناعي وتكرارها مع U011.
+
+
+5. توحيد partners-report.json: يُنصح بتحديث حقل project القديم داخل 07-partners-and-proof/01-official-clean-logos/partners-report.json ليحمل الاسم الرسمي المعتمد فقط.

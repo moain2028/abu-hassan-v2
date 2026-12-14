@@ -1,0 +1,381 @@
+{
+  "project": "عز الشيوخ للضيافة والمناسبات (أبو محسن)",
+  "generated_at": "2026-12-12",
+  "notes_scanned_count": 165,
+  "logos_directory": "/working_dir/c_df1dbb7fd61a807a/artifacts/file_generation/ttl=63d/intermediate/ezz_alshuyukh_assets/partners-logos",
+  "summary": {
+    "confirmed_count": 18,
+    "confirmed_with_clean_logo": 14,
+    "needs_client_approval_count": 6,
+    "parent_company_note_count": 1,
+    "rejected_by_client_count": 5
+  },
+  "partners": [
+    {
+      "id": "roshn-group",
+      "name_ar": "مجموعة روشن",
+      "name_en": "ROSHN Group",
+      "status": "confirmed",
+      "supporting_messages": ["msg_161"],
+      "logo_file": "/working_dir/c_df1dbb7fd61a807a/artifacts/file_generation/ttl=63d/intermediate/ezz_alshuyukh_assets/partners-logos/roshn.svg",
+      "logo_variants": [
+        "roshn.svg",
+        "roshn-light.svg"
+      ],
+      "source": "Copied from abu-hassan-v2/site/public/partners/ (Official: https://www.roshn.sa/images/roshn-footer-rebrand-logo.svg)",
+      "notes": "مؤكدة من أبو محسن، وتظهر أيضاً في msg_161."
+    },
+    {
+      "id": "ministry-of-hajj-and-umrah",
+      "name_ar": "وزارة الحج والعمرة",
+      "name_en": "Ministry of Hajj and Umrah",
+      "status": "confirmed",
+      "supporting_messages": ["msg_105", "msg_103", "msg_202"],
+      "logo_file": "/working_dir/c_df1dbb7fd61a807a/artifacts/file_generation/ttl=63d/intermediate/ezz_alshuyukh_assets/partners-logos/ministry-hajj-umrah.svg",
+      "logo_variants": [
+        "ministry-hajj-umrah.svg",
+        "ministry-hajj-umrah-light.svg"
+      ],
+      "source": "Copied from abu-hassan-v2/site/public/partners/ (Official: https://haj.gov.sa/s-core/-/media/Project/HAJJ/Hajj-Logos/Header-Logo.svg)",
+      "notes": "مؤكدة من أبو محسن، وشعار الوزارة ظاهر بوضوح على منصة العرض في msg_105."
+    },
+    {
+      "id": "effat-university",
+      "name_ar": "جامعة عفت",
+      "name_en": "Effat University",
+      "status": "confirmed",
+      "supporting_messages": ["msg_100"],
+      "logo_file": "/working_dir/c_df1dbb7fd61a807a/artifacts/file_generation/ttl=63d/intermediate/ezz_alshuyukh_assets/partners-logos/effat-university.svg",
+      "logo_variants": [
+        "effat-university.svg",
+        "effat-university-light.svg"
+      ],
+      "source": "Copied from abu-hassan-v2/site/public/partners/ (Official: https://www.effatuniversity.edu.sa/)",
+      "notes": "مؤكدة من أبو محسن، وظاهرة في واجهة المبنى في msg_100."
+    },
+    {
+      "id": "saudia-hajj-umrah",
+      "name_ar": "السعودية للحج والعمرة",
+      "name_en": "Saudia Hajj & Umrah",
+      "status": "confirmed",
+      "supporting_messages": [],
+      "logo_file": "/working_dir/c_df1dbb7fd61a807a/artifacts/file_generation/ttl=63d/intermediate/ezz_alshuyukh_assets/partners-logos/saudia-hajj-umrah.svg",
+      "logo_variants": [
+        "saudia-hajj-umrah.svg",
+        "saudia-hajj-umrah-light.svg"
+      ],
+      "source": "Copied from abu-hassan-v2/site/public/partners/ (Official Saudia emblem: https://upload.wikimedia.org/wikipedia/en/4/48/Logo_of_Saudia.svg)",
+      "notes": "مؤكدة من أبو محسن (موثقة سابقاً في أرشيف المستودع صورة 181)."
+    },
+    {
+      "id": "perfection-events",
+      "name_ar": "بيرفكشن لتنظيم المؤتمرات والمعارض",
+      "name_en": "PERFECTION Conferences & Exhibitions",
+      "status": "confirmed",
+      "supporting_messages": [],
+      "logo_file": "/working_dir/c_df1dbb7fd61a807a/artifacts/file_generation/ttl=63d/intermediate/ezz_alshuyukh_assets/partners-logos/perfection.webp",
+      "logo_variants": [
+        "perfection.webp",
+        "perfection-light.webp"
+      ],
+      "source": "Copied from abu-hassan-v2/site/public/partners/ (Official: https://perfectionsa.com/logo.png & logo3.png)",
+      "notes": "مؤكدة من أبو محسن (موثقة سابقاً في أرشيف المستودع فيديو 101)."
+    },
+    {
+      "id": "afia-international",
+      "name_ar": "شركة زيت عافية (موسوعة غينيس 2015)",
+      "name_en": "Afia International Company",
+      "status": "confirmed",
+      "supporting_messages": ["msg_163", "msg_164", "msg_165"],
+      "logo_file": "/working_dir/c_df1dbb7fd61a807a/artifacts/file_generation/ttl=63d/intermediate/ezz_alshuyukh_assets/partners-logos/afia-ar-light.png",
+      "logo_variants": [
+        "afia-ar-light.png",
+        "afia-light.png"
+      ],
+      "source": "Official Afia KSA website: https://ksa.afiaarabia.com/sites/default/files/2024-03/arabic_logo_white.png & logo_footer.png",
+      "notes": "موثقة بشهادة موسوعة غينيس الرسمية في msg_164 وmsg_165 لأطول سفرة إفطار (مهرجان رمضاننا كدا 2 بجدة، 5 يوليو 2015) ولقطة جوية في msg_163. الشعاران بنص أبيض شفاف للخلفيات الداكنة."
+    },
+    {
+      "id": "ministry-of-sport",
+      "name_ar": "وزارة الرياضة (بطولة 2023)",
+      "name_en": "Ministry of Sport (Saudi Arabia)",
+      "status": "confirmed",
+      "supporting_messages": ["msg_167", "msg_197"],
+      "logo_file": "/working_dir/c_df1dbb7fd61a807a/artifacts/file_generation/ttl=63d/intermediate/ezz_alshuyukh_assets/partners-logos/ministry-of-sport.png",
+      "logo_variants": [
+        "ministry-of-sport.png"
+      ],
+      "source": "Wikimedia Commons: https://upload.wikimedia.org/wikipedia/commons/7/76/Ministry_of_Sport_%28Saudi_Arabia%29_Logo.png",
+      "notes": "مؤكدة من أبو محسن، وتظهر في msg_167 (شعار الوزارة) وmsg_197 (كأس العالم للأندية السعودية 2023)."
+    },
+    {
+      "id": "roshn-saudi-league",
+      "name_ar": "دوري روشن السعودي",
+      "name_en": "Roshn Saudi League (SPL)",
+      "status": "confirmed",
+      "supporting_messages": ["msg_181", "msg_184"],
+      "logo_file": "/working_dir/c_df1dbb7fd61a807a/artifacts/file_generation/ttl=63d/intermediate/ezz_alshuyukh_assets/partners-logos/roshn-saudi-league.svg",
+      "logo_variants": [
+        "roshn-saudi-league.svg"
+      ],
+      "source": "Wikimedia Commons: https://upload.wikimedia.org/wikipedia/commons/4/42/Saudi_Pro_League_Logo.svg",
+      "notes": "مؤكدة من أبو محسن، وظاهرة في خلفية فعاليات الجوائز الكروية في msg_181 وmsg_184."
+    },
+    {
+      "id": "jeddah-superdome",
+      "name_ar": "جدة سوبر دوم (معرض الحج 2025)",
+      "name_en": "Jeddah Superdome",
+      "status": "confirmed",
+      "supporting_messages": ["msg_202", "msg_103"],
+      "logo_file": "/working_dir/c_df1dbb7fd61a807a/artifacts/file_generation/ttl=63d/intermediate/ezz_alshuyukh_assets/partners-logos/jeddah-superdome.svg",
+      "logo_variants": [
+        "jeddah-superdome.svg"
+      ],
+      "source": "Official Jeddah Superdome website: https://jeddahsuperdome.com/wp-content/uploads/2022/03/jsd-logo.svg",
+      "notes": "مؤكدة من أبو محسن، ولقطة جماعية لفريق الضيافة أمام بوابة مؤتمر ومعرض الحج في msg_202."
+    },
+    {
+      "id": "kaec",
+      "name_ar": "مدينة الملك عبدالله الاقتصادية",
+      "name_en": "King Abdullah Economic City (KAEC)",
+      "status": "confirmed",
+      "supporting_messages": [],
+      "logo_file": "/working_dir/c_df1dbb7fd61a807a/artifacts/file_generation/ttl=63d/intermediate/ezz_alshuyukh_assets/partners-logos/kaec.svg",
+      "logo_variants": [
+        "kaec.svg",
+        "kaec-light.svg"
+      ],
+      "source": "Official KAEC website: https://www.kaec.net/wp-content/themes/kaec/assets/images/kaec-logo.svg & kaec-logo-white.svg",
+      "notes": "مؤكدة من كلام أبو محسن؛ الشعار الرسمي المتجهي بنسختين (ملونة وبيضاء)."
+    },
+    {
+      "id": "saudi-binladin-group",
+      "name_ar": "مجموعة بن لادن السعودية",
+      "name_en": "Saudi Binladin Group (SBG)",
+      "status": "confirmed",
+      "supporting_messages": [],
+      "logo_file": "/working_dir/c_df1dbb7fd61a807a/artifacts/file_generation/ttl=63d/intermediate/ezz_alshuyukh_assets/partners-logos/saudi-binladin-group.png",
+      "logo_variants": [
+        "saudi-binladin-group.png"
+      ],
+      "source": "Wikimedia Commons (File:SaudiBinLadinGroupLogo.jpg, converted to transparent RGBA PNG)",
+      "notes": "مؤكدة من كلام أبو محسن."
+    },
+    {
+      "id": "formula-1-jeddah",
+      "name_ar": "فورمولا جدة / الفورمولا 1",
+      "name_en": "Formula 1 (Saudi Arabian GP)",
+      "status": "confirmed",
+      "supporting_messages": [],
+      "logo_file": "/working_dir/c_df1dbb7fd61a807a/artifacts/file_generation/ttl=63d/intermediate/ezz_alshuyukh_assets/partners-logos/formula-1.svg",
+      "logo_variants": [
+        "formula-1.svg"
+      ],
+      "source": "Wikimedia Commons: https://upload.wikimedia.org/wikipedia/commons/3/33/F1.svg",
+      "notes": "مؤكدة من كلام أبو محسن."
+    },
+    {
+      "id": "rubaiyat",
+      "name_ar": "شركة رباعيات",
+      "name_en": "Rubaiyat",
+      "status": "confirmed",
+      "supporting_messages": [],
+      "logo_file": "/working_dir/c_df1dbb7fd61a807a/artifacts/file_generation/ttl=63d/intermediate/ezz_alshuyukh_assets/partners-logos/rubaiyat.png",
+      "logo_variants": [
+        "rubaiyat.png",
+        "rubaiyat-light.png"
+      ],
+      "source": "Official Rubaiyat website: https://rubaiyat.com/cdn/shop/files/Emailers-Template_logo.png & Rubaiyat_Logo_Ar_white_1024x.png",
+      "notes": "مؤكدة من كلام أبو محسن؛ الشعار الرسمي عالي الدقة بنسختين (داكنة وبيضاء)."
+    },
+    {
+      "id": "bbc",
+      "name_ar": "لقاء BBC (هيئة الإذاعة البريطانية)",
+      "name_en": "BBC",
+      "status": "confirmed",
+      "supporting_messages": [],
+      "logo_file": "/working_dir/c_df1dbb7fd61a807a/artifacts/file_generation/ttl=63d/intermediate/ezz_alshuyukh_assets/partners-logos/bbc.svg",
+      "logo_variants": [
+        "bbc.svg"
+      ],
+      "source": "Wikimedia Commons: https://upload.wikimedia.org/wikipedia/commons/4/41/BBC_Logo_2021.svg",
+      "notes": "مؤكدة من كلام أبو محسن (لقاء إعلامي مع BBC)."
+    },
+    {
+      "id": "king-abdullah-medical-complex",
+      "name_ar": "مجمع الملك عبدالله الطبي بجدة",
+      "name_en": "King Abdullah Medical Complex Jeddah (KAMCJ)",
+      "status": "confirmed",
+      "supporting_messages": ["msg_185", "msg_186"],
+      "logo_file": null,
+      "logo_variants": [],
+      "source": null,
+      "notes": "مؤكدة من أبو محسن وموثقة بصور تسليم درع الشكر في msg_185 وmsg_186. لم يتوفر شعار SVG/PNG رسمي نظيف عبر الويب؛ يُعرض كاسم نصي أو يُطلب الشعار من العميل."
+    },
+    {
+      "id": "al-faisalya-welfare-society",
+      "name_ar": "الجمعية الفيصلية الخيرية النسوية",
+      "name_en": "Al Faisalya Women Welfare Society",
+      "status": "confirmed",
+      "supporting_messages": ["msg_170"],
+      "logo_file": null,
+      "logo_variants": [],
+      "source": null,
+      "notes": "مؤكدة من أبو محسن وموثقة بصورة الشعار في msg_170 (تنبيه: نص الملاحظة كتب خطأً جمعية النهضة، بينما الصورة الفعلية تعرض بوضوح الجمعية الفيصلية الخيرية النسوية). الموقع الرسمي alfaisalya.org.sa لم يوفر ملف شعار مباشر للتنزيل."
+    },
+    {
+      "id": "international-school",
+      "name_ar": "المدرسة العالمية",
+      "name_en": "International School",
+      "status": "confirmed",
+      "supporting_messages": [],
+      "logo_file": null,
+      "logo_variants": [],
+      "source": null,
+      "notes": "مؤكدة من كلام أبو محسن؛ يحتاج تأكيد الاسم الدقيق للمدرسة العالمية قبل جلب شعارها."
+    },
+    {
+      "id": "sheikh-mohammed-wajeeh-companies",
+      "name_ar": "شركات الشيخ محمد وجيه",
+      "name_en": "Sheikh Mohammed Wajeeh Companies",
+      "status": "confirmed",
+      "supporting_messages": [],
+      "logo_file": null,
+      "logo_variants": [],
+      "source": null,
+      "notes": "مؤكدة من كلام أبو محسن؛ يحتاج تأكيد الاسم التجاري/الشعار المعتمد من العميل."
+    },
+    {
+      "id": "saudi-aramco",
+      "name_ar": "أرامكو السعودية",
+      "name_en": "Saudi Aramco",
+      "status": "needs_client_approval",
+      "supporting_messages": ["msg_162"],
+      "logo_file": null,
+      "logo_variants": [],
+      "source": "Detected visually in msg_162.jpg (caption: جهة تم العمل معها)",
+      "notes": "ظهرت في صورة msg_162 كملاحظة «جهة تم العمل معها»، لكنها لم تُدرج صراحةً ضمن قائمة المؤكدين من أبو محسن — يلزم موافقة العميل قبل وضع الشعار."
+    },
+    {
+      "id": "laylati-group",
+      "name_ar": "مجموعة ليلتي",
+      "name_en": "Laylati Group",
+      "status": "needs_client_approval",
+      "supporting_messages": ["msg_166"],
+      "logo_file": null,
+      "logo_variants": [],
+      "source": "Detected in msg_166.txt & msg_166.jpg (caption: شعار/لوحة لعلامة مناسبات ليلتي جهة تم العمل معها)",
+      "notes": "ظهرت في msg_166 كجهة تم العمل معها، لكنها غير مدرجة بعد في قائمة أبو محسن المعتمدة."
+    },
+    {
+      "id": "al-ittihad-club",
+      "name_ar": "نادي الاتحاد السعودي",
+      "name_en": "Al-Ittihad Club",
+      "status": "needs_client_approval",
+      "supporting_messages": ["msg_181"],
+      "logo_file": null,
+      "logo_variants": [],
+      "source": "Detected in msg_181.txt",
+      "notes": "ظهر شعاره في الخلفية بجانب دوري روشن في msg_181 (صورة فعالية رياضية وليست دليل تعاقد مباشر)."
+    },
+    {
+      "id": "studio-sbc",
+      "name_ar": "برنامج Studio SBC (قناة SBC)",
+      "name_en": "Studio SBC",
+      "status": "needs_client_approval",
+      "supporting_messages": ["msg_187"],
+      "logo_file": null,
+      "logo_variants": [],
+      "source": "Detected in msg_187.txt",
+      "notes": "ظهور إعلامي لمدير الشركة مع أدوات القهوة في استوديو البرنامج — يُعرض في قسم التغطية الإعلامية بعد موافقة العميل."
+    },
+    {
+      "id": "fifa-club-world-cup-2023",
+      "name_ar": "كأس العالم للأندية FIFA السعودية 2023 (روح السعودية)",
+      "name_en": "FIFA Club World Cup Saudi Arabia 2023 (Visit Saudi)",
+      "status": "needs_client_approval",
+      "supporting_messages": ["msg_197"],
+      "logo_file": null,
+      "logo_variants": [],
+      "source": "Detected visually in msg_197.jpg",
+      "notes": "خلفية البطولة ظاهرة بوضوح خلف مضيفي القهوة في msg_197 (مرتبطة ببطولة 2023 تحت وزارة الرياضة)."
+    },
+    {
+      "id": "council-of-ngos-makkah",
+      "name_ar": "مجلس الجمعيات الأهلية بمنطقة مكة المكرمة",
+      "name_en": "Council of NGOs Makkah",
+      "status": "needs_client_approval",
+      "supporting_messages": ["msg_170"],
+      "logo_file": null,
+      "logo_variants": [],
+      "source": "Detected visually on lower stand in msg_170.jpg",
+      "notes": "يظهر على القاعدة السفلية أسفل شعار الجمعية الفيصلية في msg_170."
+    },
+    {
+      "id": "migaaf-events-parent",
+      "name_ar": "ميقاف لتنظيم المناسبات (الشركة الأم — ليست شريكاً)",
+      "name_en": "Migaaf Events (Parent Company)",
+      "status": "needs_client_approval",
+      "supporting_messages": ["msg_160"],
+      "logo_file": null,
+      "logo_variants": [],
+      "source": "Detected in msg_160.txt",
+      "notes": "الشركة الأم المالكة للعلامة التجارية وليست شريك نجاح خارجي؛ لا تُدرج في شريط الشركاء."
+    },
+    {
+      "id": "savola-foods",
+      "name_ar": "صافولا للأغذية",
+      "name_en": "Savola Foods",
+      "status": "rejected_by_client",
+      "supporting_messages": ["msg_323"],
+      "logo_file": null,
+      "logo_variants": [],
+      "source": "Excluded per Abu Mohsen directive (Dec 7)",
+      "notes": "مستبعدة نهائياً بأمر أبو محسن يوم 7 ديسمبر — لم يُنسخ شعارها."
+    },
+    {
+      "id": "ashraqat",
+      "name_ar": "أشرقت (مطوفي حجاج الدول العربية)",
+      "name_en": "Ashraqat",
+      "status": "rejected_by_client",
+      "supporting_messages": [],
+      "logo_file": null,
+      "logo_variants": [],
+      "source": "Excluded per Abu Mohsen directive (Dec 7)",
+      "notes": "مستبعدة نهائياً بأمر أبو محسن يوم 7 ديسمبر — لم يُنسخ شعارها."
+    },
+    {
+      "id": "casablanca-hotel-services",
+      "name_ar": "الدار البيضاء للخدمات الفندقية",
+      "name_en": "Casablanca Co. for Hotel Services",
+      "status": "rejected_by_client",
+      "supporting_messages": ["msg_95"],
+      "logo_file": null,
+      "logo_variants": [],
+      "source": "Excluded per Abu Mohsen directive (Dec 7)",
+      "notes": "مستبعدة نهائياً بأمر أبو محسن يوم 7 ديسمبر (ظهرت في msg_95) — لم يُنسخ شعارها."
+    },
+    {
+      "id": "gadreen",
+      "name_ar": "قادرين",
+      "name_en": "Gadreen",
+      "status": "rejected_by_client",
+      "supporting_messages": [],
+      "logo_file": null,
+      "logo_variants": [],
+      "source": "Excluded per Abu Mohsen directive (Dec 7)",
+      "notes": "مستبعدة نهائياً بأمر أبو محسن يوم 7 ديسمبر — لم يُنسخ شعارها."
+    },
+    {
+      "id": "rehlat-wa-manafe",
+      "name_ar": "رحلات ومنافع للسياحة",
+      "name_en": "Rehlat W Manafe Tourism Co.",
+      "status": "rejected_by_client",
+      "supporting_messages": ["msg_201"],
+      "logo_file": null,
+      "logo_variants": [],
+      "source": "Excluded per Abu Mohsen directive (Dec 7)",
+      "notes": "مستبعدة نهائياً بأمر أبو محسن يوم 7 ديسمبر (ظهرت في msg_201) — لم يُنسخ شعارها."
+    }
+  ]
+}
