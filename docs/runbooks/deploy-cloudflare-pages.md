@@ -21,14 +21,14 @@ git push → main (GitHub moain2028/abu-hassan-v2)
 ## أسرار GitHub (Settings → Secrets → Actions)
 | الاسم | القيمة | ملاحظة |
 |---|---|---|
-| `CLOUDFLARE_API_TOKEN` | توكن Cloudflare (حُدِّث 2026-12-14) | يجب أن يحمل **Account → Cloudflare Pages: Edit** |
-| `CLOUDFLARE_ACCOUNT_ID` | معرّف الحساب | — |
+| `CLOUDFLARE_API_TOKEN` | توكن `migaaf-pages-deploy` (2026-12-14) | **Cloudflare Pages: Edit** فقط، محصور بحساب Moain.learn@gmail.com's Account — مُتحقَّق: يصل لمشروع migaaf |
+| `CLOUDFLARE_ACCOUNT_ID` | `b410d19ebfba6e1b7b556d6ea2e1b23e` | حساب الدومين migaaf.com (مُتحقَّق من zone) |
 > لا تُكتب أي قيمة توكن في المستودع أو المحادثة. التدوير: Cloudflare → My Profile → API Tokens → Roll، ثم تحديث السر في GitHub.
 
 ## صلاحيات توكن Cloudflare المطلوبة (أقل صلاحيات تكفي)
 | النطاق | الصلاحية | لماذا |
 |---|---|---|
-| Account | **Cloudflare Pages: Edit** | النشر (المفقودة حالياً) |
+| Account | **Cloudflare Pages: Edit** | النشر — ✅ مفعّلة منذ 2026-12-14 (أول نشر ناجح run 49304039837) |
 | Account | Account Settings: Read | wrangler whoami |
 | Zone migaaf.com | Zone: Read · DNS: Edit · Zone Settings: Edit · SSL and Certificates: Edit · Cache Purge | الدومين وHTTPS |
 | Account / Zone | Email Routing Addresses: Edit · Email Routing Rules: Edit | بريد info@ (انظر `email-info-migaaf.md`) |
@@ -60,3 +60,8 @@ Actions: https://github.com/moain2028/abu-hassan-v2/actions/workflows/deploy-pag
 
 ## التراجع (Rollback)
 Cloudflare → Workers & Pages → `migaaf` → Deployments → النشر السابق → Rollback (فوري).
+
+
+## سجل
+- 2026-12-14: إنشاء توكن `migaaf-pages-deploy` (Pages: Edit، حساب ميقاف فقط)، تحديث السرّين، أول نشر تلقائي ناجح؛ migaaf.com و www يعرضان آخر نسخة.
+- رسالة `npx canceled … wrangler` في السجل **غير مؤثرة**: wrangler-action يفحص وجود wrangler ثم يثبّته بنفسه، والرفع ينجح بعدها.
