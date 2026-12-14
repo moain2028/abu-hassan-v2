@@ -45,7 +45,7 @@ const groups = [
       <div class="pour" data-alpha-video aria-hidden="true" data-nosnippet>
         <div class="poster"></div>
         <canvas width="448" height="640"></canvas>
-        <video data-src="/video/dallah-pour.mp4" muted playsinline loop preload="none" tabindex="-1" disableremoteplayback></video>
+        <video data-src="/video/dallah-pour.mp4" muted playsinline loop preload="none" tabindex={-1} {...{ disableremoteplayback: true }}></video>
       </div>
 
       <div class="head">

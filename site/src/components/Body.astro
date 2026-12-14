@@ -7,7 +7,6 @@
 // Visual system = tayfaldiafa-v2 (brushed metal, frames, drifting strips, lightbox) re-skinned in the logo's gold.
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
-import OrderForm from './OrderForm.astro';
 import Coverage from './Coverage.astro';
 import Works from './sec/Works.astro';
 import Uniforms from './sec/Uniforms.astro';
@@ -71,38 +70,22 @@ const whoHref = [U.hafl, U.service('taqm-rasmi'), U.service('makatib-mukhayamat'
     <div class="sec-head rv">
       <span class="label">خدماتنا</span>
       <h2 id="svc-title">{servicesTitle}</h2>
+      <span class="hint">اسحب لليسار <Icon name="arrow" /></span>
     </div>
-    {groups.map((g) => (
-      <div class="grp" id={`g-${g.id}`}>
-        <h3 class="svc-grp"><span>{g.t}</span><small>{g.s}</small></h3>
-        <div class="sgrid" style={`--n:${g.items.length}`}>
-          {g.items.map((s, i) => (
-            <article class="sc rv" style={`transition-delay:${i * 60}ms`} id={`svc-${s.slug}`}>
-              <a href={svcHref(s.slug)} class="sc-img" aria-label={`تفاصيل ${s.name}`}><Image src={IMG[s.image as ImgKey]} alt={ALT(s.image)} widths={[240, 420, 640]} sizes="(min-width:900px) 300px, 46vw" loading="lazy" style={`object-position:${POS(s.image)}`} /></a>
-              <h4 class="sc-t"><a href={svcHref(s.slug)}>{s.navName}</a></h4>
-              <div class="sc-acts">
-                <a href={waLink(waMsg(topic ?? s.name, cityName))} target="_blank" rel="noopener" data-ev={`wa_svc_${s.slug}`}><Icon name="wa" /> اطلب</a>
-                <a href={svcHref(s.slug)}>التفاصيل<span class="sr-only"> عن {s.name}</span></a>
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
-    ))}
-    <div class="grp" id="g-nisai">
-      <h3 class="svc-grp"><span>الخدمات النسائية</span><small>خصوصية وإشراف نسائي</small></h3>
-      <div class="sgrid" style={`--n:${NISAI.length}`}>
-        {NISAI.map((t, i) => (
-          <article class="sc rv" style={`transition-delay:${i * 60}ms`}>
-            <a href={U.topic(t.slug, t.group)} class="sc-img" aria-label={`تفاصيل ${t.nav}`}><Image src={IMG[t.image as ImgKey]} alt={ALT(t.image)} widths={[240, 420, 640]} sizes="(min-width:900px) 300px, 46vw" loading="lazy" style={`object-position:${POS(t.image)}`} /></a>
-            <h4 class="sc-t"><a href={U.topic(t.slug, t.group)}>{t.nav}</a></h4>
-            <div class="sc-acts">
-              <a href={waLink(waMsg(t.wa, cityName))} target="_blank" rel="noopener" data-ev={`wa_svc_${t.slug}`}><Icon name="wa" /> اطلب</a>
-              <a href={U.topic(t.slug, t.group)}>التفاصيل<span class="sr-only"> عن {t.nav}</span></a>
-            </div>
-          </article>
-        ))}
-      </div>
+    <!-- round 4 (owner voice): no «اطلب/التفاصيل» buttons — each arch card IS the link (same standard as «اختر زي طاقمك») -->
+    <div class="strip svc-strip">
+      {groups.flatMap((g) => g.items.map((s) => (
+        <a href={svcHref(s.slug)} class="svc-a arch">
+          <Image src={IMG[s.image as ImgKey]} alt={ALT(s.image)} widths={[240, 420, 800]} sizes="(min-width:900px) 230px, 44vw" loading="lazy" style={`object-position:${POS(s.image)}`} />
+          <span class="cap"><b>{s.navName}</b>{g.t}</span>
+        </a>
+      )))}
+      {NISAI.map((t) => (
+        <a href={U.topic(t.slug, t.group)} class="svc-a arch">
+          <Image src={IMG[t.image as ImgKey]} alt={ALT(t.image)} widths={[240, 420, 800]} sizes="(min-width:900px) 230px, 44vw" loading="lazy" style={`object-position:${POS(t.image)}`} />
+          <span class="cap"><b>{t.nav}</b>الخدمات النسائية</span>
+        </a>
+      ))}
     </div>
     <div class="sec-foot rv"><a class="btn btn-glass" href={U.services}>كل الخدمات وتفاصيلها</a></div>
   </div>
@@ -154,9 +137,8 @@ const whoHref = [U.hafl, U.service('taqm-rasmi'), U.service('makatib-mukhayamat'
     <div class="sec-head rv">
       <span class="label">كيف نشتغل</span>
       <h2 id="steps-title">من رسالتك إلى يوم المناسبة</h2>
-      <span class="hint">اسحب لليسار <Icon name="arrow" /></span>
     </div>
-    <ol class="strip steps">{STEPS.map((s, i) => <li class="step"><span class="st-k">الخطوة {['الأولى', 'الثانية', 'الثالثة', 'الرابعة'][i]}</span><b>{s.t}</b><span>{s.d}</span></li>)}</ol>
+    <ol class="tline">{STEPS.map((s) => <li class="rv"><b>{s.t}</b><span>{s.d}</span></li>)}</ol>
   </div>
 </section>
 
@@ -198,21 +180,32 @@ const whoHref = [U.hafl, U.service('taqm-rasmi'), U.service('makatib-mukhayamat'
   </div>
 </section>
 
-<!-- تواصل + جهّز طلبك -->
+<!-- round 4 (owner voice): no open form at the bottom — ONE button opens the order popup -->
 <section class="sec on-deep glow contact" id="contact" aria-labelledby="ct-title">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <span class="label">عرض سعر</span>
-      <h2 id="ct-title">جهّز طلبك <span class="rg-text">في ثلاث ثوانٍ</span></h2>
-      <p>اختر التفاصيل ونفتح لك واتساب برسالة مرتبة — بدون نماذج طويلة. أو اتصل مباشرة على <a href={`tel:+${SITE.phoneIntl}`} dir="ltr" class="rg-text tel-in">{SITE.phone}</a>.</p>
+  <div class="wrap ct">
+    <h2 id="ct-title">جهّز طلبك <span class="rg-text">في ثلاث ثوانٍ</span></h2>
+    <p>اختر المناسبة والمدينة والخدمات، ونفتح لك واتساب برسالة مرتبة.</p>
+    <div class="duo fit">
+      <a href="/about/#contact" class="btn btn-rg" data-order-open data-city={cityName} aria-haspopup="dialog" data-ev="order_home"><Icon name="book" /> جهّز طلبك</a>
+      <a href={waLink(waMsg(topic ?? 'حجز ضيافة', cityName))} class="btn btn-wine" target="_blank" rel="noopener" data-ev="wa_home_end"><Icon name="wa" /> واتساب مباشر</a>
     </div>
-    <OrderForm id="order" ev="wa_order" city={cityName} />
   </div>
 </section>
 
-
-
 <style>
+  .svc-a { width: 44%; max-width: 220px; aspect-ratio: 3 / 4.4; }
+  .svc-a .cap { font-size: .74rem; color: var(--cream-3); }
+  .svc-a .cap b { font-size: .98rem; }
+  @media (min-width: 900px) { .svc-a { width: 230px; } }
+  .tline { position: relative; display: grid; gap: 14px; max-width: 640px; margin-inline: auto; padding-inline-start: 30px; }
+  .tline::before { content: ""; position: absolute; inset-inline-start: 9px; top: 10px; bottom: 10px; width: 1.5px; background: linear-gradient(180deg, transparent, #c9a24a 12%, #c9a24a 88%, transparent); }
+  .tline li { position: relative; display: grid; gap: 4px; padding: 14px 16px; border-radius: 18px; background: var(--brush), linear-gradient(180deg, rgba(22,40,72,.55), rgba(12,16,26,.85)); box-shadow: inset 0 1px 0 rgba(255,242,214,.08), 0 0 0 1px rgba(201,162,74,.32); }
+  .tline li::before { content: ""; position: absolute; inset-inline-start: -27px; top: 20px; width: 13px; height: 13px; border-radius: 50%; background: var(--grad-rg-v); box-shadow: 0 0 0 4px var(--ink), 0 0 14px rgba(226,194,122,.6); }
+  .tline b { font-family: var(--f-head); font-size: 1.1rem; color: var(--rg-hi); }
+  .tline span { font-size: var(--fs-sm); line-height: 1.85; color: var(--cream-2); }
+  .ct { text-align: center; max-width: 620px; }
+  .ct h2 { font-size: var(--fs-h2, 1.7rem); }
+  .ct p { color: var(--cream-2); margin: 8px auto 16px; font-size: var(--fs-sm); }
   /* who — 3 tall framed cards per row (Keif §2) */
   .who-sec { padding-block: 40px; }
   .who-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
