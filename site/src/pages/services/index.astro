@@ -8,7 +8,7 @@ import CtaBand from '../../components/inner/CtaBand.astro';
 import Filter from '../../components/inner/Filter.astro';
 import Tile from '../../components/inner/Tile.astro';
 import { SERVICES } from '../../data/services';
-import { NISAI, OCCASIONS } from '../../data/topics';
+import { NISAI } from '../../data/topics';
 import { GROUPS } from '../../data/nav';
 import { SERVICES_INDEX } from '../../data/home';
 import { IMG, ALT, POS, type ImgKey } from '../../lib/images';
@@ -35,7 +35,7 @@ const ld = [crumbsLd(crumbs), { '@type': 'ItemList', name: 'خدمات شركة 
       <div class="xgrid blk-body">
         {NISAI.map((t) => <Tile img={IMG[t.image as ImgKey]} alt={ALT(t.image)} pos={POS(t.image)} name={t.nav} desc={t.h1.split(' — ')[1]} c="nisai" lb="nisai" topic={t.wa} href={U.topic(t.slug, t.group)} />)}
       </div>
-      <div class="sec-foot"><a class="btn btn-glass" href={U.occasions}>المناسبات التي نخدمها · {OCCASIONS.length}</a></div>
+      <div class="sec-foot"><a class="btn btn-glass" href={U.occasions}>المناسبات التي نخدمها</a></div>
     </div>
   </section>
   <CtaBand title="تبي أكثر من خدمة؟ خذ حفلاً كاملاً" text="نجمع لك الطاقم والكوش والبوفيه والتمور في عرض مكتوب واحد وفاتورة واحدة — اطلب عرضك الآن." wa={waMsg('حفل كامل')} link={{ href: U.hafl, t: 'تفاصيل الحفل الكامل' }} />

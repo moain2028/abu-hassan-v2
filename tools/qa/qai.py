@@ -23,7 +23,7 @@ JS = r'''() => {
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
-        for path in ['/','/services/','/services/qahwajiin/','/services/kosha-qaat/','/hafl-kamil/','/portfolio/','/partners/','/about/','/faq/','/contact/','/cities/','/cities/jeddah/','/privacy/','/links/','/404.html']:
+        for path in ['/','/services/','/services/qahwajiin/','/services/kosha-qaat/','/hafl-kamil/','/portfolio/','/partners/','/about/','/faq/','/about/','/cities/','/cities/jeddah/','/privacy/','/links/','/404.html']:
           for w, h in [(320, 640), (390, 844), (768, 1024), (1440, 900)]:
             pg = await b.new_page(viewport={'width': w, 'height': h})
             errs = []

@@ -8,7 +8,7 @@ async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
         ctx=await b.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,device_scale_factor=2); pg=await ctx.new_page()
-        for path in ['/','/services/','/uniforms/','/offerings/','/portfolio/','/contact/','/cities/jeddah/','/hafl-kamil/']:
+        for path in ['/','/services/','/uniforms/','/offerings/','/portfolio/','/about/','/cities/jeddah/','/hafl-kamil/']:
             await pg.goto(B+path,wait_until='load'); html=await pg.content()
             n=await pg.evaluate("[...document.querySelectorAll('a.btn, a.pill-btn')].filter(a=>/(تواصل|اتصال) مباشر/.test(a.textContent)).length")
             ok(n==0, f'{path} no «تواصل/اتصال مباشر» button')  # the phone channel card on /contact/ stays (as in Tayf)

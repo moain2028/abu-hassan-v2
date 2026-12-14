@@ -8,7 +8,8 @@ import { Image } from 'astro:assets';
 import { IMG, ALT, POS, type ImgKey } from '../../lib/images';
 export type CatItem = { k: string; t: string; s?: string; cat: string; href?: string; hrefT?: string };
 interface Props { items: CatItem[]; cats: { id: string; t: string }[]; group: string; label: string; feature?: boolean; frame?: 'arch' | 'fcard' }
-const { items, cats, group, label, feature = true, frame = 'fcard' } = Astro.props;
+// round 4 (owner voice 14-12): no big first card — every tile is the same size; tap opens the photo whole.
+const { items, cats, group, label, feature = false, frame = 'fcard' } = Astro.props;
 const count = (c: string) => items.filter((i) => i.cat === c).length;
 ---
 <div class="stick" data-cat-bar>

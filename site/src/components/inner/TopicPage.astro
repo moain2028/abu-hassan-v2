@@ -19,7 +19,7 @@ interface Props { t: Topic }
 const { t } = Astro.props;
 const isOcc = t.group === 'occasion';
 const path = U.topic(t.slug, t.group);
-const hub = isOcc ? { name: 'المناسبات', href: U.occasions } : { name: 'خدماتنا', href: U.services };
+const hub = isOcc ? { name: 'أعمالنا والمناسبات', href: U.works } : { name: 'خدماتنا', href: U.services };
 const crumbs = [HOME_CRUMB, hub, { name: t.nav, href: path }];
 const img = IMG[t.image as ImgKey];
 const ai = isAi(t.image);

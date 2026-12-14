@@ -4,18 +4,38 @@ import PageHero from '../components/inner/PageHero.astro';
 import Works from '../components/sec/Works.astro';
 import Uniforms from '../components/sec/Uniforms.astro';
 import CtaBand from '../components/inner/CtaBand.astro';
-import { ABOUT, WHY, STEPS } from '../data/home';
+import Icon from '../components/Icon.astro';
+import { ABOUT, CONTACT } from '../data/home';
 import { IMG } from '../lib/images';
 import { U, HOME_CRUMB, crumbsLd, waMsg } from '../lib/routes';
-import { SITE } from '../lib/site';
+import { SITE, waLink, telLink } from '../lib/site';
 const crumbs = [HOME_CRUMB, { name: 'من نحن', href: U.about }];
-const ld = [crumbsLd(crumbs), { '@type': 'AboutPage', name: ABOUT.seo.h1, about: { '@id': `${SITE.url}/#business` } }];
+// round 4 (owner voice 14-12): «تواصل» merged here — /contact/ 301 → /about/#contact. One page = who we are + how to reach us.
+const ld = [crumbsLd(crumbs), { '@type': ['AboutPage', 'ContactPage'], name: ABOUT.seo.h1, about: { '@id': `${SITE.url}/#business` }, mainEntity: { '@id': `${SITE.url}/#business` } }];
 const A = SITE.address;
+const map = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${A.street} ${A.district} ${A.city}`)}`;
 ---
 <Inner title={ABOUT.seo.title} desc={ABOUT.seo.desc} ld={ld} og={IMG.t166}>
   <PageHero crumbs={crumbs} kicker={`منذ ${SITE.since}`} h1={ABOUT.seo.h1} lede={ABOUT.lede} img={IMG.t166} pos="50% 40%" facts={[{ pre: 'منذ ', b: String(SITE.since) }, { t: 'رجال ونساء' }, { t: 'إحدى علامات ميقاف' }]} wa={waMsg('استفسار عن شركة ميقاف للمناسبات')} />
 
-  <section class="blk on-ink" aria-labelledby="story-h">
+  <section class="blk on-ink reach" id="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <h2 class="blk-h" id="contact-h">تواصل معنا</h2>
+      <p class="r-lede">{CONTACT.lede}</p>
+      <div class="r-row">
+        <a class="r-btn wa" href={waLink()} target="_blank" rel="noopener" data-ev="wa_contact"><Icon name="wa" /> واتساب</a>
+        <a class="r-btn" href={telLink} data-ev="call_contact"><Icon name="phone" /> <span dir="ltr">{SITE.phone}</span></a>
+      </div>
+      <a href="/about/#contact" class="btn btn-rg r-order" data-order-open aria-haspopup="dialog" data-ev="order_about"><Icon name="book" /> جهّز طلبك</a>
+      <ul class="socs" aria-label="حساباتنا الرسمية">
+        {SITE.socials.map((x) => <li><a href={x.url} target="_blank" rel="noopener me" data-ev={`social_${x.id}`} aria-label={x.name}><Icon name={x.id as 'insta'} /><span>{x.name}</span></a></li>)}
+      </ul>
+      <a class="addr" href={map} target="_blank" rel="noopener"><Icon name="pin" class="w-5 h-5" /><span><b>المقر الرئيسي — جدة</b><small>{A.street}، {A.district}، {A.city} {A.postal}</small></span></a>
+      <p class="note-s">{CONTACT.hoursNote}</p>
+    </div>
+  </section>
+
+  <section class="blk on-deep" aria-labelledby="story-h">
     <div class="wrap">
       <h2 class="blk-h" id="story-h">خمسة وعشرون عاماً في سطور</h2>
       <ol class="tl blk-body">
@@ -26,7 +46,7 @@ const A = SITE.address;
     </div>
   </section>
 
-  <section class="blk on-deep" aria-labelledby="vals-h">
+  <section class="blk on-ink" aria-labelledby="vals-h">
     <div class="wrap">
       <h2 class="blk-h" id="vals-h">ما نلتزم به في كل مناسبة</h2>
       <ol class="steps cols blk-body">{ABOUT.values.map((v) => <li class="rv"><b>{v.t}</b><p>{v.d}</p></li>)}</ol>
@@ -34,7 +54,7 @@ const A = SITE.address;
     </div>
   </section>
 
-  <section class="blk on-ink" aria-labelledby="legal-h">
+  <section class="blk on-deep" aria-labelledby="legal-h">
     <div class="wrap">
       <h2 class="blk-h" id="legal-h">جهة رسمية تصدر لك فاتورة ضريبية</h2>
       <dl class="legal blk-body rv">
@@ -48,11 +68,28 @@ const A = SITE.address;
     </div>
   </section>
 
-  <Uniforms bg="on-deep" />
+  <Uniforms bg="on-ink" />
   <Works />
   <CtaBand title="حيّاك.. والباقي علينا" wa={waMsg('استفسار عن شركة ميقاف للمناسبات')} />
 </Inner>
 <style>
+  .reach .wrap { max-width: 560px; text-align: center; }
+  .r-lede { color: var(--cream-2); font-size: var(--fs-sm); line-height: 1.9; margin: -4px auto 14px; max-width: 44ch; }
+  .r-row { display: flex; justify-content: center; gap: 8px; }
+  .r-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 42px; padding: 0 16px; border-radius: 999px; font-size: .9rem; color: var(--rg-hi);
+    background: rgba(12,18,30,.7); box-shadow: inset 0 1px 0 rgba(255,242,214,.1), 0 0 0 1px rgba(201,162,74,.45); transition: background .2s; }
+  .r-btn:hover { background: rgba(201,162,74,.1); }
+  .r-btn.wa :global(svg) { color: #25d366; }
+  .r-btn :global(svg) { width: 18px; height: 18px; }
+  .r-btn span { font-family: var(--f-num); letter-spacing: .04em; }
+  .r-order { margin: 12px auto 0; height: 48px; padding: 0 28px; width: auto; display: inline-flex; }
+  .socs { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 16px auto 12px; }
+  .socs a { display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 12px; border-radius: 999px; font-size: .8rem; color: var(--cream-2); box-shadow: 0 0 0 1px rgba(201,162,74,.28); }
+  .socs a :global(svg) { width: 16px; height: 16px; color: var(--rg-hi); }
+  .socs a:hover { background: rgba(201,162,74,.08); }
+  .addr { display: inline-flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 16px; text-align: start; color: var(--rg-hi); box-shadow: 0 0 0 1px rgba(201,162,74,.3); background: rgba(12,18,30,.55); }
+  .addr b { display: block; font-family: var(--f-head); font-size: .95rem; }
+  .addr small { font-size: var(--fs-xs); color: var(--cream-2); }
   .tl { position: relative; display: grid; gap: 14px; max-width: 760px; margin-inline: auto; padding-inline-start: 26px; }
   .tl::before { content: ""; position: absolute; inset-inline-start: 8px; top: 8px; bottom: 8px; width: 1.5px; background: linear-gradient(180deg, transparent, var(--rg) 10%, var(--rg) 90%, transparent); }
   .tl li { position: relative; padding: 14px 16px; border-radius: 16px; border: 1px solid var(--line-2); background: linear-gradient(180deg, rgba(23,29,40,.75), rgba(13,17,24,.8)); }

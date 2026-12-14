@@ -6,23 +6,49 @@ import Catalog from '../components/inner/Catalog.astro';
 import CtaBand from '../components/inner/CtaBand.astro';
 import { ALL_SHOTS as SHOTS, CATS } from '../lib/gallery';
 import { PORTFOLIO } from '../data/home';
-import { ALT, IMG } from '../lib/images';
+import { Image } from 'astro:assets';
+import { ALT, IMG, POS, type ImgKey } from '../lib/images';
+import { OCCASIONS } from '../data/topics';
 import { SITE } from '../lib/site';
 import { U, HOME_CRUMB, crumbsLd, waMsg } from '../lib/routes';
 const crumbs = [HOME_CRUMB, { name: 'أعمالنا', href: U.works }];
 const used = [...new Set(SHOTS.map((s) => s.cat))];
 const SVC_OF: Record<string, string> = { qahwajiin: 'qahwajiin', qahwajiyat: 'qahwajiyat', rasmi: 'taqm-rasmi', taqm: 'qahwajiin', kosha: 'kosha-qaat', makatib: 'makatib-mukhayamat', shaabi: 'rukn-shaabi', tumur: 'tumur-shokolata', buffet: 'buffet-muqabbilat', idda: 'idda-dalal' };
 const cats = used.map((c) => ({ id: c, t: CATS[c] }));
-const items = SHOTS.filter((s) => s.k !== 't013').map((s) => ({ k: s.k, t: s.b, s: s.s, cat: s.cat, href: s.cat === 'mashrubat' ? U.offerings : SVC_OF[s.cat] ? U.service(SVC_OF[s.cat]) : U.works, hrefT: CATS[s.cat] }));
+// round 4 (owner voice 14-12): أعمالنا = المناسبات + المعرض. The gallery opens with the single best photo of EACH
+// category (a tour of everything we do), then the rest by score; the filter narrows it.
+const OCC_KEYS = new Set<string>(OCCASIONS.map((t) => t.image));
+const POOL = SHOTS.filter((s) => !OCC_KEYS.has(s.k)); // the occasions strip above already shows these
+const firsts = used.map((c) => POOL.find((s) => s.cat === c)!).filter(Boolean);
+const ordered = [...firsts, ...POOL.filter((s) => !firsts.includes(s))];
+const items = ordered.map((s) => ({ k: s.k, t: s.b, s: s.s, cat: s.cat, href: s.cat === 'mashrubat' ? U.offerings : SVC_OF[s.cat] ? U.service(SVC_OF[s.cat]) : U.works, hrefT: CATS[s.cat] }));
 const ld = [crumbsLd(crumbs), { '@type': 'ImageGallery', name: 'معرض أعمال شركة ميقاف للمناسبات', author: { '@id': `${SITE.url}/#business` }, image: SHOTS.map((s) => ({ '@type': 'ImageObject', contentUrl: new URL(s.img.src, SITE.url).href, name: s.b, description: ALT(s.k) })) }];
 ---
 <Inner title={PORTFOLIO.seo.title} desc={PORTFOLIO.seo.desc} ld={ld} og={SHOTS[0].img}>
   <PageHero crumbs={crumbs} kicker="أعمالنا" h1={PORTFOLIO.seo.h1} lede={PORTFOLIO.lede} img={IMG.t013} pos="50% 45%" wa={waMsg('معرض الأعمال')} compact facts={[{ b: String(SHOTS.length), t: ' صورة حقيقية' }, { t: 'من مناسباتنا' }]} />
-  <section class="blk on-ink cat-blk">
+  <section class="blk on-deep occ-blk" id="occasions" aria-labelledby="occ-h">
+    <div class="wrap">
+      <div class="sec-head"><span class="label">المناسبات</span><h2 id="occ-h">لكل مناسبة ترتيبها</h2></div>
+      <div class="strip">
+        {OCCASIONS.map((t) => (
+          <a href={U.topic(t.slug, t.group)} class="occ arch">
+            <Image src={IMG[t.image as ImgKey]} alt={ALT(t.image)} widths={[280, 480, 800]} sizes="(min-width:900px) 220px, 46vw" loading="lazy" style={`object-position:${POS(t.image)}`} />
+            <span class="cap"><b>{t.nav}</b>{t.h1.split(' — ')[1]}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="blk on-ink cat-blk" aria-label="معرض الصور">
     <div class="wrap">
       <Catalog items={items} cats={cats} group="portfolio" label="تصفية الأعمال" frame="arch" />
     </div>
   </section>
   <CtaBand title="تبي مناسبتك تكون الصورة الجاية؟" wa={waMsg('ضيافة مناسبة')} />
 </Inner>
-<style>.cat-blk { padding-top: 6px; }</style>
+<style>
+  .cat-blk { padding-top: 10px; }
+  .occ-blk { padding-block: 22px 8px; }
+  .occ { width: 46%; max-width: 220px; aspect-ratio: 3 / 4.3; }
+  @media (min-width: 900px) { .occ { width: 210px; } .occ-blk .strip { justify-content: center; } }
+</style>

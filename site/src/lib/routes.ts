@@ -21,11 +21,13 @@ export const U = {
   partners: '/partners/',
   about: '/about/',
   faq: '/faq/',
-  contact: '/contact/',
+  /** round 4: «تواصل» merged into «من نحن» — /contact/ 301 → /about/ (public/_redirects) */
+  contact: '/about/#contact',
   privacy: '/privacy/',
   terms: '/terms/',
   links: '/links/',
-  occasions: '/occasions/',
+  /** round 4: المناسبات live inside «أعمالنا» — /occasions/ 301 → /portfolio/#occasions; each /occasions/{slug}/ page stays */
+  occasions: '/portfolio/#occasions',
   /** صفحات تقرير 04: الخدمات النسائية تحت /services/ والمناسبات السبع تحت /occasions/ */
   topic: (slug: string, group: 'nisai' | 'occasion') => (group === 'occasion' ? `/occasions/${slug}/` : `/services/${slug}/`),
 } as const;
@@ -41,7 +43,7 @@ export const IMAGE_RIGHTS = {
   creditText: `${SITE.fullName} — جدة`,
   copyrightNotice: `© ${SITE.fullName}. جميع الحقوق محفوظة.`,
   license: `${SITE.url}/privacy/#image-rights`,
-  acquireLicensePage: `${SITE.url}/contact/`,
+  acquireLicensePage: `${SITE.url}/about/`,
 } as const;
 
 export const imageObjectLd = (o: { url: string; id?: string; caption?: string; width?: number; height?: number }) => {

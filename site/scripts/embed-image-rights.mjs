@@ -44,7 +44,7 @@ const XMP_PACKET = `<?xpacket begin="\uFEFF" id="W5M0MpCehiHzreSzNTczkc9d"?>
         <rdf:Seq>
           <rdf:li rdf:parseType="Resource">
             <plus:LicensorName>${OWNER}</plus:LicensorName>
-            <plus:LicensorURL>${SITE_URL}/contact/</plus:LicensorURL>
+            <plus:LicensorURL>${SITE_URL}/about/</plus:LicensorURL>
           </rdf:li>
         </rdf:Seq>
       </plus:Licensor>

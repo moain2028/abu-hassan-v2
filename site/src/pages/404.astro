@@ -11,7 +11,7 @@ import { CITIES } from '../data/cities';
     <div class="wrap">
       <ul class="tags center">
         <li><a href="/">الرئيسية</a></li><li><a href={U.services}>خدماتنا</a></li><li><a href={U.hafl}>حفل كامل</a></li>
-        <li><a href={U.works}>أعمالنا</a></li><li><a href={U.cities}>المدن</a></li><li><a href={U.contact}>تواصل</a></li>
+        <li><a href={U.works}>أعمالنا</a></li><li><a href={U.cities}>المدن</a></li><li><a href={U.contact}>من نحن والتواصل</a></li>
       </ul>
       <ul class="tags center" style="margin-top:14px">{SERVICES.map((s) => <li><a href={U.service(s.slug)}>{s.navName}</a></li>)}</ul>
       <ul class="tags center" style="margin-top:14px">{CITIES.map((c) => <li><a href={U.city(c.slug)}>{c.name}</a></li>)}</ul>
