@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
@@ -61,6 +62,13 @@ for (const block of images.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
   assert(variants.size > 0 && variants.size <= 1000);
 }
 const gallery = read('portfolio/index.html');
+const grid = gallery.split('data-cat-grid')[1].split('</ul>')[0];
+const photos = new Set([...grid.matchAll(/\/_astro\/([\w.-]+\.(?:webp|jpe?g))/gi)].map(m => m[1]));
+assert(photos.size > 0, 'Missing gallery image URLs');
+for (const name of photos) {
+  const digest = createHash('sha256').update(fs.readFileSync(path.join('dist/_astro', name))).digest('hex').slice(0, 16);
+  assert(name.includes('.seal-' + digest + '.'), 'Unversioned or stale photo: ' + name);
+}
 const count = (gallery.match(/<li [^>]*data-cat="/g)||[]).length;
 assert(count>0 && gallery.includes('>'+count+'</b> صورة في المعرض'));
 assert(gallery.match(/data-f="all"[^>]*>[^<]*<span[^>]*>(\d+)/)?.[1]===String(count));

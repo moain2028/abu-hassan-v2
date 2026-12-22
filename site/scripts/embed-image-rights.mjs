@@ -11,6 +11,7 @@
  * `src/assets/photos/*.jpg` stems only.
  */
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import sharp from 'sharp';
 import path from 'node:path';
 import { SITE_URL } from '../site.config.mjs';
@@ -291,6 +292,27 @@ if (fs.existsSync(ASTRO_DIR)) {
     }
   }
   await Promise.all(Array.from({length: 4}, worker));
+
+  // Astro fingerprints the source before this pass, but /_astro is immutable for a year.
+  // Fingerprint the final bytes as well. Retain old links for already cached HTML.
+  const stamped = new Map();
+  for (const name of published) {
+    if (!workStems.has(name.split('.')[0]) || /\.seal-[a-f0-9]{16}\./.test(name)) continue;
+    const bytes = fs.readFileSync(path.join(ASTRO_DIR, name));
+    if (!bytes.includes(XMP_BUF) && !bytes.includes(XMP_GEN_BUF)) continue;
+    const digest = createHash('sha256').update(bytes).digest('hex').slice(0, 16);
+    const next = name.replace(/(\.(?:webp|jpe?g))$/i, '.seal-' + digest + '$1');
+    fs.writeFileSync(path.join(ASTRO_DIR, next), bytes);
+    stamped.set(name, next);
+  }
+  for (const file of fs.readdirSync(DIST, {recursive: true}).filter(f => /\.(html|xml|json)$/.test(f))) {
+    const target = path.join(DIST, file);
+    const before = fs.readFileSync(target, 'utf8');
+    const after = before.replace(/\/_astro\/([\w.-]+\.(?:webp|jpe?g))/gi,
+      (url, name) => stamped.has(name) ? '/_astro/' + stamped.get(name) : url);
+    if (after !== before) fs.writeFileSync(target, after);
+  }
+  console.log('[seal] Content-versioned images: ' + stamped.size);
 }
 
 // Also embed rights into dist/og/og-default.jpg
