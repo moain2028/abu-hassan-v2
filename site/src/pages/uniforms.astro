@@ -11,11 +11,14 @@ import { UNIFORMS_PAGE as P } from '../data/home';
 import { IMG, ALT, POS } from '../lib/images';
 import { SITE } from '../lib/site';
 import { U, HOME_CRUMB, crumbsLd, faqLd, abs, waMsg } from '../lib/routes';
-// Tayf «طريقة الكتالوجات» (14469534): sticky category buttons, first visit = 2 per category, then «عرض الكل»
+// تظهر كل صور الأزياء النسائية من أول زيارة مع عيّنة من بقية الفئات.
 import { comparePhotos, isWork, type PhotoKey } from '../data/media';
 const approved = P.items.filter(it => isWork(it.k)).sort((a, b) => comparePhotos(a.k as PhotoKey, b.k as PhotoKey));
 const seen: Record<string, number> = {};
-const items = approved.map((it) => ({ ...it, first: (seen[it.cat] = (seen[it.cat] ?? 0) + 1) <= (it.cat === 'nisai' ? 5 : 2) }));
+const items = approved.map((it) => {
+  seen[it.cat] = (seen[it.cat] ?? 0) + 1;
+  return { ...it, first: it.cat === 'nisai' || seen[it.cat] <= 2 };
+});
 const cats = P.cats.map((c) => ({ k: c.id, label: c.t, n: approved.filter((i) => i.cat === c.id).length })).filter((c) => c.n);
 const crumbs = [HOME_CRUMB, { name: 'الأزياء', href: U.uniforms }];
 const ld = [crumbsLd(crumbs), faqLd(P.faqs), { '@type': 'CollectionPage', name: P.seo.h1, about: { '@id': `${SITE.url}/#business` },

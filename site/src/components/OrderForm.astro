@@ -8,12 +8,16 @@ import { SERVICES } from '../data/services';
 import { NISAI } from '../data/topics';
 interface Props { id: string; ev?: string; city?: string; title?: string }
 const { id, ev = 'wa_form', city, title } = Astro.props;
-const OCCASIONS = ['زواج', 'ملكة وخطوبة', 'فعالية رسمية أو حكومية', 'مؤتمر أو معرض', 'استقبال شركة', 'عزيمة ومجلس', 'عزاء', 'تخرج', 'مناسبة أخرى'];
+const OCCASIONS = [
+  'زواج', 'ملكة وخطوبة', 'فعالية رسمية أو حكومية', 'مؤتمر أو معرض',
+  'استقبال شركة', 'عزيمة ومجلس', 'عزاء', 'تخرج',
+  'اليوم الوطني السعودي', 'يوم التأسيس', 'مناسبة أخرى',
+];
 ---
 <form class="order" id={id}>
   {title && <h2 class="of-h">{title}</h2>}
   <div class="two">
-    <label class="fld"><span>المناسبة</span><select name="occasion">{OCCASIONS.map((o) => <option>{o}</option>)}</select></label>
+    <label class="fld"><span>المناسبة</span><select name="occasion" data-pk="occasion">{OCCASIONS.map((o) => <option>{o}</option>)}</select></label>
     <label class="fld"><span>المدينة</span><select name="city" data-pk="grid">{CITIES.map((c) => <option selected={c.name === city}>{c.name}</option>)}</select></label>
     <label class="fld"><span>التاريخ</span><input type="date" name="date" aria-describedby="d-hint" /></label>
     <label class="fld"><span>عدد الضيوف</span><select name="guests"><option>أقل من 50</option><option>50 – 100</option><option>100 – 300</option><option>300 – 700</option><option>أكثر من 700</option></select></label>
