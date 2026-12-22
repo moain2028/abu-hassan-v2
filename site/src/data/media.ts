@@ -25,6 +25,7 @@ const highlights: PhotoKey[] = [
   'w528145', 'wf84ffa', 'w6e2648', 'wab5f06',
 ];
 const late = new Set<PhotoKey>([
+  'w3889ec', 'w1a3ae7', // لقطة شاشة باسم حساب، ومجلس في وسطه جزء مموّه
   'w463f8d', 'w229bc8', 'wa09d0a', 'wf4dac1', 't181', 't179', 'w65b8eb',
   'w292db0', 'wb8fbf0', 't031', 'w9698d6', 'wf6b0a5', 'wdfcef2', 'v142',
   't091', 't067', 'w7f6806', 'w7bc71b', 'w14e395', 'w343bab', 'w0b004f',
