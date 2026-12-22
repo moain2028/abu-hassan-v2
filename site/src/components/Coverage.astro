@@ -15,7 +15,6 @@ const LBL: Record<string, { x: number; y: number; a: 'start' | 'end' }> = {
   riyadh: { x: 214, y: 150, a: 'start' },
   sharqiya: { x: 312, y: 104, a: 'start' },
 };
-const name = (slug: string) => CITIES.find((c) => c.slug === slug)?.name ?? slug;
 const items = CITIES.filter((c) => CITY_XY[c.slug]).map((c, k) => {
   const [x, y] = CITY_XY[c.slug];
   const l = LBL[c.slug];

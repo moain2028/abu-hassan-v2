@@ -1,5 +1,5 @@
 /**
- * Post-build IPTC/XMP Image Rights Embedder (Zero-dependency, Node 22+)
+ * Post-build IPTC/XMP Image Rights Embedder (Node 22+)
  *
  * Sharp strips metadata during Astro's image optimization pipeline.
  * This script injects standard XMP/IPTC rights metadata (Google Search Central
@@ -11,6 +11,7 @@
  * `src/assets/photos/*.jpg` stems only.
  */
 import fs from 'node:fs';
+import sharp from 'sharp';
 import path from 'node:path';
 import { SITE_URL } from '../site.config.mjs';
 const OWNER = 'شركة ميقاف للمناسبات — ضيافة الشيوخ';
@@ -217,29 +218,57 @@ const workStems = new Set(
     .map((f) => f.replace(/\.[^.]+$/, ''))
 );
 
+// Stamp only publication copies. Strip location/device metadata before adding rights.
+const seal = fs.readFileSync('public/brand/seal-512.png');
+const marks = new Map();
+const published = new Set();
+for (const file of fs.readdirSync(DIST,{recursive:true}).filter(f => f.endsWith('.html'))) {
+  const html = fs.readFileSync(path.join(DIST,file),'utf8');
+  for (const m of html.matchAll(/\/_astro\/([\w.-]+\.(?:webp|jpe?g))/gi)) published.add(m[1]);
+}
+async function protect(raw, ext) {
+  const img = sharp(raw);
+  const { width, height } = await img.metadata();
+  const size = Math.min(230, Math.round(Math.min(width, height) * 0.21));
+  if (!marks.has(size)) {
+    const { data, info } = await sharp(seal).resize(size).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    for (let i = 3; i < data.length; i += 4) data[i] = Math.round(data[i] * 0.16);
+    marks.set(size, await sharp(data, {raw:info}).png().toBuffer());
+  }
+  const stamped = img.autoOrient().composite([{input: marks.get(size), gravity:'centre'}]);
+  return (ext === '.webp' ? stamped.webp({quality:85, effort:2}) : stamped.jpeg({quality:88})).toBuffer();
+}
 let webpCount = 0;
 let jpgCount = 0;
 let skipped = 0;
 
 if (fs.existsSync(ASTRO_DIR)) {
-  for (const name of fs.readdirSync(ASTRO_DIR)) {
-    const ext = path.extname(name).toLowerCase();
-    if (ext !== '.webp' && ext !== '.jpg' && ext !== '.jpeg') continue;
-    const stem = name.split('.')[0];
-    if (!workStems.has(stem)) {
-      skipped++;
-      continue;
-    }
-    CUR = stem.startsWith('gen-') ? XMP_GEN_BUF : XMP_BUF;
-    const fullPath = path.join(ASTRO_DIR, name);
-    const raw = fs.readFileSync(fullPath);
-    const updated = ext === '.webp' ? injectWebpXmp(raw) : injectJpegXmp(raw);
-    if (updated) {
-      fs.writeFileSync(fullPath, updated);
-      if (ext === '.webp') webpCount++;
-      else jpgCount++;
+  const queue = fs.readdirSync(ASTRO_DIR);
+  async function worker() {
+    while (queue.length) {
+      const name = queue.pop();
+      const ext = path.extname(name).toLowerCase();
+      if (ext !== '.webp' && ext !== '.jpg' && ext !== '.jpeg') continue;
+      const stem = name.split('.')[0];
+      if (!published.has(name) || !workStems.has(stem)) {
+        skipped++;
+        continue;
+      }
+      const fullPath = path.join(ASTRO_DIR, name);
+      if (stem === 'hero-majlis-navy' || /mannequin|stock|mockup|catalog-suit/.test(stem)) continue;
+      const original = fs.readFileSync(fullPath);
+      if (original.includes(XMP_BUF) || original.includes(XMP_GEN_BUF)) continue;
+      const raw = await protect(original, ext);
+      CUR = stem.startsWith('gen-') ? XMP_GEN_BUF : XMP_BUF;
+      const updated = ext === '.webp' ? injectWebpXmp(raw) : injectJpegXmp(raw);
+      if (updated) {
+        fs.writeFileSync(fullPath, updated);
+        if (ext === '.webp') webpCount++;
+        else jpgCount++;
+      }
     }
   }
+  await Promise.all(Array.from({length: 4}, worker));
 }
 
 // Also embed rights into dist/og/og-default.jpg

@@ -16,7 +16,7 @@ const explore = [
   { href: U.offerings, t: 'التقديمات' },
   { href: U.hafl, t: 'حفل كامل' },
   { href: U.works, t: 'أعمالنا والمناسبات' },
-  { href: U.partners, t: 'جهات ورعاية خدمناها' },
+  { href: U.partners, t: 'جهات خدمناها' },
   { href: U.about, t: 'من نحن والتواصل' },
   { href: U.faq, t: 'الأسئلة الشائعة' },
 ];
@@ -32,7 +32,7 @@ const year = new Date().getFullYear();
       <p class="fdesc">ضيافة المناسبات كاملة من جهة واحدة — في جدة ومكة والرياض والطائف والمنطقة الشرقية.</p>
       <div class="duo fit fcta">
         <a href={waLink()} class="btn btn-rg" target="_blank" rel="noopener" data-ev="wa_footer"><Icon name="wa" /> واتساب</a>
-        <a href={telLink} class="btn btn-wine" data-ev="call_footer"><Icon name="phone" /> <span dir="ltr">{SITE.phone}</span></a>
+        <a href={telLink} class="btn btn-wine" data-ev="call_footer"><Icon name="phone" /> الحجز السريع <span dir="ltr">{SITE.phone}</span></a>
       </div>
       <ul class="soc" aria-label="حساباتنا">
         {SITE.socials.map((s) => <li><a href={s.url} target="_blank" rel="noopener me" aria-label={`${s.name} ${s.handle}`}><Icon name={s.id as 'insta'} /></a></li>)}
@@ -68,7 +68,7 @@ const year = new Date().getFullYear();
           <b>{SITE.legalName}</b>
           <span>{A.street}، {A.district}، {A.city} {A.postal}</span>
           <span>س.ت <span dir="ltr">{SITE.cr}</span> · الرقم الضريبي <span dir="ltr">{SITE.vat}</span></span>
-          <span>هاتف الشركة <span dir="ltr" class="num">{SITE.companyPhone}</span></span>
+          <span>هاتف الشركة والإدارة <span dir="ltr" class="num">{SITE.companyPhone}</span></span>
         </address>
       </div>
     </div>

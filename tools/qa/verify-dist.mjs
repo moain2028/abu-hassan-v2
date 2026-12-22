@@ -4,7 +4,8 @@ import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { createHash } from 'node:crypto';
 
-const DIST = new URL('../../site/dist/', import.meta.url).pathname;
+import { fileURLToPath } from 'node:url';
+const DIST = fileURLToPath(new URL('../../site/dist/', import.meta.url));
 const PHONE = '966555449674';                 // رقم الحجز المعتمد — كل الأزرار (ADR-0016)
 // رقم الشركة (ميقاف): مسموح نصاً في كتلة بيانات الشركة وعقدة Organization فقط (ADR-0016، يلغي جزئياً ADR-0008).
 // ممنوع في أي زر/رابط اتصال أو واتساب — نقارن بصمته (sha256 لآخر 9 أرقام) داخل روابط tel: و wa.me فقط.

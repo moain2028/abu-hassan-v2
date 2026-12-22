@@ -14,9 +14,8 @@ import { Picture } from 'astro:assets';
 import Icon from './Icon.astro';
 import Wordmark from './Wordmark.astro';
 import fire from '../assets/photos/hero-majlis-navy.jpg';
-import { waLink, telLink, SITE } from '../lib/site';
+import { waLink, SITE } from '../lib/site';
 import { U } from '../lib/routes';
-import { HOME } from '../data/home';
 import { CITIES } from '../data/cities';
 
 // Round 1 (#13): local landing pages reuse THIS hero («كأنها الرئيسية») with their own indexable H1, line, points,
@@ -34,7 +33,7 @@ const groups = [
 ---
 <section class="hero" aria-labelledby="hero-title" data-hero>
   <div class="bg" aria-hidden="true">
-    <Picture src={fire} formats={['avif', 'webp']} widths={[480, 800, 1152]} sizes="100vw" alt="" loading="eager" fetchpriority="high" class="bg-img" />
+    <Picture src={fire} formats={['avif', 'webp']} widths={[480, 800, 1152]} sizes="100vw" aria-hidden="true" alt="" loading="eager" fetchpriority="high" class="bg-img" />
   </div>
 
   <div class="wrap inner">
@@ -55,7 +54,7 @@ const groups = [
       </div>
       {local
         ? <h1 id="hero-title" class="tag">{P.h1}</h1>
-        : <h1 id="hero-title" class="tag">ضيافة المناسبات كاملة من جهة واحدة<span class="sr-only"> — {HOME.seo.h1}</span></h1>}
+        : <h1 id="hero-title" class="tag">ضيافة المناسبات كاملة من جهة واحدة</h1>}
       <p class="lede">{P.lede ?? 'قهوجيين وصبابات، وطاقم رسمي، وكوش وبوفيهات — نرتّبها لك كاملة بعرض سعر مكتوب وفاتورة ضريبية.'}</p>
       <ul class="pts">{(P.pts ?? ['رجال ونساء', 'طاقم سعودي للرسميات', 'حفل كامل']).map((x) => <li>{x}</li>)}</ul>
     </div>
@@ -75,35 +74,24 @@ const groups = [
     </div>
 
     <div class="proof" role="group" aria-label="أرقامنا">
-      <div><span class="ar">منذ</span><b class="num" data-count="2001" data-from="1975">2001</b><a href={U.about}>خمسة وعشرون عاماً</a></div>
+      <div><span class="ar">منذ</span><b class="num">2001</b><a href={U.about}>خمسة وعشرون عاماً</a></div>
       <a class="cue" href="#who" aria-label="انزل لتشاهد المزيد"><span class="drop" aria-hidden="true"></span><span class="chev" aria-hidden="true"></span></a>
       {P.proofCity
         ? <div><span class="ar">{P.proofCity.t}</span><b class="num">{P.proofCity.b}</b><a href={P.proofCity.href}>{P.proofCity.b === "جدة" ? "حي المروة" : "من مقرنا في جدة"}</a></div>
-        : <div><span class="ar">نخدم</span><b class="num" data-count="5" data-from="0">5</b><a href={U.cities}>مدن ومناطق</a></div>}
+        : <div><span class="ar">نخدم</span><b class="num">{CITIES.length}</b><a href={U.cities}>مدن ومناطق</a></div>}
     </div>
   </div>
 
   <div class="fx" aria-hidden="true">
-    <img class="smoke" src="/fx/smoke-1.webp" alt="" width="560" height="1000" decoding="async" fetchpriority="low" loading="lazy" />
+    <img class="smoke" aria-hidden="true" src="/fx/smoke-1.webp" alt="" width="560" height="1000" decoding="async" fetchpriority="low" loading="lazy" />
     <div class="sparks">{Array.from({ length: 10 }).map((_, i) => <i style={`--i:${i}`} />)}</div>
   </div>
 </section>
 
 <script>
   const hero = document.querySelector<HTMLElement>('[data-hero]')!;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // pause decorative motion when the hero is off-screen (battery, smooth scrolling)
   new IntersectionObserver(([e]) => hero.classList.toggle('off', !e.isIntersecting)).observe(hero);
-  // count-up numerals (Keif treatment) once visible
-  if (!reduce) {
-    const io = new IntersectionObserver((es) => es.forEach((e) => {
-      if (!e.isIntersecting) return; io.unobserve(e.target);
-      const el = e.target as HTMLElement, to = +el.dataset.count!, from = +(el.dataset.from || 0), t0 = performance.now(), d = 1400;
-      const step = (t: number) => { const p = Math.min(1, (t - t0) / d), k = 1 - Math.pow(1 - p, 4); el.textContent = String(Math.round(from + (to - from) * k)); if (p < 1) requestAnimationFrame(step); };
-      requestAnimationFrame(step);
-    }), { threshold: .6 });
-    hero.querySelectorAll('.proof [data-count]').forEach((n) => io.observe(n));
-  }
 </script>
 <script>import '../scripts/alpha-video';</script>
 

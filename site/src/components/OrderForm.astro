@@ -19,6 +19,7 @@ const OCCASIONS = ['زواج', 'ملكة وخطوبة', 'فعالية رسمية
     <label class="fld"><span>عدد الضيوف</span><select name="guests"><option>أقل من 50</option><option>50 – 100</option><option>100 – 300</option><option>300 – 700</option><option>أكثر من 700</option></select></label>
   </div>
   <label class="fld full"><span>الخدمات المطلوبة</span><select name="svc" multiple data-pk="multi">{[...SERVICES.map((s) => s.navName), ...NISAI.map((t) => t.nav)].map((n, i) => <option selected={i === 0}>{n}</option>)}</select></label>
+  <small>يفتح واتساب لمراجعة طلبك قبل إرساله. <a href="/privacy/"><u>سياسة الخصوصية</u></a></small>
   <button class="btn btn-rg send" type="submit" data-ev={ev}><Icon name="wa" /> أرسل الطلب عبر واتساب</button>
 </form>
 
@@ -33,7 +34,7 @@ const OCCASIONS = ['زواج', 'ملكة وخطوبة', 'فعالية رسمية
       e.preventDefault();
       const d = new FormData(f);
       const msg = `السلام عليكم، أبي أحجز ضيافة من شركة ميقاف للمناسبات:\n• المناسبة: ${d.get('occasion')}\n• المدينة: ${d.get('city')}\n• التاريخ: ${d.get('date') || 'لم يحدد بعد'}\n• عدد الضيوف: ${d.get('guests')}\n• الخدمات: ${d.getAll('svc').join('، ') || 'حسب اقتراحكم'}`;
-      (window as unknown as { dataLayer?: unknown[] }).dataLayer?.push({ event: 'whatsapp_click', cta_place: f.querySelector<HTMLElement>('[data-ev]')?.dataset.ev || 'form', page_path: location.pathname });
+      document.dispatchEvent(new Event('migaaf:order'));
       window.open(waLink(msg), '_blank', 'noopener');
     });
   });

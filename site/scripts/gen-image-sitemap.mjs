@@ -27,18 +27,23 @@ for (const r of routes) {
   const html = fs.readFileSync(path.join(DIST, r === '/' ? 'index.html' : path.join(r.slice(1), 'index.html')), 'utf8');
   if (/name="robots"\s+content="[^"]*noindex/i.test(html)) continue;
   const seen = new Set(); const imgs = [];
+  const key = (url) => url.split('/').pop().split('.')[0];
   const og = html.match(/<meta\s+property="og:image"\s+content="([^"]+)"/i);
   if (og && og[1].startsWith(ORIGIN)) {
     const rel = og[1].slice(ORIGIN.length).split('?')[0];
-    if (fs.existsSync(path.join(DIST, rel)) && !seen.has(rel)) { seen.add(rel); imgs.push(rel); }
+    if (fs.existsSync(path.join(DIST, rel)) && !seen.has(key(rel))) { seen.add(key(rel)); imgs.push(rel); }
   }
   for (const m of html.matchAll(/<img[^>]+>/g)) {
     const tag = m[0];
     if (/aria-hidden="true"/i.test(tag) || /\salt(=""|[\s>/])/.test(tag)) continue; // decorative (empty or bare alt)
-    const src = tag.match(/src="([^"]+)"/)?.[1]?.split('?')[0];
-    if (!src || !src.startsWith('/_astro/') || seen.has(src)) continue;
-    if (!fs.existsSync(path.join(DIST, src.slice(1)))) continue;
-    seen.add(src); imgs.push(src);
+    // Use the largest real responsive candidate, never a missing derivative.
+    const fallback = tag.match(/\ssrc="([^"]+)"/)?.[1];
+    const choices = (tag.match(/\ssrcset="([^"]+)"/)?.[1] || '').split(',')
+      .map(part => part.trim().split(/\s+/))
+      .sort((a,b) => parseInt(b[1]) - parseInt(a[1])).map(([url]) => url);
+    const src = [...choices, fallback].find(url => url?.startsWith('/_astro/') && fs.existsSync(path.join(DIST,url)));
+    if (!src || seen.has(key(src))) continue;
+    seen.add(key(src)); imgs.push(src);
   }
   if (!imgs.length) continue;
   pages++; total += imgs.length;

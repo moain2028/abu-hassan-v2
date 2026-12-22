@@ -9,10 +9,10 @@ import CtaBand from '../components/inner/CtaBand.astro';
 import { PARTNERS_PAGE } from '../data/home';
 import { byCats, PROOF, VIP } from '../lib/gallery';
 import { U, HOME_CRUMB, crumbsLd, waMsg } from '../lib/routes';
-const crumbs = [HOME_CRUMB, { name: 'جهات ورعاية خدمناها', href: U.partners }];
+const crumbs = [HOME_CRUMB, { name: 'جهات خدمناها', href: U.partners }];
 ---
 <Inner title={PARTNERS_PAGE.seo.title} desc={PARTNERS_PAGE.seo.desc} ld={[crumbsLd(crumbs)]}>
-  <HubHero img={IMG.w07add2} crumbs={crumbs} kicker="جهات ورعاية خدمناها" h1={PARTNERS_PAGE.seo.h1} lede={PARTNERS_PAGE.lede} wa={waMsg('ضيافة جهة أو شركة')} />
+  <HubHero img={IMG.w07add2} crumbs={crumbs} kicker="جهات خدمناها" h1={PARTNERS_PAGE.seo.h1} lede={PARTNERS_PAGE.lede} wa={waMsg('ضيافة جهة أو شركة')} />
   <Partners full />
   <Proof id="proof" label="دروع وشهادات" title="توثيق وإنجازات" sub="دروع شكر وشهادة موسوعة غينيس وتتويجات خدمنا ضيوفها" shots={PROOF} />
   <Proof id="vip" label="مع ضيوفنا" title="لحظات مع ضيوف الفعاليات الكبرى" shots={VIP} bg="on-ink" />

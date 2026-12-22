@@ -81,7 +81,7 @@ function mount(root: HTMLElement) {
 }
 
 const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !saveData) {
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !saveData && !(matchMedia('(pointer: coarse)').matches && navigator.hardwareConcurrency <= 4)) {
   const go = () => document.querySelectorAll<HTMLElement>('[data-alpha-video]').forEach(mount);
   const idle = () => ('requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 1200 }) : setTimeout(go, 200));
   document.readyState === 'complete' ? idle() : addEventListener('load', idle, { once: true });

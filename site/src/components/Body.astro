@@ -15,7 +15,6 @@ import { IMG, ALT, POS } from '../lib/images';
 import { waLink, SITE } from '../lib/site';
 import { U, waMsg } from '../lib/routes';
 import { SERVICES } from '../data/services';
-import { CITIES } from '../data/cities';
 import { GROUPS } from '../data/nav';
 import { HOME_FAQS, WHY, STEPS, AUDIENCES } from '../data/home';
 import { MIX } from '../lib/gallery';
@@ -34,7 +33,7 @@ interface Props {
   shots?: Shot[]; faqs?: { q: string; a: string }[];
   worksTitle?: string; faqTitle?: string; servicesTitle?: string;
 }
-const { place = '', cityName, topic, first = [], svcHref = U.service, shots, faqs = HOME_FAQS, worksTitle, faqTitle = 'قبل ما تراسلنا', servicesTitle = 'كل ما تحتاجه مناسبتك — من جهة واحدة' } = Astro.props;
+const { cityName, topic, first = [], svcHref = U.service, shots, faqs = HOME_FAQS, worksTitle, faqTitle = 'قبل ما تراسلنا', servicesTitle = 'كل ما تحتاجه مناسبتك — من جهة واحدة' } = Astro.props;
 const rank = (slug: string) => (first.includes(slug) ? first.indexOf(slug) : 99);
 const groups = GROUPS.map((g) => ({ ...g, items: SERVICES.filter((s) => s.group === g.id).sort((a, b) => rank(a.slug) - rank(b.slug)) }));
 // button contract (structure-analysis §4): every audience card opens the place its words promise

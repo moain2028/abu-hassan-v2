@@ -4,6 +4,8 @@
 // بالفوتر وعقدة Organization فقط — لا يُستخدم في أي زر.
 import { SITE_URL } from '../../site.config.mjs';
 
+const socialUser = 'migaafevent';
+const socialHandle = '@' + socialUser;
 export const SITE = {
   /** الاسم القصير الظاهر (الهيدر، العناوين، الرسائل) */
   name: 'شركة ميقاف للمناسبات',
@@ -26,13 +28,13 @@ export const SITE = {
   geo: { lat: 21.6105, lng: 39.2136 },
   /** الحسابات الرسمية (من المالك 2026-12-14) */
   socials: [
-    { id: 'insta', name: 'إنستغرام', handle: '@cooffeka4k', url: 'https://www.instagram.com/cooffeka4k' },
-    { id: 'tiktok', name: 'تيك توك', handle: '@coffeehowtheshewk12', url: 'https://www.tiktok.com/@coffeehowtheshewk12' },
-    { id: 'x', name: 'إكس', handle: '@5mohvk', url: 'https://x.com/5mohvk' },
-    { id: 'snap', name: 'سناب شات', handle: 'سناب شات', url: 'https://snapchat.com/t/cWibPjy9' },
+    { id: 'insta', name: 'إنستغرام', handle: socialHandle, url: 'https://www.instagram.com/' + socialUser },
+    { id: 'tiktok', name: 'تيك توك', handle: socialHandle, url: 'https://www.tiktok.com/@' + socialUser },
+    { id: 'x', name: 'إكس', handle: socialHandle, url: 'https://x.com/' + socialUser },
+    { id: 'snap', name: 'سناب شات', handle: socialHandle, url: 'https://www.snapchat.com/add/' + socialUser },
   ],
   /** حساب إكس لبطاقات تويتر */
-  xHandle: '@5mohvk',
+  xHandle: socialHandle,
   hq: 'jeddah',
 } as const;
 

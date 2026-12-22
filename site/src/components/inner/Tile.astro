@@ -7,7 +7,7 @@ interface Props { img: ImageMetadata; alt: string; name: string; desc?: string; 
 // round 4 (owner voice): no button pairs on cards — the photo opens whole, the title/line opens the page
 const { img, alt, name, desc, c, first, lb, pos, href, hrefT = 'التفاصيل' } = Astro.props;
 ---
-<article class="tile pcard" data-c={c} data-first={first ? '' : undefined}>
+<article class="tile pcard" data-c={c} data-gallery={lb} data-first={first ? '' : undefined}>
   <div class="pimg" data-lb={lb} data-cap={name} data-sub={desc}>
     <Image src={img} alt={alt} widths={[240, 420, 720]} sizes="(min-width:900px) 280px, 46vw" loading="lazy" style={pos ? `object-position:${pos}` : undefined} />
   </div>

@@ -12,20 +12,20 @@ import { OCCASIONS } from '../data/topics';
 import { SITE } from '../lib/site';
 import { U, HOME_CRUMB, crumbsLd, waMsg } from '../lib/routes';
 const crumbs = [HOME_CRUMB, { name: 'أعمالنا', href: U.works }];
-const used = [...new Set(SHOTS.map((s) => s.cat))];
 const SVC_OF: Record<string, string> = { qahwajiin: 'qahwajiin', qahwajiyat: 'qahwajiyat', rasmi: 'taqm-rasmi', taqm: 'qahwajiin', kosha: 'kosha-qaat', makatib: 'makatib-mukhayamat', shaabi: 'rukn-shaabi', tumur: 'tumur-shokolata', buffet: 'buffet-muqabbilat', idda: 'idda-dalal' };
-const cats = used.map((c) => ({ id: c, t: CATS[c] }));
 // round 4 (owner voice 14-12): أعمالنا = المناسبات + المعرض. The gallery opens with the single best photo of EACH
 // category (a tour of everything we do), then the rest by score; the filter narrows it.
 const OCC_KEYS = new Set<string>(OCCASIONS.map((t) => t.image));
 const POOL = SHOTS.filter((s) => !OCC_KEYS.has(s.k)); // the occasions strip above already shows these
+const used = [...new Set(POOL.map(s => s.cat))];
+const cats = used.map(c => ({ id: c, t: CATS[c] }));
 const firsts = used.map((c) => POOL.find((s) => s.cat === c)!).filter(Boolean);
 const ordered = [...firsts, ...POOL.filter((s) => !firsts.includes(s))];
 const items = ordered.map((s) => ({ k: s.k, t: s.b, s: s.s, cat: s.cat, href: s.cat === 'mashrubat' ? U.offerings : SVC_OF[s.cat] ? U.service(SVC_OF[s.cat]) : U.works, hrefT: CATS[s.cat] }));
-const ld = [crumbsLd(crumbs), { '@type': 'ImageGallery', name: 'معرض أعمال شركة ميقاف للمناسبات', author: { '@id': `${SITE.url}/#business` }, image: SHOTS.map((s) => ({ '@type': 'ImageObject', contentUrl: new URL(s.img.src, SITE.url).href, name: s.b, description: ALT(s.k) })) }];
+const ld = [crumbsLd(crumbs), { '@type': 'ImageGallery', name: 'معرض أعمال شركة ميقاف للمناسبات', author: { '@id': `${SITE.url}/#business` }, image: ordered.map((s) => ({ '@type': 'ImageObject', contentUrl: new URL(s.img.src, SITE.url).href, name: s.b, description: ALT(s.k) })) }];
 ---
 <Inner title={PORTFOLIO.seo.title} desc={PORTFOLIO.seo.desc} ld={ld} og={SHOTS[0].img}>
-  <PageHero crumbs={crumbs} kicker="أعمالنا" h1={PORTFOLIO.seo.h1} lede={PORTFOLIO.lede} img={IMG.t013} pos="50% 45%" wa={waMsg('معرض الأعمال')} compact facts={[{ b: String(SHOTS.length), t: ' صورة حقيقية' }, { t: 'من مناسباتنا' }]} />
+  <PageHero crumbs={crumbs} kicker="أعمالنا" h1={PORTFOLIO.seo.h1} lede={PORTFOLIO.lede} img={IMG.t013} pos="50% 45%" wa={waMsg('معرض الأعمال')} compact facts={[{ b: String(items.length), t: ' صورة في المعرض' }, { t: 'من مناسباتنا' }]} />
   <section class="blk on-deep occ-blk" id="occasions" aria-labelledby="occ-h">
     <div class="wrap">
       <div class="sec-head"><span class="label">المناسبات</span><h2 id="occ-h">لكل مناسبة ترتيبها</h2></div>

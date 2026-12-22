@@ -9,7 +9,7 @@ import Faq from '../components/inner/Faq.astro';
 import CtaBand from '../components/inner/CtaBand.astro';
 import { OFFERINGS_PAGE as P } from '../data/home';
 import { DRINKS } from '../data/topics';
-import { isAi } from '../data/media';
+import { isWork } from '../data/media';
 import { Image } from 'astro:assets';
 import { IMG, ALT, POS } from '../lib/images';
 import { SITE } from '../lib/site';
@@ -37,7 +37,7 @@ const ld = [crumbsLd(crumbs), faqLd(P.faqs), { '@type': 'CollectionPage', name: 
       <ol class="drinks blk-body">
         {DRINKS.map((d, i) => (
           <li class="drink rv" style={`transition-delay:${(i % 4) * 50}ms`}>
-            <span class="d-img" data-lb="drinks" data-cap={d.name} data-sub={d.when}><Image src={(IMG as Record<string, ImageMetadata>)[d.image]} alt={ALT(d.image)} widths={[200, 360]} sizes="(min-width:900px) 200px, 40vw" loading="lazy" style={`object-position:${POS(d.image)}`} />{isAi(d.image) && <em class="d-ai">توضيحية</em>}</span>
+            {d.image && isWork(d.image) && <span class="d-img" data-lb="drinks" data-cap={d.name} data-sub={d.when}><Image src={(IMG as Record<string, ImageMetadata>)[d.image]} alt={ALT(d.image)} widths={[200, 360]} sizes="(min-width:900px) 200px, 40vw" loading="lazy" style={`object-position:${POS(d.image)}`} /></span>}
             <span class="d-tx"><b>{d.name}</b><span>{d.desc}</span><small>متى يُقدَّم: {d.when}</small></span>
           </li>
         ))}
@@ -58,7 +58,7 @@ const ld = [crumbsLd(crumbs), faqLd(P.faqs), { '@type': 'CollectionPage', name: 
   .drink { display: grid; grid-template-columns: 112px 1fr; gap: 12px; align-items: start; padding: 10px; border-radius: 18px; background: linear-gradient(180deg, rgba(22,30,46,.85), rgba(11,15,24,.9)); box-shadow: 0 0 0 1px rgba(201,162,74,.3); }
   .d-img { position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 12px; cursor: zoom-in; box-shadow: 0 0 0 1px rgba(232,205,140,.45); }
   .d-img img { width: 100%; height: 100%; object-fit: cover; }
-  .d-ai { position: absolute; inset-inline: 6px; bottom: 6px; padding: 1px 6px; border-radius: 999px; font-style: normal; font-size: .62rem; text-align: center; color: var(--cream-2); background: rgba(6,8,11,.7); }
+  .drink .d-tx:first-child { grid-column: 1 / -1; }
   .d-tx { display: grid; gap: 4px; }
   .d-tx b { font-family: var(--f-head); font-size: 1.1rem; color: var(--rg-hi); }
   .d-tx span { font-size: var(--fs-xs); line-height: 1.8; color: var(--cream-2); }

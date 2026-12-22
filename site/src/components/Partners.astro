@@ -7,17 +7,19 @@ interface Props { full?: boolean }
 const { full = false } = Astro.props;
 // round 4 (owner voice): first THREE rows only — 9 on phones (3×3), 18 on desktop (6×3) — then «عرض كل الجهات»
 const FIRST = 9;
+const ministries = PARTNERS.filter(l => l.slug.startsWith('ministry-'));
+const others = PARTNERS.filter(l => !l.slug.startsWith('ministry-'));
 ---
 {SHOW_PARTNERS && <section class="sec partners" id="partners" data-chrome>
   <div class="wrap">
     <div class="sec-head">
       <span class="label">ثقة الجهات الكبرى</span>
-      <h2>جهات ورعاية خدمناها</h2>
+      <h2>جهات خدمناها</h2>
       <p class="kinds">وزارات · بطولات عالمية · شركات كبرى · جامعات · مؤتمر ومعرض الحج</p>
     </div>
     <div class:list={['logos', { open: full }]} id="logos">
-      {PARTNERS.map((l, i) => (
-        <figure class:list={['logo', { more: i >= FIRST }]} data-lb="partners" data-cap={l.name} data-sub={l.where} title={l.name}>
+      {[...ministries, ...others].map((l, i) => (
+        <figure data-kind={i < ministries.length ? 'وزارة' : 'جهة'} class:list={['logo', { more: i >= FIRST }]} data-lb="partners" data-cap={l.name} data-sub={l.where} title={l.name}>
           {l.logo
             ? <img src={l.logo} alt={`شعار ${l.name} — من الجهات التي خدمتها شركة ميقاف للمناسبات`} width={l.w} height={l.h} loading="lazy" decoding="async" />
             : <span class="nm">{l.name}</span>}
@@ -39,6 +41,8 @@ const FIRST = 9;
 </script>
 
 <style>
+  .logo[data-kind="وزارة"]::after { content: "وزارة"; position: absolute; bottom: 3px; right: 5px; font-size: .7rem; color: #153b36; }
+  .logo[data-kind="وزارة"] img { height: 57%; top: 8%; }
   .partners { background: #f6f0e4; color: #0e1421; }
   .partners .sec-head { margin-bottom: 18px; }
   .partners .sec-head h2 { color: #0e1421; }

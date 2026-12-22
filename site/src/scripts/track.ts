@@ -10,11 +10,11 @@ const ID = import.meta.env.PUBLIC_GTAG_ID as string | undefined;
 const ADS_WA = import.meta.env.PUBLIC_GADS_WA as string | undefined;
 const ADS_CALL = import.meta.env.PUBLIC_GADS_CALL as string | undefined;
 
-function gtag(...a: unknown[]) { w.dataLayer!.push(a); }
+function gtag(..._args: unknown[]) { w.dataLayer!.push(arguments); }
 let loaded = false;
 const load = () => {
   if (loaded || !ID) return; loaded = true;
-  w.gtag = gtag; gtag('js', new Date()); gtag('config', ID, { anonymize_ip: true });
+  w.gtag = gtag; gtag('js', new Date()); gtag('config', ID, { anonymize_ip: true, page_location: location.origin + location.pathname, page_referrer: document.referrer.split(/[?#]/)[0] });
   const s = document.createElement('script'); s.async = true; s.src = `https://www.googletagmanager.com/gtag/js?id=${ID}`; document.head.appendChild(s);
 };
 if (ID) {
@@ -29,6 +29,11 @@ document.addEventListener('click', (e) => {
   const kind = /^https:\/\/wa\.me\//.test(href) ? 'whatsapp' : href.startsWith('tel:') ? 'call' : '';
   if (!kind) return;
   const where = a.dataset.ev || a.closest('section,header,footer,dialog')?.id || a.closest('section,header,footer,dialog')?.tagName.toLowerCase() || 'page';
+  conversion(kind, where);
+}, { capture: true });
+
+document.addEventListener('migaaf:order', () => conversion('whatsapp', 'order_form'));
+function conversion(kind: 'call' | 'whatsapp', where: string) {
   w.dataLayer!.push({ event: `${kind}_click`, cta_place: where, page_path: location.pathname });
   if (ID) {
     load();
@@ -36,4 +41,4 @@ document.addEventListener('click', (e) => {
     const conv = kind === 'whatsapp' ? ADS_WA : ADS_CALL;
     if (conv) gtag('event', 'conversion', { send_to: conv, transport_type: 'beacon' });
   }
-}, { capture: true });
+}

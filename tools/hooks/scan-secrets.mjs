@@ -2,7 +2,7 @@
 import { execSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-// الرقم الثاني للعميل لا يُكتب في المستودع؛ نقارن بصمته (sha256 لآخر 9 أرقام بلا 0/966).
+// ADR-0016 permits the company number only in the two canonical data fields.
 const FORBIDDEN_SHA = 'caa7e3b9c5fdabdf7dd05de7ea8d414b1d590f5e2b1d4f6fa6f84a6ad6a4f993';
 const hasForbidden = (text) => [...text.matchAll(/(?:\+?966|0)?\s?(5\d{8})/g)]
   .some((m) => createHash('sha256').update(m[1]).digest('hex') === FORBIDDEN_SHA);
@@ -29,7 +29,11 @@ for (const f of files) {
   for (const [re, name] of PATTERNS) {
     if (re.test(text) && f !== 'scripts/scan-secrets.mjs') { console.error(`✘ ${f}: ${name}`); hits++; }
   }
-  if (hasForbidden(text)) { console.error(`✘ ${f}: الرقم الثاني للعميل (لا يُنشر)`); hits++; }
+  // Keep scanning every other occurrence, including tel: and WhatsApp links.
+  const checked = f === 'site/src/lib/site.ts'
+    ? text.replace(/^  companyPhone(?:Intl)?: '(?:0|966)5\d{8}',$/gm, '')
+    : text;
+  if (hasForbidden(checked)) { console.error(`✘ ${f}: الرقم الثاني للعميل (لا يُنشر)`); hits++; }
 }
 if (hits) process.exit(1);
 console.log(`✔ لا أسرار في ${files.length} ملفاً`);

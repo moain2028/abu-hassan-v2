@@ -249,8 +249,8 @@ export const CITIES: City[] = [
   },
 ];
 
-/** المدن التي لها صفحة منشورة الآن (المالك 14411689: جدة نموذجاً أولاً، والبقية بعد رأيه). أضف slug هنا لنشر صفحته. */
-export const CITY_PAGES: string[] = ['jeddah'];
+/** صفحات المدن الفعلية. المقر في جدة، وبقية المناطق تُخدم بالحجز المسبق. */
+export const CITY_PAGES: string[] = CITIES.map((city) => city.slug);
 export const hasPage = (slug: string) => CITY_PAGES.includes(slug);
 
 export const cityBySlug = (s: string) => CITIES.find((c) => c.slug === s)!;
