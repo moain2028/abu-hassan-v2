@@ -8,7 +8,7 @@
  * work photos in `dist/_astro/` and `dist/og/og-default.jpg`.
  *
  * Third-party partner logos are strictly excluded by matching against
- * `src/assets/photos/*.jpg` stems only.
+ * stems from the owned files in `src/assets/photos/` only.
  */
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -259,7 +259,10 @@ async function protect(raw, ext, stem) {
   const left = Math.floor((width - side) / 2);
   const top = Math.max(0, Math.min(height - side, Math.round((height-size) * travel) - (side-size)/2));
   const stamped = img.autoOrient().composite([{input:await marks.get(key), left, top}]);
-  return (ext === '.webp' ? stamped.webp({quality:88, effort:3}) : stamped.jpeg({quality:92})).toBuffer();
+  if (ext !== '.webp') return stamped.jpeg({quality:92}).toBuffer();
+  // WebP inputs are already compressed. Avoid inflating them when adding the seal.
+  const webpSource = fs.existsSync(path.join(WORKS_DIR, stem + '.webp'));
+  return stamped.webp(webpSource ? {quality:82, effort:5} : {quality:88, effort:3}).toBuffer();
 }
 let webpCount = 0;
 let jpgCount = 0;

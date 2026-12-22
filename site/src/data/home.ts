@@ -1,6 +1,7 @@
 // محتوى الرئيسية وصفحات: حفل كامل، الأسئلة الشائعة، قصتنا، تواصل، أعمالنا، الشركاء، الفهارس، الروابط.
 // لا أسعار رقمية، ولا إحصاءات أو آراء عملاء مخترعة، ولا فروع خارج جدة.
 import type { Faq, Seo } from './types';
+import { WOMENS_UNIFORMS } from './hospitality';
 
 type Point = { t: string; d: string };
 
@@ -373,6 +374,7 @@ export const UNIFORMS_PAGE = {
     { k: 'w666683', t: 'الزبون الحجازي الذهبي', s: 'استقبال رسمي بجانب العلم السعودي', cat: 'zaboon', href: '/services/taqm-rasmi/', hrefT: 'مع الطاقم الرسمي' },
     { k: 'wba1979', t: 'الفستان البيج الذهبي', s: 'القهوة والشوكولاته في القسم النسائي', cat: 'nisai', href: '/services/qahwajiyat/', hrefT: 'مع القهوجيات والصبابات' },
     { k: 'w8b18d6', t: 'الفستان الزيتي', s: 'صينية الشاي الذهبية', cat: 'nisai', href: '/services/qahwajiyat/', hrefT: 'مع القهوجيات والصبابات' },
+    ...WOMENS_UNIFORMS,
     { k: 'w16af97', t: 'الثوب السماوي والشماغ', s: 'ضيافة المقرات والصالات', cat: 'thob', href: '/services/makatib-mukhayamat/', hrefT: 'مع ضيافة المكاتب' },
     { k: 'w6f1715', t: 'الزي الحجازي — سقّاء زمزم', s: 'سديري بني وعمامة حجازية', cat: 'thob', href: '/services/taqm-rasmi/', hrefT: 'مع الطاقم الرسمي' },
     { k: 't150', t: 'الدقلة مع الدلة الذهبية', s: 'استقبال رسمي بالتمر والقهوة', cat: 'daglah', href: '/services/taqm-rasmi/', hrefT: 'مع الطاقم الرسمي' },
@@ -385,7 +387,6 @@ export const UNIFORMS_PAGE = {
     { k: 't165', t: 'الزي الأبيض المطرز', s: 'ركن عصير وشاي', cat: 'thob', href: '/services/qahwajiin/', hrefT: 'مع القهوجيين والصبابين' },
     { k: 'w0eb778', t: 'البشت الرسمي', s: 'لأعلى درجات الرسمية وكبار الشخصيات', cat: 'thob', href: '/services/taqm-rasmi/', hrefT: 'مع الطاقم الرسمي' },
     { k: 'wf4dac1', t: 'البشت الأسود في المكاتب', s: 'ضيافة المقرات والجهات الحكومية', cat: 'thob', href: '/services/makatib-mukhayamat/', hrefT: 'مع تجهيز المكاتب' },
-    { k: 't176', t: 'الثوب والشماغ الأحمر', s: 'الطاقم قبل المناسبة بالدلال والمباخر', cat: 'thob', href: '/services/taqm-rasmi/', hrefT: 'مع الطاقم الرسمي' },
     { k: 't199', t: 'الزي الأبيض والشال الأسود', s: 'صواني الشاي والحلوى', cat: 'nisai', href: '/services/qahwajiyat/', hrefT: 'مع القهوجيات والصبابات' },
     { k: 'w624633', t: 'السديري الأسود للمضيفات', s: 'قميص أبيض وسديري داكن للاستقبال', cat: 'nisai', href: '/services/buffet-muqabbilat/', hrefT: 'مع البوفيه' },
     { k: 't146', t: 'أزياء استقبال المجلس النسائي', s: 'مجلس نسائي في قصر', cat: 'nisai', href: '/services/qahwajiyat/', hrefT: 'مع القهوجيات والصبابات' },
@@ -427,6 +428,8 @@ export const OFFERINGS_PAGE = {
     { k: 't127', t: 'بوفيه التمور الذهبي', s: 'ركن تمور كامل', cat: 'buffet', href: '/services/buffet-muqabbilat/', hrefT: 'خدمة البوفيه' },
     { k: 't045', t: 'بوفيه القصر', s: 'ولائم ومقبلات', cat: 'buffet', href: '/services/buffet-muqabbilat/', hrefT: 'خدمة البوفيه' },
     { k: 't126', t: 'دلال نجدية فضية', s: 'العدة التي نصب بها', cat: 'idda', href: '/services/idda-dalal/', hrefT: 'العدة والدلال' },
+    { k: 'silverCart', t: 'عربة الدلال الفضية', s: 'دلال وصواني شاي على طابقين', cat: 'idda', href: '/services/idda-dalal/', hrefT: 'العدة والدلال' },
+    { k: 'teaRose', t: 'صينية الشاي بالورد', s: 'بيالات زجاجية وبتلات ورد أحمر', cat: 'idda', href: '/services/idda-dalal/', hrefT: 'العدة والدلال' },
     { k: 't075', t: 'عربية الدلال الفضية', s: 'ركن قهوة متنقل', cat: 'idda', href: '/services/idda-dalal/', hrefT: 'العدة والدلال' },
     { k: 't120', t: 'بيالات مذهبة', s: 'لدورة الشاي', cat: 'idda', href: '/services/idda-dalal/', hrefT: 'العدة والدلال' },
   ],

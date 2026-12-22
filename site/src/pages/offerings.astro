@@ -17,6 +17,8 @@ import { U, HOME_CRUMB, crumbsLd, faqLd, abs, waMsg } from '../lib/routes';
 // Tayf «طريقة الكتالوجات» (14469534): sticky category buttons, first visit = 2 per category, then «عرض الكل»
 const seen: Record<string, number> = {};
 const items = P.items.map((it) => ({ ...it, first: (seen[it.cat] = (seen[it.cat] ?? 0) + 1) <= 2 }));
+// للصور المشتركة الأولوية لبطاقات الطلب. أبقِ وصف المشروب دون تكرار الصورة.
+const catalogPhotos = new Set(items.map(it => it.k));
 const cats = P.cats.map((c) => ({ k: c.id, label: c.t, n: P.items.filter((i) => i.cat === c.id).length })).filter((c) => c.n);
 const crumbs = [HOME_CRUMB, { name: 'التقديمات', href: U.offerings }];
 const ld = [crumbsLd(crumbs), faqLd(P.faqs), { '@type': 'CollectionPage', name: P.seo.h1, about: { '@id': `${SITE.url}/#business` },
@@ -37,7 +39,7 @@ const ld = [crumbsLd(crumbs), faqLd(P.faqs), { '@type': 'CollectionPage', name: 
       <ol class="drinks blk-body">
         {DRINKS.map((d, i) => (
           <li class="drink rv" style={`transition-delay:${(i % 4) * 50}ms`}>
-            {d.image && isWork(d.image) && <span class="d-img" data-lb="drinks" data-cap={d.name} data-sub={d.when}><Image src={(IMG as Record<string, ImageMetadata>)[d.image]} alt={ALT(d.image)} widths={[200, 360]} sizes="(min-width:900px) 200px, 40vw" loading="lazy" style={`object-position:${POS(d.image)}`} /></span>}
+            {d.image && !catalogPhotos.has(d.image) && isWork(d.image) && <span class="d-img" data-lb="drinks" data-cap={d.name} data-sub={d.when}><Image src={(IMG as Record<string, ImageMetadata>)[d.image]} alt={ALT(d.image)} widths={[200, 360]} sizes="(min-width:900px) 200px, 40vw" loading="lazy" style={`object-position:${POS(d.image)}`} /></span>}
             <span class="d-tx"><b>{d.name}</b><span>{d.desc}</span><small>متى يُقدَّم: {d.when}</small></span>
           </li>
         ))}
