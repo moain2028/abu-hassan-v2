@@ -19,7 +19,7 @@ interface Props {
   seo: Seo; path: string; crumbs: Crumb[]; lede: string; pts: string[]; wa: string; cityName: string; place: string;
   first?: string[]; svcHref?: (slug: string) => string; topic?: string;
   shots: Shot[]; faqs: Faq[]; worksTitle: string; faqTitle: string; servicesTitle: string;
-  ld: Record<string, unknown>[]; noindex?: boolean; og?: string; proofCity?: { b: string; t: string; href: string };
+  ld: Record<string, unknown>[]; noindex?: boolean; og?: ImageMetadata; proofCity?: { b: string; t: string; href: string };
 }
 const p = Astro.props;
 ---

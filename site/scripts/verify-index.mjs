@@ -31,6 +31,21 @@ for (const block of images.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
   assert(!/content="noindex/.test(html), url);
   assert.equal((html.match(/<h1\b/g)||[]).length,1,url);
   assert(!/cooffeka4k|5mohvk|coffeehowtheshewk12|cWibPjy9|catalog-suit-/.test(html), url);
+  const preview = html.match(/property="og:image" content="([^"]+)"/)?.[1];
+  assert.equal(new URL(preview).origin, SITE_URL);
+  const {width,height} = await sharp(path.join('dist',new URL(preview).pathname)).metadata();
+  const primary = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs)]
+    .flatMap(m => JSON.parse(m[1])['@graph'] ?? []).find(n => n['@id'] === url + '#primaryimage');
+  assert.equal(primary?.contentUrl, preview, url);
+  assert.deepEqual([primary.width,primary.height],[width,height],url);
+  for (const [key,value] of Object.entries({width,height})) {
+    assert(html.includes('property="og:image:' + key + '" content="' + value + '"'),url);
+  }
+  if (/^[/]cities[/][a-z]+[/]$/.test(new URL(url).pathname)) {
+    const photo = path.basename(new URL(preview).pathname).split('.')[0];
+    assert.equal((html.match(/<img [^>]+>/g) ?? []).filter(tag => tag.includes(photo)).length, 1, url);
+    assert(block[1].includes('/' + photo + '.'), url);
+  }
   const variants = new Set();
   for (const match of block[1].matchAll(/<image:loc>([^<]+)<\/image:loc>/g)) {
     const src = new URL(match[1]);

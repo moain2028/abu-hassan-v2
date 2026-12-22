@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import { PHOTOS } from '../data/media';
 import { SITE } from '../lib/site';
 import { CITIES } from '../data/cities';
 import { imageObjectLd } from '../lib/routes';
@@ -8,16 +10,18 @@ interface Props {
   title: string; desc: string; path?: string;
   preload?: { href: string; as: string; type?: string; media?: string }[];
   ld?: Record<string, unknown>[];   // extra JSON-LD nodes for this page (BreadcrumbList, Service, FAQPage…)
-  image?: string;                   // absolute or root-relative OG image
-  imageWidth?: number; imageHeight?: number;
+  image?: ImageMetadata;
   imageCaption?: string;            // og:image:alt + ImageObject caption
   noindex?: boolean;
 }
-const { title, desc, path = Astro.url.pathname, preload = [], ld: extra = [], image = '/og/og-default.jpg', imageWidth = 1200, imageHeight = 630, imageCaption, noindex = false } = Astro.props;
-const ogImage = new URL(image, SITE.url).href;
+const { title, desc, path = Astro.url.pathname, preload = [], ld: extra = [], image, imageCaption, noindex = false } = Astro.props;
+const preview = image ? await getImage({ src: image, width: Math.min(image.width, 1200), format: 'jpg', quality: 78 }) : undefined;
+const imageWidth = Number(preview?.attributes.width ?? 1200);
+const imageHeight = Number(preview?.attributes.height ?? 630);
+const ogImage = new URL(preview?.src ?? '/og/og-default.jpg', SITE.url).href;
 const canonical = new URL(path, SITE.url).href;
 const logoUrl = `${SITE.url}/brand/emblem-512.png`;
-const caption = imageCaption ?? title;
+const caption = imageCaption ?? (image && Object.values(PHOTOS).find(p => p.src.src === image.src)?.alt) ?? title;
 // SEO round from tayfaldiafa (rounds 12–14): WebPage + primaryImageOfPage ImageObject with rights fields on every page.
 const primaryImage = imageObjectLd({ id: `${canonical}#primaryimage`, url: ogImage, width: imageWidth, height: imageHeight, caption });
 

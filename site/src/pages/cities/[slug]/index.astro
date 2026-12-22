@@ -3,11 +3,10 @@
 // docs/seo/الكلمات المفتاحية.md; the local block (areas, venues, booking & travel, the long local text folded) sits where
 // the home page has none. Published only for CITY_PAGES (jeddah = model page).
 import LocalPage from '../../../components/inner/LocalPage.astro';
-import { getImage } from 'astro:assets';
 import { CITIES, CITY_PAGES, CITY_SERVICES, cityBySlug } from '../../../data/cities';
 import { serviceBySlug } from '../../../data/services';
 import { IMG, type ImgKey } from '../../../lib/images';
-import { MIX, byCats } from '../../../lib/gallery';
+import { ALL_SHOTS, MIX, type Cat } from '../../../lib/gallery';
 import { U, HOME_CRUMB, crumbsLd, faqLd, serviceLd, km, waMsg } from '../../../lib/routes';
 import { SITE } from '../../../lib/site';
 import type { City } from '../../../data/types';
@@ -20,7 +19,6 @@ const path = U.cityPage(c.slug);
 const isHQ = c.slug === SITE.hq;
 const crumbs = [HOME_CRUMB, { name: 'المدن والمناطق', href: U.cities }, { name: c.name, href: path }];
 const img = IMG[c.image as ImgKey];
-const og = (await getImage({ src: img, width: 1200, format: 'jpg', quality: 78 })).src;
 const near = c.nearby.map(cityBySlug);
 const local = CITY_SERVICES.filter((x) => x.city === c.slug && !x.draft);
 const svcHref = (slug: string) => (local.some((x) => x.service === slug) ? U.cityService(c.slug, slug) : U.service(slug));
@@ -29,14 +27,26 @@ const ld = [
   serviceLd({ name: c.seo.h1, desc: c.seo.desc, path, areas: [c.name], type: c.keyword, image: img.src }),
   faqLd(c.faqs),
 ].filter(Boolean) as Record<string, unknown>[];
-const shots = isHQ ? MIX(12) : byCats(['qahwajiin', 'qahwajiyat', 'rasmi', 'kosha'], 12);
+// Match the gallery to the services offered. Other city photos already appear on service cards.
+const themes: Record<string, Cat[]> = {
+  makkah: ['qahwajiin', 'rasmi', 'qahwajiyat', 'shaabi', 'tumur'],
+  riyadh: ['qahwajiin', 'rasmi', 'makatib', 'shaabi', 'idda'],
+  taif: ['kosha', 'qahwajiyat', 'qahwajiin', 'tumur', 'makatib'],
+  sharqiya: ['rasmi', 'makatib', 'qahwajiin', 'buffet', 'tumur'],
+};
+const shots = MIX(12, themes[c.slug]);
+const featured = ALL_SHOTS.find(s => s.k === c.image);
+if (featured && ['riyadh', 'sharqiya'].includes(c.slug)) {
+  shots.splice(0, 0, featured);
+  shots.length = Math.min(shots.length, 12);
+}
 const pts = isHQ ? ['المقر في حي المروة', 'كل أحياء جدة', 'رجال ونساء'] : ['من جدة بحجز مسبق', `نحو ${km(c.slug)} كم`, 'رجال ونساء'];
 const steps = ['موعد الحجز', 'النقل', 'وقت الوصول', 'يوم المناسبة'];
 ---
 <LocalPage seo={c.seo} path={path} crumbs={crumbs} lede={isHQ ? c.lede.split('. ')[0] + ' — نصل إلى كل الأحياء من حي المروة.' : c.lede.split('. ')[0] + '.'} pts={pts} wa={waMsg(`ضيافة في ${c.name}`, c.name)}
   cityName={c.name} place={`في ${c.name}`} first={c.topServices} svcHref={svcHref} shots={shots} faqs={[...c.faqs]}
-  worksTitle={isHQ ? 'من أعمالنا في جدة' : `صور من أعمالنا — نرسلها إلى ${c.name}`} faqTitle={`أسئلة عن الضيافة في ${c.name}`}
-  servicesTitle={`خدماتنا في ${c.name}`} ld={ld} og={og}
+  worksTitle={isHQ ? 'من أعمالنا في جدة' : `نماذج من أعمالنا المتاحة في ${c.name}`} faqTitle={`أسئلة عن الضيافة في ${c.name}`}
+  servicesTitle={`خدماتنا في ${c.name}`} ld={ld} og={img}
   proofCity={isHQ ? { b: 'جدة', t: 'مقرنا', href: U.contact } : { b: String(km(c.slug)), t: 'كم تقريباً', href: U.contact }}>
   <section slot="local" class="sec on-deep" aria-labelledby="local-h">
     <div class="wrap">
