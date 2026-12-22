@@ -4,7 +4,7 @@ import Inner from '../layouts/Inner.astro';
 import PageHero from '../components/inner/PageHero.astro';
 import Catalog from '../components/inner/Catalog.astro';
 import CtaBand from '../components/inner/CtaBand.astro';
-import { ALL_SHOTS as SHOTS, CATS } from '../lib/gallery';
+import { ALL_SHOTS as SHOTS, CATS, showcase } from '../lib/gallery';
 import { PORTFOLIO } from '../data/home';
 import { Image } from 'astro:assets';
 import { ALT, IMG, POS, type ImgKey } from '../lib/images';
@@ -13,14 +13,12 @@ import { SITE } from '../lib/site';
 import { U, HOME_CRUMB, crumbsLd, waMsg } from '../lib/routes';
 const crumbs = [HOME_CRUMB, { name: 'أعمالنا', href: U.works }];
 const SVC_OF: Record<string, string> = { qahwajiin: 'qahwajiin', qahwajiyat: 'qahwajiyat', rasmi: 'taqm-rasmi', taqm: 'qahwajiin', kosha: 'kosha-qaat', makatib: 'makatib-mukhayamat', shaabi: 'rukn-shaabi', tumur: 'tumur-shokolata', buffet: 'buffet-muqabbilat', idda: 'idda-dalal' };
-// round 4 (owner voice 14-12): أعمالنا = المناسبات + المعرض. The gallery opens with the single best photo of EACH
-// category (a tour of everything we do), then the rest by score; the filter narrows it.
+// Keep the best shot of each service first within its quality tier, even after filtering.
 const OCC_KEYS = new Set<string>(OCCASIONS.map((t) => t.image));
 const POOL = SHOTS.filter((s) => !OCC_KEYS.has(s.k)); // the occasions strip above already shows these
 const used = [...new Set(POOL.map(s => s.cat))];
 const cats = used.map(c => ({ id: c, t: CATS[c] }));
-const firsts = used.map((c) => POOL.find((s) => s.cat === c)!).filter(Boolean);
-const ordered = [...firsts, ...POOL.filter((s) => !firsts.includes(s))];
+const ordered = showcase(POOL);
 const items = ordered.map((s) => ({ k: s.k, t: s.b, s: s.s, cat: s.cat, href: s.cat === 'mashrubat' ? U.offerings : SVC_OF[s.cat] ? U.service(SVC_OF[s.cat]) : U.works, hrefT: CATS[s.cat] }));
 const ld = [crumbsLd(crumbs), { '@type': 'ImageGallery', name: 'معرض أعمال شركة ميقاف للمناسبات', author: { '@id': `${SITE.url}/#business` }, image: ordered.map((s) => ({ '@type': 'ImageObject', contentUrl: new URL(s.img.src, SITE.url).href, name: s.b, description: ALT(s.k) })) }];
 ---

@@ -223,7 +223,9 @@ html:not(.js) .rv { opacity: 1; transform: none; }
 .pswp--ks .pswp__counter { font-family: var(--f-num); letter-spacing: .12em; color: var(--rg); opacity: 1; margin: 18px 14px 0; font-size: 14px; text-shadow: none; }
 .pswp__ks-caption { position: absolute; z-index: 2; inset-inline: 0; bottom: calc(76px + env(safe-area-inset-bottom)); padding: 0 20px; text-align: center; pointer-events: none; color: var(--cream); transition: opacity .3s; }
 .pswp__ks-caption b { display: block; font-family: var(--f-head); font-size: var(--fs-lg); color: var(--rg-hi); line-height: 1.5; }
-.pswp__ks-caption small { display: block; font-size: var(--fs-sm); color: var(--cream-2); }
+.pswp__ks-caption small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: var(--fs-sm); line-height: 1.45; color: var(--cream-2); }
+.pswp__ks-caption b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-height: 480px) { .pswp__ks-caption small { display: none; } }
 .pswp--ks:not(:has(.pswp__ks-thumbs)) .pswp__ks-caption { bottom: calc(18px + env(safe-area-inset-bottom)); }
 .pswp__ks-thumbs { position: absolute; z-index: 2; inset-inline: 0; bottom: 0; display: flex; justify-content: safe center; gap: 8px; overflow-x: auto; scrollbar-width: none;
   padding: 10px 14px calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(0deg, rgba(6,8,12,.9), transparent); transition: opacity .3s; }
@@ -262,7 +264,31 @@ html:not(.js) .rv { opacity: 1; transform: none; }
 .arch .cap { position: absolute; z-index: 1; inset-inline: 0; bottom: 0; padding: 48px 14px 16px; text-align: center; font-size: .8rem; line-height: 1.55; color: var(--cream-2);
   background: linear-gradient(180deg, transparent, rgba(8,12,22,.7) 42%, rgba(8,12,22,.96)); }
 .arch .cap b { display: block; font-family: var(--f-head); font-size: 1.05rem; color: var(--rg-hi); }
-.arch[data-lb]::before { top: auto; bottom: 14px; left: 14px; }
+/* Separate the title from the photo. Keep the long description for the full-screen viewer. */
+.arch[data-lb]:has(> .cap) {
+  --caption-height: 4rem;
+  display: grid;
+  aspect-ratio: auto;
+  grid-template-rows: auto var(--caption-height);
+  grid-template-columns: minmax(0, 1fr);
+}
+.arch[data-lb]:has(> .cap) > img { min-height: 0; height: auto; aspect-ratio: 20 / 29; }
+.arch[data-lb] > .cap {
+  position: static;
+  display: grid;
+  place-items: center;
+  padding: 4px 11px 9px;
+  background: linear-gradient(#142034,#0c1220);
+}
+.arch[data-lb] > .cap b {
+  font-size: clamp(.8rem, 3.25vw, .95rem);
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.arch[data-lb]::before { top: auto; bottom: calc(var(--caption-height, 0px) + 10px); left: 10px; }
 .arch:active { transform: scale(.975); transition-duration: .12s; }
 @media (hover: hover) { .arch:hover { transform: translateY(-5px); box-shadow: 0 0 0 1px rgba(232,205,140,.75), 0 28px 44px -22px #000, 0 0 30px rgba(226,194,122,.12); } .arch:hover img { transform: scale(1.06); } }
 

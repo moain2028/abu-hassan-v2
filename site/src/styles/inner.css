@@ -159,4 +159,4 @@
 @media (min-width: 900px) { .tgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 16px; } .tile .pt { font-size: var(--fs-lg); } }
 
 /* Preserve the whole outfit inside the portrait tile. */
-.tile[data-gallery="uniforms"][data-c="nisai"] .pimg img { object-fit: contain; background: #101521; }
+.tile[data-gallery="uniforms"] .pimg img { object-fit: contain; background: #101521; }

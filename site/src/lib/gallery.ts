@@ -1,6 +1,6 @@
 // مجموعات الصور المشتركة بين وحدات الأقسام (الرئيسية + الصفحات الداخلية) وصفحة أعمالنا.
 // كلها صور العميل الحقيقية من data/photos.ts — لا صور مولّدة ولا صور منافسين.
-import { PHOTOS, isWork, isHidden, type PhotoCat, type PhotoKey } from '../data/media';
+import { PHOTOS, isWork, comparePhotos, photoTier, photosByCat, type PhotoCat, type PhotoKey } from '../data/media';
 import { UNIFORMS as U_DATA, AUDIENCES } from '../data/home';
 import { SERVICES } from '../data/services';
 import { CITIES } from '../data/cities';
@@ -23,7 +23,7 @@ const shot = (k: PhotoKey): Shot => {
 /** كل صور الأعمال مرتبة بالأولوية: الأفخم والأنظف أولاً (قرار المالك 2026-12-14 — لا استبعاد، الأضعف في الآخر). */
 export const ALL_SHOTS: Shot[] = (Object.keys(PHOTOS) as PhotoKey[])
   .filter((k) => isWork(k))
-  .sort((a, b) => PHOTOS[b].score - PHOTOS[a].score)
+  .sort(comparePhotos)
   .map(shot);
 
 /** صور ثابتة في بطاقات الأقسام (الخدمات/المدن/الجمهور/الأزياء/التقديمات) — تُستبعد من الشرائط حتى لا تتكرر صورة في نفس الصفحة. */
@@ -35,15 +35,27 @@ export const RESERVED = () => (_res ??= new Set<string>([
 ]));
 const FREE = () => ALL_SHOTS.filter((s) => !RESERVED().has(s.k));
 
-/** عيّنة متنوعة للرئيسية: صورة من كل تصنيف بالتناوب حتى لا تتكرر الفئة في الشريط. */
-export const MIX = (n = 10, cats?: Cat[]): Shot[] => {
-  const pool = cats ? FREE().filter((s) => cats.includes(s.cat)) : FREE();
-  const by = new Map<Cat, Shot[]>();
-  pool.forEach((s) => by.set(s.cat, [...(by.get(s.cat) ?? []), s]));
+/** ننوّع الخدمات داخل كل مستوى حتى لا تسبق لقطة ضعيفة صورة أقوى لمجرد اختلاف الفئة. */
+export function showcase(pool: Shot[]): Shot[] {
   const out: Shot[] = [];
-  while (out.length < n && [...by.values()].some((l) => l.length)) for (const l of by.values()) { const x = l.shift(); if (x && out.length < n) out.push(x); }
+  for (const tier of [3, 2, 1, 0]) {
+    const by = new Map<Cat, Shot[]>();
+    for (const s of pool) {
+      if (photoTier(s.k) !== tier) continue;
+      if (!by.has(s.cat)) by.set(s.cat, []);
+      by.get(s.cat)!.push(s);
+    }
+    while (by.size) {
+      for (const [cat, list] of by) {
+        out.push(list.shift()!);
+        if (!list.length) by.delete(cat);
+      }
+    }
+  }
   return out;
-};
+}
+export const MIX = (n = 10, cats?: Cat[]) =>
+  showcase(FREE().filter(s => !cats || cats.includes(s.cat))).slice(0, n);
 
 export const byCats = (cats: Cat[], n = 8, skip: string[] = []) => FREE().filter((s) => cats.includes(s.cat) && !skip.includes(s.k)).slice(0, n);
 
@@ -65,5 +77,5 @@ export const OFFERINGS: { k: PhotoKey; t: string }[] = [
 ].filter((o) => o.k in PHOTOS) as { k: PhotoKey; t: string }[];
 
 /** قسم «توثيق وإنجازات» و«مع ضيوفنا» — بالأولوية. */
-export const PROOF: Shot[] = (Object.keys(PHOTOS) as PhotoKey[]).filter((k) => PHOTOS[k].cat === 'tawthiq' && !isHidden(k)).sort((a, b) => PHOTOS[b].score - PHOTOS[a].score).map(shot);
-export const VIP: Shot[] = (Object.keys(PHOTOS) as PhotoKey[]).filter((k) => PHOTOS[k].cat === 'vip' && !isHidden(k)).sort((a, b) => PHOTOS[b].score - PHOTOS[a].score).map(shot);
+export const PROOF: Shot[] = photosByCat('tawthiq').map(shot);
+export const VIP: Shot[] = photosByCat('vip').map(shot);

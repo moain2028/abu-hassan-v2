@@ -5,7 +5,7 @@ import { Image } from 'astro:assets';
 import Icon from '../Icon.astro';
 import { MIX, CATS, type Shot } from '../../lib/gallery';
 import { U } from '../../lib/routes';
-import { ALT } from '../../lib/images';
+import { ALT, cardPosition } from '../../lib/images';
 interface Props { title?: string; sub?: string; shots?: Shot[]; id?: string; bg?: string }
 const { title = 'صور حقيقية من مناسبات نفّذناها', sub, shots = MIX(10), id = 'works', bg = 'on-ink' } = Astro.props;
 ---
@@ -20,9 +20,9 @@ const { title = 'صور حقيقية من مناسبات نفّذناها', sub,
     <div class="strip" data-auto>
       {shots.map((s) => (
         <div class="shot arch" data-lb={id} data-cap={s.b} data-sub={s.s}>
-          <Image src={s.img} alt={ALT(s.k)} widths={[300, 520, 1100]} sizes="(min-width:900px) 236px, 46vw" loading="lazy" style={`object-position:${s.pos}`} />
+          <Image src={s.img} alt={ALT(s.k)} widths={[300, 520, 1100]} sizes={s.orient === 'h' ? '(min-width:900px) 520px, 86vw' : '(min-width:900px) 236px, 46vw'} loading="lazy" style={`object-position:${cardPosition(s.k)}`} />
           <span class="tagc">{CATS[s.cat]}</span>
-          <span class="cap"><b>{s.b}</b>{s.s}</span>
+          <span class="cap"><b>{s.b}</b></span>
         </div>
       ))}
     </div>
@@ -34,7 +34,6 @@ const { title = 'صور حقيقية من مناسبات نفّذناها', sub,
   .shot { width: 46%; max-width: 230px; aspect-ratio: 3 / 4.4; }
   .shot .cap { font-size: .74rem; }
   .shot .cap b { font-size: .95rem; }
-  .shot .cap { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
   .tagc { position: absolute; z-index: 3; top: 30%; inset-inline: 0; margin-inline: auto; width: max-content; padding: 2px 12px; border-radius: 999px; font-size: var(--fs-xs); color: #1a1406; background: var(--grad-rg-v); box-shadow: 0 3px 10px rgba(0,0,0,.45); opacity: 0; transform: translateY(6px); transition: .4s var(--ease); }
   .shot:hover .tagc, .shot:focus-within .tagc { opacity: 1; transform: none; }
   @media (min-width: 900px) { .shot { width: 236px; } }

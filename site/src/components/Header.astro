@@ -147,7 +147,8 @@ const current = Astro.url.pathname;
   .brand img { flex: none; width: 44px; height: 44px; filter: drop-shadow(0 2px 4px rgba(0,0,0,.6)) drop-shadow(0 0 10px rgba(226,194,122,.22)); }
   .word { display: flex; flex-direction: column; line-height: 1.12; white-space: nowrap; min-width: 0; }
   .word b { font-family: var(--f-head); font-size: 1.04rem; color: var(--cream); }
-  .word small { font-family: var(--f-head); font-size: .95rem; font-weight: 700; margin-top: 2px; background: var(--grad-rg-v); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  /* A solid fill keeps the خ descender visible outside the compact header line box. */
+  .word small { font-family: var(--f-head); font-size: .95rem; font-weight: 700; margin-top: 2px; line-height: 1.4; color: var(--rg-hi); }
   .acts { display: flex; align-items: center; gap: 6px; flex: none; }
   .cta { height: 40px; padding: 0 13px; font-size: .86rem; }
   .menu-btn { position: relative; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; color: var(--rg-hi);

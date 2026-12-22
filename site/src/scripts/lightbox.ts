@@ -67,7 +67,12 @@ async function open(group: string, index: number) {
     maxZoomLevel: 3,
     preload: [1, 2],
     // reserve room for the top bar and the caption + thumbnails at the bottom — the image is always fully visible
-    paddingFn: (vp) => (vp.x < 900 ? { top: 58, bottom: data.length > 1 ? 128 : 76, left: 0, right: 0 } : { top: 70, bottom: data.length > 1 ? 150 : 90, left: 84, right: 84 }),
+    paddingFn: (vp) => {
+      const wide = vp.x >= 900;
+      const caption = vp.y <= 480 ? 44 : 94;
+      const bottom = caption + (data.length > 1 ? (wide ? 96 : 76) : 18);
+      return { top: wide ? 70 : 58, bottom, left: wide ? 84 : 0, right: wide ? 84 : 0 };
+    },
     closeTitle: 'إغلاق', zoomTitle: 'تكبير', arrowPrevTitle: 'السابقة', arrowNextTitle: 'التالية',
     errorMsg: 'تعذّر تحميل الصورة',
     mainClass: 'pswp--ks',

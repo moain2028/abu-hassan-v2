@@ -14,7 +14,9 @@ const { class: cls = '', fill, id = 'wm' } = Astro.props;
 <style>
   .wmk { display: inline-grid; justify-items: center; line-height: 1.15; text-align: center; }
   .wmk-a { font-family: var(--f-head); font-size: 1.02em; font-weight: 700; color: var(--cream); letter-spacing: .01em; white-space: nowrap; }
+  /* The gold background must extend below the baseline of the last خ. */
   .wmk-b { font-family: var(--f-head); font-size: 1.7em; font-weight: 700; margin-top: .06em; white-space: nowrap;
+    padding-block-end: .36em; margin-block-end: -.19em; color: var(--rg-hi);
     background: linear-gradient(180deg, #fbf0d2 0%, #e6c983 42%, #c39a4f 75%, #94703a 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
     filter: drop-shadow(0 1px 0 rgba(0,0,0,.55)) drop-shadow(0 0 14px rgba(226,194,122,.22)); }
   .wmk-b.flat { background: none; -webkit-text-fill-color: currentColor; color: var(--wm-fill); filter: none; }

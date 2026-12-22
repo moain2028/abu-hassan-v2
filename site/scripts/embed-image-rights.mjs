@@ -220,23 +220,45 @@ const workStems = new Set(
 
 // Stamp only publication copies. Strip location/device metadata before adding rights.
 const seal = fs.readFileSync('public/brand/seal-512.png');
+// Width fraction, fraction of available vertical travel, luminance above 145 at the seal.
+const positions = JSON.parse(fs.readFileSync(new URL('./seal-positions.json', import.meta.url), 'utf8'));
 const marks = new Map();
 const published = new Set();
 for (const file of fs.readdirSync(DIST,{recursive:true}).filter(f => f.endsWith('.html'))) {
   const html = fs.readFileSync(path.join(DIST,file),'utf8');
   for (const m of html.matchAll(/\/_astro\/([\w.-]+\.(?:webp|jpe?g))/gi)) published.add(m[1]);
 }
-async function protect(raw, ext) {
+async function makeMark(size, light) {
+  const pad = Math.ceil(size * .08);
+  const side = size + 2 * pad;
+  const logo = await sharp(seal).resize(size).png().toBuffer();
+  const shade = Buffer.alloc(side * side * 4);
+  for (let y = 0; y < side; y++) for (let x = 0; x < side; x++) {
+    const r = Math.hypot(x + .5 - side/2, y + .5 - side/2) / (size * .57);
+    if (r >= 1) continue;
+    const opacity = r < .85 ? .12 + .16 * r / .85 : .28 * (1 - r) / .15;
+    const p = (y * side + x) * 4;
+    shade[p] = 5; shade[p+1] = 13; shade[p+2] = 28;
+    shade[p+3] = Math.round(255 * opacity * (light ? 1.72 : 1));
+  }
+  const shadow = await sharp(logo).ensureAlpha().linear([0,0,0,.85],[6,10,18,0])
+    .extend({top:pad,bottom:pad,left:pad,right:pad,background:'#00000000'})
+    .blur(Math.max(1, size / 70)).png().toBuffer();
+  return sharp(shade, {raw:{width:side,height:side,channels:4}})
+    .composite([{input:shadow}, {input:logo}, {input:logo}]).png().toBuffer();
+}
+async function protect(raw, ext, stem) {
   const img = sharp(raw);
   const { width, height } = await img.metadata();
-  const size = Math.min(230, Math.round(Math.min(width, height) * 0.21));
-  if (!marks.has(size)) {
-    const { data, info } = await sharp(seal).resize(size).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-    for (let i = 3; i < data.length; i += 4) data[i] = Math.round(data[i] * 0.16);
-    marks.set(size, await sharp(data, {raw:info}).png().toBuffer());
-  }
-  const stamped = img.autoOrient().composite([{input: marks.get(size), gravity:'centre'}]);
-  return (ext === '.webp' ? stamped.webp({quality:85, effort:2}) : stamped.jpeg({quality:88})).toBuffer();
+  const [fraction, travel, light] = positions[stem] ?? [.22,.86,false];
+  const size = Math.round(Math.min(width * fraction, height * .36));
+  const key = size + ':' + light;
+  if (!marks.has(key)) marks.set(key, makeMark(size, light));
+  const side = size + 2 * Math.ceil(size * .08);
+  const left = Math.floor((width - side) / 2);
+  const top = Math.max(0, Math.min(height - side, Math.round((height-size) * travel) - (side-size)/2));
+  const stamped = img.autoOrient().composite([{input:await marks.get(key), left, top}]);
+  return (ext === '.webp' ? stamped.webp({quality:88, effort:3}) : stamped.jpeg({quality:92})).toBuffer();
 }
 let webpCount = 0;
 let jpgCount = 0;
@@ -258,7 +280,7 @@ if (fs.existsSync(ASTRO_DIR)) {
       if (stem === 'hero-majlis-navy' || /mannequin|stock|mockup|catalog-suit/.test(stem)) continue;
       const original = fs.readFileSync(fullPath);
       if (original.includes(XMP_BUF) || original.includes(XMP_GEN_BUF)) continue;
-      const raw = await protect(original, ext);
+      const raw = await protect(original, ext, stem);
       CUR = stem.startsWith('gen-') ? XMP_GEN_BUF : XMP_BUF;
       const updated = ext === '.webp' ? injectWebpXmp(raw) : injectJpegXmp(raw);
       if (updated) {
