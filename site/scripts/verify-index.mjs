@@ -8,6 +8,13 @@ const read = name => fs.readFileSync(path.join('dist', name), 'utf8');
 const locs = xml => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
 const pages = locs(read('sitemap-0.xml'));
 const images = read('sitemap-images.xml');
+const retiredTeam = /team-red-shemagh-golden-dallahs-incense-prep-room-jeddah|v2-five-hosts-white-thobe-red-shumagh-dallahs/;
+assert(!retiredTeam.test(images), 'Retired team shot in image sitemap');
+const partners = read('partners/index.html');
+const guest = 'الأمير عبدالعزيز بن تركي الفيصل';
+assert(partners.includes('data-cap="أبو محسن مع ' + guest + '"'));
+assert(partners.includes('alt="صورة تذكارية لأبي محسن مع ' + guest + '"'));
+assert(!partners.includes('شخصية سعودية عامة بممر'));
 assert.deepEqual(locs(images).sort(), [...pages].sort());
 assert.equal(new Set(pages).size, pages.length);
 for (const name of ['sitemap-0.xml','sitemap-images.xml']) {
@@ -28,6 +35,9 @@ for (const block of images.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
   const [url] = locs(block[1]);
   assert(url.startsWith(SITE_URL + '/'));
   const html = read(new URL(url).pathname + 'index.html');
+  assert(!retiredTeam.test(html), 'Retired team shot on ' + url);
+  const visiblePhotos = [...html.matchAll(/<img\b[^>]*\ssrc="\/_astro\/([\w-]+)\./g)].map(m => m[1]);
+  assert.equal(new Set(visiblePhotos).size, visiblePhotos.length, 'Repeated image on ' + url);
   assert(html.includes('rel="canonical" href="' + url + '"'), url);
   assert(!/content="noindex/.test(html), url);
   assert.equal((html.match(/<h1\b/g)||[]).length,1,url);
@@ -73,7 +83,52 @@ const count = (gallery.match(/<li [^>]*data-cat="/g)||[]).length;
 assert(count>0 && gallery.includes('>'+count+'</b> صورة في المعرض'));
 assert(gallery.match(/data-f="all"[^>]*>[^<]*<span[^>]*>(\d+)/)?.[1]===String(count));
 const uniforms = read('uniforms/index.html');
-assert.equal((uniforms.match(/data-c="nisai"/g)||[]).length,5);
+const womensCards = [...uniforms.matchAll(/<article [^>]*data-c="nisai"[^>]*>([\s\S]*?)<\/article>/g)].map(m => m[1]);
+const womensKeys = womensCards.map(card => card.match(/src="\/_astro\/([\w-]+)\./)?.[1]);
+assert(womensKeys.length >= 14 && !womensKeys.includes(undefined), 'Missing women’s uniform photos');
+assert.equal((uniforms.match(/<article [^>]*data-c="nisai"[^>]*data-first\b/g)||[]).length, womensCards.length,
+  'Show every women’s uniform on first visit');
+assert.equal(new Set(womensKeys).size, womensCards.length);
+assert.equal(uniforms.match(/data-f="nisai"[^>]*>[^<]*<span[^>]*>(\d+)/)?.[1], String(womensCards.length));
+const additions = fs.readdirSync('src/assets/photos').filter(name => /^hospitality-.*\.webp$/.test(name));
+assert(additions.length >= 11);
+const seals = JSON.parse(fs.readFileSync('scripts/seal-positions.json','utf8'));
+for (const file of additions) {
+  const stem = path.parse(file).name;
+  const card = grid.split('</li>').filter(li => li.includes('/' + stem + '.'));
+  assert.equal(card.length, 1, stem);
+  assert(card[0].includes('loading="lazy"') && /alt="[^"]+"/.test(card[0]), stem);
+  assert(card[0].includes('.webp') && images.includes('/' + stem + '.'), stem);
+  assert(seals[stem], 'Missing seal position for ' + stem);
+  const full = [...gallery.matchAll(/"contentUrl":"[^"]*\/_astro\/([^"]+)"/g)]
+    .map(m => m[1]).find(name => name.startsWith(stem + '.'));
+  assert(full?.includes('.seal-') && full.endsWith('.webp'), 'Unsealed structured data: ' + stem);
+  const {xmp, exif} = await sharp(path.join('dist/_astro', full)).metadata();
+  assert(xmp && !exif, 'Unexpected metadata: ' + stem);
+  if (womensKeys.includes(stem)) assert(card[0].includes('data-cat="qahwajiyat"'), stem);
+}
+for (const key of ['ivory-dallah','ivory-waist-belt','white-incense-trim','lace-coffee-pour',
+  'pearl-incense-pair','white-coffee-service','ivory-team-hall','lace-sleeve-detail','lace-dallah-full']) {
+  const stem = 'hospitality-' + key;
+  assert(womensKeys.includes(stem), key);
+  assert(images.split('<loc>' + SITE_URL + '/uniforms/</loc>')[1]?.split('</url>')[0].includes('/' + stem + '.'), key);
+}
+const home = read('index.html');
+const menu = home.match(/<dialog [^>]*id="site-menu"[^>]*>([\s\S]*?)<\/dialog>/)?.[1];
+const footer = home.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/)?.[1];
+assert(menu && footer);
+for (const route of ['/faq/', '/privacy/']) {
+  assert(!menu.includes('href="' + route + '"'), route);
+  assert.equal(footer.split('href="' + route + '"').length - 1, 1, route);
+}
+const selectors = [...home.matchAll(/<select [^>]*name="occasion"[^>]*>([\s\S]*?)<\/select>/g)];
+assert(selectors.length > 0);
+for (const [,options] of selectors) {
+  const values = [...options.matchAll(/<option[^>]*>([^<]+)<\/option>/g)].map(m => m[1]);
+  assert.equal(new Set(values).size, values.length);
+  assert(values.includes('اليوم الوطني السعودي') && values.includes('يوم التأسيس'));
+  assert.equal(values.at(-1), 'مناسبة أخرى');
+}
 assert(!read('index.html').includes('data-from='));
 for (const link of ['www.instagram.com/','www.tiktok.com/@','www.snapchat.com/add/','x.com/']) {
   assert(read('links/index.html').includes('https://'+link+'migaafevent'));

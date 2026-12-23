@@ -11,7 +11,7 @@ if (forms.length) {
     <div class="opk-in">
       <div class="opk-top"><b id="opk-t"></b><button type="button" class="opk-x" aria-label="إغلاق">✕</button></div>
       <input class="opk-q" type="search" placeholder="ابحث…" aria-label="بحث" hidden />
-      <ul class="opk-list" role="listbox"></ul>
+      <ul class="opk-list" role="listbox" aria-labelledby="opk-t"></ul>
       <button type="button" class="opk-done" hidden>تم</button>
     </div>`;
   document.body.append(dlg);
@@ -71,8 +71,9 @@ if (forms.length) {
     });
     const long = sel.options.length > 16; // search only on the long occasions list
     q.hidden = !long; q.value = '';
-    // owner r9.1: cities = a SMALL popup with the names in 3 columns (no long list); occasions keep the list + search
+    // The shared dialog switches back to the correct layout on every open.
     dlg.classList.toggle('grid', sel.dataset.pk === 'grid');
+    dlg.classList.toggle('occasions', sel.dataset.pk === 'occasion');
     dlg.classList.toggle('multi', sel.multiple);
     done.hidden = !sel.multiple;
     dlg.showModal();
